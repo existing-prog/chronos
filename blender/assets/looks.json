@@ -1,0 +1,280 @@
+{
+ "N-01": {
+  "col": "noctis",
+  "bg": [
+   "#1d1512",
+   "#060505"
+  ],
+  "metal": {
+   "color": 14855830,
+   "rough": 0.28
+  },
+  "hands": 14855830,
+  "strap": 1315602,
+  "skeleton": true,
+  "noIdx": false,
+  "noSec": false,
+  "chrono": false,
+  "rubber": false,
+  "dial": {
+   "base": "#0b0b0b",
+   "side": 1052688,
+   "style": "skeleton"
+  }
+ },
+ "N-02": {
+  "col": "noctis",
+  "bg": [
+   "#1d1512",
+   "#060505"
+  ],
+  "metal": {
+   "color": 2763309,
+   "rough": 0.34
+  },
+  "hands": 14855830,
+  "strap": 1315602,
+  "skeleton": true,
+  "noIdx": false,
+  "noSec": true,
+  "chrono": false,
+  "rubber": false,
+  "dial": {
+   "base": "#0b0b0b",
+   "side": 1052688,
+   "style": "skeleton"
+  }
+ },
+ "N-03": {
+  "col": "noctis",
+  "bg": [
+   "#1d1512",
+   "#060505"
+  ],
+  "metal": {
+   "color": 1381655,
+   "rough": 0.12,
+   "metal": 0.25
+  },
+  "hands": 14269830,
+  "strap": 986895,
+  "skeleton": true,
+  "noIdx": false,
+  "noSec": false,
+  "chrono": false,
+  "rubber": false,
+  "dial": {
+   "base": "#0b0b0b",
+   "side": 1052688,
+   "style": "skeleton"
+  }
+ },
+ "A-01": {
+  "col": "astrum",
+  "bg": [
+   "#111a2c",
+   "#05070c"
+  ],
+  "metal": {
+   "color": 14079182,
+   "rough": 0.27
+  },
+  "hands": 14269830,
+  "strap": 1713216,
+  "skeleton": false,
+  "noIdx": false,
+  "noSec": false,
+  "chrono": false,
+  "rubber": false,
+  "dial": {
+   "base": "#0b1430",
+   "side": 923184,
+   "style": "astro"
+  }
+ },
+ "A-02": {
+  "col": "astrum",
+  "bg": [
+   "#111a2c",
+   "#05070c"
+  ],
+  "metal": {
+   "color": 14277857,
+   "rough": 0.3
+  },
+  "hands": 15264494,
+  "strap": 1315602,
+  "skeleton": false,
+  "noIdx": false,
+  "noSec": false,
+  "chrono": false,
+  "rubber": false,
+  "dial": {
+   "base": "#0b0b0d",
+   "side": 986897,
+   "style": "astro"
+  }
+ },
+ "A-03": {
+  "col": "astrum",
+  "bg": [
+   "#111a2c",
+   "#05070c"
+  ],
+  "metal": {
+   "color": 13488340,
+   "rough": 0.26
+  },
+  "hands": 14269830,
+  "strap": 1713216,
+  "skeleton": false,
+  "noIdx": true,
+  "noSec": false,
+  "chrono": false,
+  "rubber": false,
+  "dial": {
+   "base": "#0a1124",
+   "side": 857128,
+   "style": "chart"
+  }
+ },
+ "V-01": {
+  "col": "vantage",
+  "bg": [
+   "#202124",
+   "#080809"
+  ],
+  "metal": {
+   "color": 9343640,
+   "rough": 0.42
+  },
+  "hands": 15264494,
+  "strap": 2763306,
+  "skeleton": false,
+  "noIdx": false,
+  "noSec": false,
+  "chrono": true,
+  "rubber": true,
+  "dial": {
+   "base": "#25272b",
+   "side": 1974308,
+   "style": "chrono"
+  }
+ },
+ "V-02": {
+  "col": "vantage",
+  "bg": [
+   "#202124",
+   "#080809"
+  ],
+  "metal": {
+   "color": 14277857,
+   "rough": 0.3
+  },
+  "hands": 1842204,
+  "strap": 1315602,
+  "skeleton": false,
+  "noIdx": false,
+  "noSec": false,
+  "chrono": true,
+  "rubber": false,
+  "dial": {
+   "base": "#e4dac4",
+   "side": 14208178,
+   "style": "chrono"
+  }
+ },
+ "V-03": {
+  "col": "vantage",
+  "bg": [
+   "#202124",
+   "#080809"
+  ],
+  "metal": {
+   "color": 1381655,
+   "rough": 0.12,
+   "metal": 0.25
+  },
+  "hands": 14269830,
+  "strap": 1118481,
+  "skeleton": false,
+  "noIdx": false,
+  "noSec": false,
+  "chrono": true,
+  "rubber": true,
+  "dial": {
+   "base": "#0b0b0b",
+   "side": 1052688,
+   "style": "chrono"
+  }
+ },
+ "H-01": {
+  "col": "heritage",
+  "bg": [
+   "#2b2119",
+   "#0b0907"
+  ],
+  "metal": {
+   "color": 14269830,
+   "rough": 0.28
+  },
+  "hands": 2839254,
+  "strap": 5912864,
+  "skeleton": false,
+  "noIdx": true,
+  "noSec": true,
+  "chrono": false,
+  "rubber": false,
+  "dial": {
+   "base": "#ece3cf",
+   "side": 14471867,
+   "style": "enamel"
+  }
+ },
+ "H-02": {
+  "col": "heritage",
+  "bg": [
+   "#2b2119",
+   "#0b0907"
+  ],
+  "metal": {
+   "color": 14277857,
+   "rough": 0.3
+  },
+  "hands": 2839254,
+  "strap": 1315602,
+  "skeleton": false,
+  "noIdx": false,
+  "noSec": false,
+  "chrono": false,
+  "rubber": false,
+  "dial": {
+   "base": "#cfcdc6",
+   "side": 12434356,
+   "style": "guilloche"
+  }
+ },
+ "H-03": {
+  "col": "heritage",
+  "bg": [
+   "#2b2119",
+   "#0b0907"
+  ],
+  "metal": {
+   "color": 14855830,
+   "rough": 0.28
+  },
+  "hands": 2839254,
+  "strap": 5912864,
+  "skeleton": false,
+  "noIdx": true,
+  "noSec": true,
+  "chrono": false,
+  "rubber": false,
+  "dial": {
+   "base": "#d9a88b",
+   "side": 13212286,
+   "style": "enamel"
+  }
+ }
+}

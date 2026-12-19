@@ -1,0 +1,30 @@
+#configurateur{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;padding:96px max(20px,5vw);pointer-events:none}
+.cfg{pointer-events:auto;max-width:440px;width:100%}
+.cfg fieldset{border:0;margin:0 0 20px;padding:0}
+.cfg legend{font:500 13px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gun);margin-bottom:10px;padding:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts input{position:absolute;opacity:0;width:1px;height:1px}
+.opts label{flex:none;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px 0 9px;border:1px solid rgba(229,215,185,.16);background:rgba(9,9,9,.65);font:500 14px var(--sans);color:var(--mute);cursor:pointer}
+.opts label i{width:24px;height:24px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.opts label:hover{color:var(--ivory)}
+.opts input:checked+label{border-color:var(--gold);color:var(--ivory)}
+.opts input:focus-visible+label{outline:1px solid var(--gold);outline-offset:3px}
+.ref{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.ref b{font:400 26px/1.15 var(--serif);flex-basis:100%;color:var(--ivory)}
+.ref code{font:500 14px var(--mono);letter-spacing:.08em;color:var(--gold)}
+.drag{font:400 13px var(--mono);color:var(--gun);margin-top:14px}
+.cur{display:none;color:var(--ivory)}
+@media (max-aspect-ratio:17/20){
+  #configurateur{align-items:flex-end;padding:0}
+  .cfg{max-width:none;padding:44px 20px 24px;background:linear-gradient(to top,var(--bg) 80%,rgba(9,9,9,.7) 93%,transparent)}
+  .opts{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+  .opts label{width:44px;padding:0;justify-content:center}
+  .opts label i{width:28px;height:28px}
+  .opts .t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .cur{display:inline}
+  .cfg h2{font-size:34px;margin-bottom:12px}
+  .cfg .k{display:none}
+  .cfg fieldset{margin-bottom:10px}
+  .ref{margin-top:12px;padding-top:12px}.ref b{font-size:22px}
+  .drag{display:none}
+}

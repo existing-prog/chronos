@@ -1,0 +1,130 @@
+[
+ {
+  "ref": "N-01",
+  "mode": "product",
+  "out": "blender/renders/N-01.png",
+  "w": 640,
+  "h": 800,
+  "samples": 96
+ },
+ {
+  "ref": "N-02",
+  "mode": "product",
+  "out": "blender/renders/N-02.png",
+  "w": 640,
+  "h": 800,
+  "samples": 96
+ },
+ {
+  "ref": "N-03",
+  "mode": "product",
+  "out": "blender/renders/N-03.png",
+  "w": 640,
+  "h": 800,
+  "samples": 96
+ },
+ {
+  "ref": "A-01",
+  "mode": "product",
+  "out": "blender/renders/A-01.png",
+  "w": 640,
+  "h": 800,
+  "samples": 96
+ },
+ {
+  "ref": "A-02",
+  "mode": "product",
+  "out": "blender/renders/A-02.png",
+  "w": 640,
+  "h": 800,
+  "samples": 96
+ },
+ {
+  "ref": "A-03",
+  "mode": "product",
+  "out": "blender/renders/A-03.png",
+  "w": 640,
+  "h": 800,
+  "samples": 96
+ },
+ {
+  "ref": "V-01",
+  "mode": "product",
+  "out": "blender/renders/V-01.png",
+  "w": 640,
+  "h": 800,
+  "samples": 96
+ },
+ {
+  "ref": "V-02",
+  "mode": "product",
+  "out": "blender/renders/V-02.png",
+  "w": 640,
+  "h": 800,
+  "samples": 96
+ },
+ {
+  "ref": "V-03",
+  "mode": "product",
+  "out": "blender/renders/V-03.png",
+  "w": 640,
+  "h": 800,
+  "samples": 96
+ },
+ {
+  "ref": "H-01",
+  "mode": "product",
+  "out": "blender/renders/H-01.png",
+  "w": 640,
+  "h": 800,
+  "samples": 96
+ },
+ {
+  "ref": "H-02",
+  "mode": "product",
+  "out": "blender/renders/H-02.png",
+  "w": 640,
+  "h": 800,
+  "samples": 96
+ },
+ {
+  "ref": "H-03",
+  "mode": "product",
+  "out": "blender/renders/H-03.png",
+  "w": 640,
+  "h": 800,
+  "samples": 96
+ },
+ {
+  "ref": "N-01",
+  "mode": "macro",
+  "out": "blender/renders/macro_noctis.png",
+  "w": 960,
+  "h": 540,
+  "samples": 112
+ },
+ {
+  "ref": "A-01",
+  "mode": "macro",
+  "out": "blender/renders/macro_astrum.png",
+  "w": 960,
+  "h": 540,
+  "samples": 112
+ },
+ {
+  "ref": "V-01",
+  "mode": "macro",
+  "out": "blender/renders/macro_vantage.png",
+  "w": 960,
+  "h": 540,
+  "samples": 112
+ },
+ {
+  "ref": "H-01",
+  "mode": "macro",
+  "out": "blender/renders/macro_heritage.png",
+  "w": 960,
+  "h": 540,
+  "samples": 112
+ }
+]

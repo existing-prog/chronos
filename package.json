@@ -1,0 +1,19 @@
+{
+  "name": "chronos",
+  "private": true,
+  "version": "1.0.0",
+  "description": "CHRONOS — site vitrine d'une manufacture horlogère fictive : montre 3D qui se démonte au scroll, collections, complications, configurateur.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "gsap": "3.12.5",
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}
