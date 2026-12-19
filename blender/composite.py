@@ -20,7 +20,9 @@ def ground(w, h, c0, c1, cx=0.26, cy=0.2):
     return Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).convert('RGBA')
 def comp(src, dst, col, cx=0.26, cy=0.2):
     im = Image.open(src).convert('RGBA'); bg = ground(im.width, im.height, *BG[col], cx, cy)
-    bg.alpha_composite(im); bg.convert('RGB').save(dst, quality=86, optimize=True, progressive=True)
+    bg.alpha_composite(im); out = bg.convert('RGB')
+    out.save(dst, quality=86, optimize=True, progressive=True)
+    out.save(dst.replace('.jpg', '.webp'), quality=80, method=6)          # what the site serves
 for ref, L in looks.items():
     comp(f'renders/{ref}.png', f'final/{ref}.jpg', L['col'])
 for col in BG:

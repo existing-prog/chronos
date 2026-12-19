@@ -5,7 +5,7 @@ import { renderer, scene, camera, canvas } from '../scene/stage.js';
 import { watch, applyExplode, hourH, minH, secH, drum, cover, mainspring, wheels, balance, spring, fork, fdir, ratchet } from '../scene/watch.js';
 import { dust, dMat, driftDust } from '../scene/dust.js';
 import { s } from './timeline.js';
-import { view } from './layout.js';
+import { view, HEADER } from './layout.js';
 import { mood } from './mood.js';
 import { updateLabels } from '../ui/labels.js';
 import { ticks } from '../audio/tick.js';
@@ -47,7 +47,11 @@ function frame() {
   const t = clock.getElapsedTime(), dt = Math.min(0.05, t - lastT); lastT = t;
   const a = W / H;
   const dh = portrait ? 54 / (K * a) : Math.max(78, 90 / a) / K;
-  const d = dh * (1 + (portrait ? 0.22 : 0.15) * s.zoom) * (1 - (portrait ? 0.3 : 0.34) * s.focus) * (1 + (portrait ? 0.6 : 0.06) * s.cfg);
+  // portrait configurator: the watch fits in the space left above the panel
+  // (at zoom 1.6 the case and lugs take 29 % of the visible height)
+  const free = view.cfgFree, cfgZoom = portrait ? clamp(0.464 / (0.84 * free), 1.1, 2.8) : 1.06;
+  const cfgLift = 0.5 - HEADER / H - free / 2;
+  const d = dh * (1 + (portrait ? 0.22 : 0.15) * s.zoom) * (1 - (portrait ? 0.3 : 0.34) * s.focus) * (1 + (cfgZoom - 1) * s.cfg);
   const visH = K * d, visW = visH * a;
 
   // watch pose: chapter turn, tilt, user drag, pointer parallax, gentle float
@@ -68,7 +72,7 @@ function frame() {
   // camera: frames the whole watch, then closes in on the movement
   watch.updateMatrixWorld();
   focusPt.set(2.5, -1, -16); watch.localToWorld(focusPt); focusPt.sub(watch.position).multiplyScalar(s.focus).add(watch.position);
-  camera.position.set(focusPt.x - (portrait ? 0 : visW * (0.16 + 0.03 * s.cfg)), focusPt.y - (portrait ? visH * (0.15 + 0.11 * s.cfg) : 0), focusPt.z + d);
+  camera.position.set(focusPt.x - (portrait ? 0 : visW * (0.16 + 0.03 * s.cfg)), focusPt.y - (portrait ? visH * (0.15 + (cfgLift - 0.15) * s.cfg) : 0), focusPt.z + d);
 
   // the hands show the time, the seconds hand steps eight times a second
   const now = new Date(), sec = now.getSeconds() + Math.floor(now.getMilliseconds() / 125) / 8;

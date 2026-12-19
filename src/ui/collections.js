@@ -14,11 +14,11 @@ document.getElementById('colList').innerHTML = COLS.map(c => `
         <p>${c.text}</p>
         <p class="pos">${c.pos} · 3 références</p>
       </div>
-      ${phHTML('macro', c.bg, `<img alt="${c.models[0].name}, détail macro" src="img/macro_${c.id}.jpg" loading="lazy"><figcaption>${c.models[0].name} · détail</figcaption>`)}
+      ${phHTML('macro', c.bg, `<img alt="${c.models[0].name}, détail macro" src="img/macro_${c.id}.webp" width="960" height="540" loading="lazy" decoding="async"><figcaption>${c.models[0].name} · détail</figcaption>`)}
     </div>
     <div class="cards">${c.models.map(m => `
       <button class="card" type="button" data-ref="${m.ref}" aria-label="Fiche technique ${m.name}">
-        ${phHTML('', c.bg, `<img alt="${m.name}, réf. ${m.ref}" src="img/${m.ref}.jpg" loading="lazy">`)}
+        ${phHTML('', c.bg, `<img alt="${m.name}, réf. ${m.ref}" src="img/${m.ref}.webp" width="640" height="800" loading="lazy" decoding="async">`)}
         <span class="cap"><span class="k">${c.name} · Réf. ${m.ref}</span><b>${m.name}</b><i>${m.tag}</i><u>Fiche technique</u></span>
       </button>`).join('')}
     </div>
@@ -49,7 +49,7 @@ document.getElementById('colList').addEventListener('click', e => {
   for (const [k, v] of m.spec) { const d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = k; dd.textContent = v; d.append(dt, dd); dl.append(d); }
   const ph = document.getElementById('mdlPh'); ph.style.setProperty('--b0', c.bg[0]); ph.style.setProperty('--b1', c.bg[1]);
   const img = document.getElementById('mdlImg'); img.classList.remove('in'); img.alt = m.name;
-  img.src = `img/${m.ref}.jpg`; img.decode().then(() => img.classList.add('in')).catch(() => img.classList.add('in'));
+  img.src = `img/${m.ref}.webp`; img.decode().then(() => img.classList.add('in')).catch(() => img.classList.add('in'));
   document.documentElement.classList.remove('cc');
   try { mdl.showModal(); } catch (err) { mdl.setAttribute('open', ''); }
 });

@@ -12,7 +12,7 @@ import './audio/tick.js';
 export function initExperience() {
   if (import.meta.env.DEV) import('./dev/expose.js');      // hooks for tools/export_watch.py
   addEventListener('resize', resize); resize();
-  fontsReady.then(measureLabels);
+  fontsReady.then(() => { measureLabels(); resize(); });
   initTimeline();
   initConfigurator();
   const loadEl = document.getElementById('load');

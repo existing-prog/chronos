@@ -25,6 +25,6 @@
   .cfg h2{font-size:34px;margin-bottom:12px}
   .cfg .k{display:none}
   .cfg fieldset{margin-bottom:10px}
-  .ref{margin-top:12px;padding-top:12px}.ref b{font-size:22px}
+  .ref{margin-top:12px;padding-top:12px}.ref b{display:none}
   .drag{display:none}
 }

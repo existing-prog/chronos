@@ -22,7 +22,15 @@ Projet personnel de conception et de développement : identité, direction artis
 - [GSAP](https://gsap.com) 3.12 et ScrollTrigger pour la chorégraphie.
 - [Vite](https://vite.dev) pour le développement et la compilation. La 3D est chargée dans son propre fichier, après le premier affichage.
 - Blender 5 (module Python `bpy`) et Cycles pour les rendus.
-- Typographies : Cormorant Garamond (titres), Manrope (interface), IBM Plex Mono (technique).
+- Typographies : Cormorant Garamond (titres), Manrope (interface), IBM Plex Mono (technique), hébergées avec le site (Fontsource, sous-ensemble latin) : aucune requête vers Google.
+
+## Qualité
+
+- **Sans WebGL** : le site le détecte avant de télécharger la 3D (540 ko) et affiche à la place une image fixe de la montre (`public/img/poster-*.webp`, capturée depuis la scène). Le reste de la page fonctionne de la même façon.
+- **Images** : WebP avec dimensions déclarées et chargement différé, environ 60 % plus légères que les JPEG d'origine.
+- **Accessibilité** : lien d'évitement, contour de focus partout, ordre de tabulation vérifié, contrastes AA (le gris anthracite des petits textes est éclairci à `#86827A`, la teinte de marque `#77736B` reste pour les filets), légendes 3D masquées aux lecteurs d'écran car le texte du récit porte la même information, animations coupées avec « réduire les animations ».
+- **Référencement et partage** : description, URL canonique, Open Graph et Twitter avec une image 1200 × 630 (`public/og.jpg`), sitemap, icônes.
+- **Mobile** : dans le configurateur, la caméra place la montre dans l'espace laissé libre au-dessus du panneau, quelle que soit la hauteur de l'écran.
 
 ## Lancer le projet
 
@@ -71,7 +79,7 @@ src/
   ui/reveals.js            apparitions du texte, entrée du héros
   audio/tick.js            tic-tac synthétisé
   styles/                  feuilles de style par section
-public/img/                rendus Blender (JPEG)
+public/img/                rendus Blender (WebP)
 blender/                   chaîne de rendu (voir ci-dessous)
 tools/export_watch.py      exporte la montre du site vers Blender
 ```
@@ -93,9 +101,9 @@ Les visuels des collections et les planches ne sont pas des photos. C'est la mon
    python3 blender/composite.py                              # fonds maison + vignettage
    ```
    Compter 2 à 4 minutes par image sur un processeur récent. C'est beaucoup moins avec un GPU : passer `cycles.device` à `GPU`.
-3. Copier les JPEG de `blender/final/` et les planches dans `public/img/`.
+3. Copier les WebP de `blender/final/` dans `public/img/` et convertir les planches en WebP (qualité 80).
 
 ## Crédits
 
-- Typographies sous licence SIL Open Font License (Google Fonts).
+- Typographies sous licence SIL Open Font License, via Fontsource.
 - Conception, code et rendus : projet personnel. Marque, modèles et textes fictifs.
