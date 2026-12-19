@@ -10,15 +10,18 @@ import './styles/collections.css';
 import './styles/complications.css';
 import './styles/configurator.css';
 import './styles/savoir.css';
+import './styles/gallery.css';
 import './styles/atelier.css';
 import { initChrome } from './ui/chrome.js';
 import { initCollections } from './ui/collections.js';
 import { initComplications } from './ui/complications.js';
+import { initGallery } from './ui/gallery.js';
 import { initReveals, heroEntrance } from './ui/reveals.js';
 
 initChrome();
 initCollections();
 initComplications();
+initGallery();
 initReveals();
 
 // Without WebGL the 540 kB 3D chunk is not even downloaded: a still of the

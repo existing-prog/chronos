@@ -1,6 +1,6 @@
 # CHRONOS — L'art du temps
 
-Site vitrine d'une manufacture horlogère suisse **fictive**. Une montre en 3D se démonte pièce par pièce au défilement, montre son mouvement en marche, puis se réassemble. Le site présente aussi quatre collections (douze références), des complications animées, un configurateur et des planches de savoir-faire.
+Site vitrine d'une manufacture horlogère suisse **fictive**. Une montre en 3D se démonte pièce par pièce au défilement, montre son mouvement en marche, puis se réassemble. Le site présente aussi quatre collections (douze références), des complications animées, un configurateur, des planches de savoir-faire et une galerie macro. Deux autres pages : l'histoire de la maison (frise de 1897 à aujourd'hui) et les boutiques avec prise de rendez-vous.
 
 Projet personnel de conception et de développement : identité, direction artistique, 3D temps réel, rendus photoréalistes et intégration.
 
@@ -13,7 +13,10 @@ Projet personnel de conception et de développement : identité, direction artis
 - **Matières peintes en code** : cadrans soleillés, émail, guilloché, aventurine, carte du ciel, perlage, Côtes de Genève, gravure du fond, cuir. Tout est dessiné sur canvas, aucun fichier image dans la 3D.
 - **Configurateur** : boîtier, cadran, aiguilles, bracelet, appliqués en direct sur la montre 3D, avec une référence générée.
 - **Complications** : phase de lune (partant de la vraie lune du jour), quantième, réserve de marche, tourbillon, en SVG animé.
-- **Rendus photoréalistes** : les 12 modèles, 4 macros et 4 planches sont rendus dans **Blender (Cycles)** à partir de la *même* montre, exportée du site en GLB.
+- **Rendus photoréalistes** : les 12 modèles, 4 macros, 6 gros plans et 4 planches sont rendus dans **Blender (Cycles)** à partir de la *même* montre, exportée du site en GLB.
+- **Galerie macro** : six gros plans rendus dans Blender (mouvement, balancier, rochet, cadran, couronne, fond saphir), bande défilante au doigt, au clavier ou aux flèches, visionneuse en grand.
+- **Histoire** (`histoire.html`) : frise de dix dates qui défile à l'horizontale pendant le scroll sur ordinateur, avec une échelle graduée de 1897 à aujourd'hui dont l'aiguille suit l'année affichée. Simple liste sur téléphone ou avec « réduire les animations ».
+- **Boutiques** (`boutiques.html`) : heure locale en direct dans chaque ville sur un petit cadran, ouvert ou fermé selon les horaires, et formulaire de rendez-vous : validation accessible (messages reliés aux champs, récapitulatif des erreurs), jours de fermeture vérifiés, configuration du configurateur jointe à la demande. Le formulaire n'envoie rien.
 - **Ambiance** : son de tic-tac synthétisé en Web Audio, lumière qui change selon le chapitre, grain, poussières, curseur personnalisé sur ordinateur.
 
 ## Stack
@@ -53,13 +56,22 @@ Sinon, le dossier `dist/` est statique et se dépose tel quel :
 ## Organisation du code
 
 ```
-index.html                 balisage de toutes les sections
+index.html                 accueil : la montre 3D et toutes ses sections
+histoire.html              page Histoire
+boutiques.html             page Boutiques et rendez-vous
+partials/                  en-tête, pied de page, monogramme, communs aux trois pages
+                           (insérés à la compilation par un petit plugin Vite)
 src/
-  main.js                  point d'entrée : interface, puis import différé de la 3D
+  main.js                  point d'entrée de l'accueil : interface, puis import différé de la 3D
+  page.js                  point d'entrée commun des pages intérieures
+  pages/histoire.js        frise horizontale
+  pages/boutiques.js       heures locales et formulaire de rendez-vous
   experience.js            assemble la scène, le scroll, les légendes, le configurateur
   lib/math.js              utilitaires (smoothstep, interpolations, préférences système)
   data/palette.js          options du configurateur, métaux, cadrans des collections
   data/collections.js      les 4 collections et 12 références (fiches techniques)
+  data/boutiques.js        boutiques, fuseaux horaires, horaires
+  data/describe.js         configuration en mots et en référence (accueil et rendez-vous)
   scene/stage.js           renderer, environnement studio, lumières, caméra
   scene/textures.js        cadrans et matières dessinés sur canvas, monogramme
   scene/materials.js       matériaux PBR
@@ -75,7 +87,8 @@ src/
   ui/configurator.js       configurateur
   ui/collections.js        cartes et fiche technique (<dialog>)
   ui/complications.js      les quatre complications en SVG
-  ui/chrome.js             en-tête, curseur, grain
+  ui/chrome.js             en-tête, menu mobile, curseur, grain
+  ui/gallery.js            galerie macro et visionneuse
   ui/reveals.js            apparitions du texte, entrée du héros
   audio/tick.js            tic-tac synthétisé
   styles/                  feuilles de style par section
@@ -93,7 +106,7 @@ Les visuels des collections et les planches ne sont pas des photos. C'est la mon
    Il faut `pip install playwright pillow` puis `playwright install chromium`.
 2. **Rendu** avec Blender en module Python (`pip install bpy`) :
    ```bash
-   python3 blender/render_watch.py blender/jobs.json        # 12 modèles + 4 macros
+   python3 blender/render_watch.py blender/jobs.json        # 12 modèles, 4 macros, 6 gros plans (mode "shot")
    python3 blender/stills.py etabli blender/renders/pl_etabli.png 1200 800 128
    python3 blender/stills.py marbre blender/renders/pl_marbre.png 800 1000 128
    python3 blender/stills.py outils blender/renders/pl_outils.png 1200 800 128

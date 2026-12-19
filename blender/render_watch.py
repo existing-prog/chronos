@@ -147,9 +147,34 @@ scn.view_settings.view_transform = 'AgX'
 try: scn.view_settings.look = 'AgX - Medium High Contrast'
 except Exception: pass
 
+hidden = []
 for j in jobs:
     apply_look(j['ref'])
+    for o in hidden: o.hide_render = False
+    hidden = [o for n in j.get('hide', []) for o in part_meshes(n) if not o.hide_render]
+    hidden += [o for o in bpy.data.objects if o.type == 'MESH' and not o.hide_render and o.data.materials and o.data.materials[0]
+               and o.data.materials[0].name in j.get('hideMat', [])]      # e.g. the sapphire of the case back
+    for o in hidden: o.hide_render = True
     macro = j['mode'] == 'macro'
+    if j['mode'] == 'shot':
+        # gallery close-ups: pose the watch, aim at a point given in the watch's own
+        # (three.js) coordinates, from `dist` mm away, shifted by `offset` in the frame
+        pose(*j['pose'])
+        if 'aim' in j:          # aim at the centre of a named part (its bounding box, after the pose)
+            bpy.context.view_layer.update()
+            pts = [o.matrix_world @ Vector(c) for o in part_meshes(j['aim']) for c in o.bound_box]
+            fp = sum(pts, Vector()) / len(pts)
+        else:
+            x, y, z = j['target']; fp = root.matrix_world @ Vector((x, -z, y))
+        dx, dy = j.get('offset', (0, 0))
+        cam.location = fp + Vector((dx, -j['dist'], dy)) * 0.001
+        cd.lens = 12 / math.tan(math.radians(j['fov']) / 2)
+        cd.dof.use_dof = True; cd.dof.focus_distance = j['dist'] * 0.001; cd.dof.aperture_fstop = j.get('fstop', 4.0)
+        r.resolution_x, r.resolution_y = j['w'], j['h']; r.resolution_percentage = 100; cy.samples = j.get('samples', 96)
+        r.filepath = j['out']
+        bpy.ops.render.render(write_still=True)
+        print('DONE', j['out'], flush=True)
+        continue
     if macro: pose(0.42, -0.72, 0.12); cam.location = three_pos(7, -4, 84); fov = 15
     else: pose(0.16, -0.5, 0.06); cam.location = three_pos(-4, 3, 236); fov = 22
     cd.lens = 12 / math.tan(math.radians(fov) / 2)

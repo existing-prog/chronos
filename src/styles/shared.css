@@ -4,3 +4,6 @@
 .btn{min-height:44px;padding:0 18px;border:1px solid rgba(229,215,185,.24);background:transparent;color:var(--ivory);font:600 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
 .btn:hover{border-color:var(--ivory)}
 .btn.on{border-color:var(--gold);color:var(--gold);background:rgba(198,166,107,.07)}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn.gold{border-color:rgba(198,166,107,.6);color:var(--gold)}
+.btn.gold:hover{border-color:var(--gold);background:rgba(198,166,107,.07)}

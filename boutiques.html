@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boutiques et rendez-vous — CHRONOS</title>
+<meta name="description" content="Les boutiques CHRONOS à Genève, Paris, Londres et Tokyo, et la manufacture dans le Jura : heure locale, horaires et prise de rendez-vous. Maison imaginaire, prototype de site vitrine.">
+<meta name="theme-color" content="#090909">
+<link rel="canonical" href="https://existing-prog.github.io/chronos/boutiques.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="CHRONOS">
+<meta property="og:title" content="Boutiques et rendez-vous — CHRONOS">
+<meta property="og:description" content="Genève, Paris, Londres, Tokyo et la manufacture : prendre rendez-vous pour voir une montre de près. Maison imaginaire, prototype de site vitrine.">
+<meta property="og:url" content="https://existing-prog.github.io/chronos/boutiques.html">
+<meta property="og:image" content="https://existing-prog.github.io/chronos/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CHRONOS, L'art du temps : montre en acier au cadran obsidienne sur fond noir">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body data-page="boutiques">
+<!-- @sprite -->
+<!-- @chrome -->
+<!-- @header -->
+<main id="contenu" tabindex="-1">
+  <section class="pg-hero">
+    <div class="wrap">
+      <p class="k">Boutiques <em>·</em> sur rendez-vous</p>
+      <h1>Voir de près</h1>
+      <p class="lead">Une montre se juge au poignet. Nos salons reçoivent sur rendez-vous, le temps qu'il faut : pour découvrir une collection, préparer une pièce unique ou confier une révision.</p>
+      <p class="hint"><a href="#rdv">Prendre rendez-vous</a></p>
+      <small class="note">Maison imaginaire : boutiques et horaires fictifs.</small>
+    </div>
+  </section>
+
+  <section class="bq" aria-labelledby="bqTitle">
+    <div class="wrap">
+      <div class="ruler"></div>
+      <div class="bq-head" data-reveal>
+        <div><p class="k">Quatre villes <em>·</em> une manufacture</p><h2 id="bqTitle">Les boutiques</h2></div>
+        <p>L'heure affichée est l'heure locale de chaque boutique, en ce moment.</p>
+      </div>
+      <ul class="bq-list" id="bqList"></ul>
+    </div>
+  </section>
+
+  <section class="rdv" id="rdv" aria-labelledby="rdvTitle">
+    <div class="wrap rdv-grid">
+      <div class="rdv-intro" data-reveal>
+        <p class="k">Rendez-vous <em>·</em> réponse sous 48 h</p>
+        <h2 id="rdvTitle">Réserver un moment</h2>
+        <p>Choisissez une boutique et une date : un conseiller vous écrit pour confirmer l'heure exacte. Les champs marqués d'un astérisque sont obligatoires.</p>
+        <p class="proto">Prototype : ce formulaire vérifie votre saisie mais n'envoie ni n'enregistre aucune donnée.</p>
+      </div>
+      <div class="rdv-box">
+        <form id="rdvForm" novalidate>
+          <div class="err-sum" id="errSum" tabindex="-1" hidden><p>Le formulaire contient des erreurs :</p><ul></ul></div>
+
+          <div class="f">
+            <label for="f-bq">Boutique <abbr title="obligatoire">*</abbr></label>
+            <select id="f-bq" name="boutique" required aria-describedby="e-bq"><option value="">Choisir une boutique</option></select>
+            <p class="f-err" id="e-bq"></p>
+          </div>
+
+          <fieldset class="f">
+            <legend>Motif de la visite <abbr title="obligatoire">*</abbr></legend>
+            <div class="chips">
+              <input type="radio" id="m-col" name="motif" value="Découvrir une collection" required aria-describedby="e-motif"><label for="m-col">Découvrir une collection</label>
+              <input type="radio" id="m-uni" name="motif" value="Préparer une pièce unique"><label for="m-uni">Préparer une pièce unique</label>
+              <input type="radio" id="m-sav" name="motif" value="Entretien ou révision"><label for="m-sav">Entretien ou révision</label>
+            </div>
+            <p class="f-err" id="e-motif"></p>
+          </fieldset>
+
+          <div class="f cfg-att" id="cfgAtt" hidden>
+            <input type="checkbox" id="f-cfg" name="config" checked><label for="f-cfg">Joindre ma configuration : <b id="cfgAttName"></b> <code id="cfgAttRef"></code></label>
+          </div>
+
+          <div class="f-row">
+            <div class="f">
+              <label for="f-date">Date souhaitée <abbr title="obligatoire">*</abbr></label>
+              <input type="date" id="f-date" name="date" required aria-describedby="h-date e-date">
+              <p class="f-help" id="h-date">Au plus tôt demain, au plus tard dans trois mois.</p>
+              <p class="f-err" id="e-date"></p>
+            </div>
+            <fieldset class="f">
+              <legend>Moment <abbr title="obligatoire">*</abbr></legend>
+              <div class="chips">
+                <input type="radio" id="c-am" name="creneau" value="Matin" required aria-describedby="e-creneau"><label for="c-am">Matin</label>
+                <input type="radio" id="c-pm" name="creneau" value="Après-midi"><label for="c-pm">Après-midi</label>
+                <input type="radio" id="c-soir" name="creneau" value="Fin de journée"><label for="c-soir">Fin de journée</label>
+              </div>
+              <p class="f-err" id="e-creneau"></p>
+            </fieldset>
+          </div>
+
+          <div class="f-row">
+            <div class="f">
+              <label for="f-prenom">Prénom <abbr title="obligatoire">*</abbr></label>
+              <input type="text" id="f-prenom" name="prenom" autocomplete="given-name" required aria-describedby="e-prenom">
+              <p class="f-err" id="e-prenom"></p>
+            </div>
+            <div class="f">
+              <label for="f-nom">Nom <abbr title="obligatoire">*</abbr></label>
+              <input type="text" id="f-nom" name="nom" autocomplete="family-name" required aria-describedby="e-nom">
+              <p class="f-err" id="e-nom"></p>
+            </div>
+          </div>
+          <div class="f-row">
+            <div class="f">
+              <label for="f-email">E-mail <abbr title="obligatoire">*</abbr></label>
+              <input type="email" id="f-email" name="email" autocomplete="email" required aria-describedby="h-email e-email" spellcheck="false">
+              <p class="f-help" id="h-email">Pour vous confirmer l'heure du rendez-vous.</p>
+              <p class="f-err" id="e-email"></p>
+            </div>
+            <div class="f">
+              <label for="f-tel">Téléphone <span class="opt">(facultatif)</span></label>
+              <input type="tel" id="f-tel" name="tel" autocomplete="tel" aria-describedby="e-tel">
+              <p class="f-err" id="e-tel"></p>
+            </div>
+          </div>
+          <div class="f">
+            <label for="f-msg">Message <span class="opt">(facultatif)</span></label>
+            <textarea id="f-msg" name="message" rows="4" maxlength="800" aria-describedby="h-msg"></textarea>
+            <p class="f-help" id="h-msg">Un modèle, une question, une contrainte d'horaire. 800 caractères au plus.</p>
+          </div>
+          <div class="f f-check">
+            <input type="checkbox" id="f-ok" name="consent" required aria-describedby="e-ok"><label for="f-ok">J'accepte que CHRONOS utilise ces informations pour organiser ce rendez-vous, et pour rien d'autre. <abbr title="obligatoire">*</abbr></label>
+            <p class="f-err" id="e-ok"></p>
+          </div>
+          <button class="btn gold submit" type="submit">Demander ce rendez-vous</button>
+        </form>
+
+        <div class="rdv-done" id="rdvDone" tabindex="-1" hidden>
+          <p class="k">Demande prête</p>
+          <h3>Merci, <span id="dName"></span>.</h3>
+          <p>Dans une vraie boutique, un conseiller vous écrirait sous 48 h à <b id="dMail"></b> pour confirmer l'heure.</p>
+          <dl class="spec" id="dSpec"></dl>
+          <p class="proto">Prototype : rien n'a été envoyé ni enregistré.</p>
+          <button class="btn" type="button" id="rdvAgain">Faire une autre demande</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<!-- @footer -->
+<script type="module" src="/src/pages/boutiques.js"></script>
+</body>
+</html>

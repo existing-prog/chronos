@@ -126,5 +126,153 @@
   "w": 960,
   "h": 540,
   "samples": 112
+ },
+ {
+  "ref": "N-01",
+  "mode": "shot",
+  "hide": [
+   "back",
+   "case",
+   "strap",
+   "bezel",
+   "crystal",
+   "crown",
+   "stem"
+  ],
+  "pose": [
+   0.6,
+   2.9,
+   0.4
+  ],
+  "aim": "bridges",
+  "dist": 80,
+  "fov": 20,
+  "fstop": 10,
+  "out": "blender/renders/g1_mouvement.png",
+  "w": 1500,
+  "h": 1000,
+  "samples": 80
+ },
+ {
+  "ref": "N-01",
+  "mode": "shot",
+  "hide": [
+   "back",
+   "case",
+   "strap",
+   "bezel",
+   "crystal",
+   "crown",
+   "stem"
+  ],
+  "pose": [
+   0.45,
+   3.35,
+   0.2
+  ],
+  "aim": "balance",
+  "dist": 62,
+  "fov": 17,
+  "fstop": 8,
+  "out": "blender/renders/g2_balancier.png",
+  "w": 1500,
+  "h": 1000,
+  "samples": 80
+ },
+ {
+  "ref": "N-01",
+  "mode": "shot",
+  "hide": [
+   "back",
+   "case",
+   "strap",
+   "bezel",
+   "crystal",
+   "crown",
+   "stem"
+  ],
+  "pose": [
+   0.35,
+   3.0,
+   -0.3
+  ],
+  "aim": "ratchet",
+  "dist": 58,
+  "fov": 16,
+  "fstop": 8,
+  "out": "blender/renders/g3_rochet.png",
+  "w": 1500,
+  "h": 1000,
+  "samples": 80
+ },
+ {
+  "ref": "A-01",
+  "mode": "shot",
+  "pose": [
+   -0.15,
+   0.35,
+   0.2
+  ],
+  "target": [
+   -4,
+   2,
+   1
+  ],
+  "dist": 75,
+  "fov": 16,
+  "fstop": 7,
+  "out": "blender/renders/g4_cadran.png",
+  "w": 1500,
+  "h": 1000,
+  "samples": 80
+ },
+ {
+  "ref": "H-02",
+  "mode": "shot",
+  "pose": [
+   0.25,
+   -1.1,
+   0.0
+  ],
+  "target": [
+   19,
+   0,
+   -1
+  ],
+  "dist": 85,
+  "fov": 18,
+  "fstop": 8,
+  "offset": [
+   -4,
+   0
+  ],
+  "out": "blender/renders/g5_couronne.png",
+  "w": 1500,
+  "h": 1000,
+  "samples": 80
+ },
+ {
+  "ref": "N-02",
+  "mode": "shot",
+  "pose": [
+   0.3,
+   3.3,
+   0.1
+  ],
+  "target": [
+   0,
+   0,
+   -6
+  ],
+  "dist": 150,
+  "fov": 18,
+  "fstop": 9,
+  "out": "blender/renders/g6_fond.png",
+  "w": 1500,
+  "h": 1000,
+  "samples": 80,
+  "hideMat": [
+   "backGlass"
+  ]
  }
 ]

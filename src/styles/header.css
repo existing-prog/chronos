@@ -1,18 +1,35 @@
-header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px max(20px,5vw);background:transparent;border-bottom:1px solid transparent;transition:background .8s var(--ease),border-color .8s var(--ease)}
-header.solid{background:rgba(9,9,9,.94);border-bottom-color:var(--line)}
-.mark{display:flex;align-items:center;gap:14px;text-decoration:none;padding:6px 0}
+header{position:fixed;top:0;left:0;right:0;z-index:9;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px max(20px,5vw);background:transparent;border-bottom:1px solid transparent;transition:background .8s var(--ease),border-color .8s var(--ease)}
+header.solid,.menu-open header{background:rgba(9,9,9,.94);border-bottom-color:var(--line)}
+.mark{display:flex;align-items:center;gap:14px;text-decoration:none;padding:6px 0;position:relative;z-index:2}
 .mark svg{width:34px;height:34px;color:var(--gold);flex:none}
 .mark b{font:400 20px/1 var(--serif);letter-spacing:.42em;color:var(--ivory)}
-header nav{display:flex;align-items:center;gap:26px}
-header nav a{text-decoration:none;font:500 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gun);padding:14px 0}
-header nav a:hover{color:var(--ivory)}
+header nav{display:flex;align-items:center;gap:26px;margin-left:auto}
+header nav a{text-decoration:none;font:500 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gun);padding:14px 0;transition:color .4s}
+header nav a:hover,header nav a[aria-current]{color:var(--ivory)}
+header nav a[aria-current]{box-shadow:inset 0 -1px var(--gold)}
+.hd-act{display:flex;align-items:center;gap:12px;position:relative;z-index:2}
 .snd{display:flex;align-items:center;gap:9px;min-height:44px;padding:0 14px;border:1px solid var(--line);background:transparent;color:var(--gun);font:500 13px var(--mono);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
 .snd:hover{color:var(--ivory)}.snd.on{color:var(--gold);border-color:rgba(198,166,107,.5)}
+body:not([data-page=home]) .snd,.no3d .snd{display:none}
 .eq{display:flex;align-items:flex-end;gap:2px;height:12px}
 .eq i{width:2px;height:4px;background:currentColor}
 .snd.on .eq i{animation:eq .5s ease-in-out infinite alternate}.snd.on .eq i:nth-child(2){animation-delay:-.2s}.snd.on .eq i:nth-child(3){animation-delay:-.35s}
 @keyframes eq{from{height:3px}to{height:12px}}
-@media(max-width:1180px){header nav a:nth-child(-n+2){display:none}}
-@media(max-width:820px){header nav a:nth-child(4){display:none}}
-@media(max-width:600px){header nav{gap:14px}.mark b{display:none}}
-@media(max-width:440px){header nav a:nth-child(5){display:none}}
+.menu-b{display:none;align-items:center;gap:12px;min-height:44px;padding:0 14px;border:1px solid var(--line);background:transparent;color:var(--ivory);font:500 13px var(--mono);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.bars{position:relative;width:18px;height:8px}
+.bars i{position:absolute;left:0;right:0;height:1px;background:var(--gold);transition:transform .5s var(--ease),top .5s var(--ease)}
+.bars i:first-child{top:0}.bars i:last-child{top:7px}
+.menu-b[aria-expanded=true] .bars i:first-child{top:4px;transform:rotate(45deg)}
+.menu-b[aria-expanded=true] .bars i:last-child{top:4px;transform:rotate(-45deg)}
+@media(max-width:1179px){
+  .menu-b{display:flex}
+  header nav{position:fixed;inset:0;z-index:1;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;margin:0;padding:96px max(20px,8vw) 48px;background:var(--bg);visibility:hidden;opacity:0;transition:opacity .5s var(--ease),visibility 0s .5s;overflow-y:auto}
+  header nav::before{content:'';position:absolute;right:-30vmin;top:50%;width:90vmin;height:90vmin;transform:translateY(-50%);border-radius:50%;border:1px dashed rgba(229,215,185,.08);pointer-events:none}
+  .menu-open header nav{visibility:visible;opacity:1;transition:opacity .5s var(--ease)}
+  header nav a{display:flex;align-items:baseline;gap:18px;width:100%;max-width:560px;padding:14px 0;border-bottom:1px solid var(--line);font:400 clamp(30px,7vw,48px)/1.1 var(--serif);letter-spacing:0;text-transform:none;color:var(--ivory);counter-increment:nav}
+  header nav a::before{content:counter(nav,decimal-leading-zero);font:500 12px var(--mono);letter-spacing:.14em;color:var(--gold)}
+  header nav{counter-reset:nav}
+  header nav a[aria-current]{box-shadow:none;color:var(--gold)}
+  .menu-open{overflow:hidden}
+}
+@media(max-width:600px){.mark b{display:none}}

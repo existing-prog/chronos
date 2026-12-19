@@ -1,4 +1,4 @@
-#cur,#curDot{position:fixed;left:0;top:0;z-index:9;pointer-events:none;display:none}
+#cur,#curDot{position:fixed;left:0;top:0;z-index:10;pointer-events:none;display:none}
 #cur{width:36px;height:36px;margin:-18px 0 0 -18px;border:1px solid rgba(198,166,107,.55);border-radius:50%;transition:width .5s var(--ease),height .5s var(--ease),margin .5s var(--ease),border-color .5s}
 #cur.hov{width:64px;height:64px;margin:-32px 0 0 -32px;border-color:rgba(229,215,185,.7)}
 #curDot{width:4px;height:4px;margin:-2px 0 0 -2px;background:var(--gold);border-radius:50%}

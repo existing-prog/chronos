@@ -27,4 +27,8 @@ for ref, L in looks.items():
     comp(f'renders/{ref}.png', f'final/{ref}.jpg', L['col'])
 for col in BG:
     if os.path.exists(f'renders/macro_{col}.png'): comp(f'renders/macro_{col}.png', f'final/macro_{col}.jpg', col, 0.3, 0.25)
+# gallery close-ups (render_watch.py, mode "shot")
+GAL = {'g1_mouvement': 'noctis', 'g2_balancier': 'noctis', 'g3_rochet': 'noctis', 'g4_cadran': 'astrum', 'g5_couronne': 'heritage', 'g6_fond': 'noctis'}
+for name, col in GAL.items():
+    if os.path.exists(f'renders/{name}.png'): comp(f'renders/{name}.png', f'final/{name}.jpg', col, 0.3, 0.3)
 print('ok')

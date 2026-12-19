@@ -28,8 +28,31 @@ if (matchMedia('(pointer: fine)').matches && !reduce) {
   const gr = document.getElementById('grain'); gr.style.backgroundImage = `url(${c.toDataURL()})`; gr.style.mixBlendMode = 'overlay';
 }
 
-if (matchMedia('(pointer: fine)').matches) addEventListener('pointermove', e => {
-  document.getElementById('stage').style.setProperty('--mx', (e.clientX / innerWidth * 100).toFixed(1) + '%');
-  document.getElementById('stage').style.setProperty('--my', (e.clientY / innerHeight * 100).toFixed(1) + '%');
+const stage = document.getElementById('stage');
+if (stage && matchMedia('(pointer: fine)').matches) addEventListener('pointermove', e => {
+  stage.style.setProperty('--mx', (e.clientX / innerWidth * 100).toFixed(1) + '%');
+  stage.style.setProperty('--my', (e.clientY / innerHeight * 100).toFixed(1) + '%');
 });
+
+initMenu();
+}
+
+// The current page is marked in the navigation; on small screens the links
+// live in a full-screen menu that closes with Escape, a
+// link, or the button, and gives focus back to the button.
+function initMenu() {
+  const page = document.body.dataset.page;
+  for (const a of document.querySelectorAll('#nav a')) if (a.dataset.nav === page) a.setAttribute('aria-current', 'page');
+  const btn = document.getElementById('menuBtn'), nav = document.getElementById('nav'), root = document.documentElement;
+  const label = btn.querySelector('.menu-t');
+  const set = open => {
+    root.classList.toggle('menu-open', open);
+    for (const el of document.querySelectorAll('main, footer, .skip')) el.inert = open;   // the page behind the menu is out of reach
+    btn.setAttribute('aria-expanded', String(open)); label.textContent = open ? 'Fermer' : 'Menu';
+    if (open) nav.querySelector('a').focus();
+  };
+  btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+  nav.addEventListener('click', e => { if (e.target.closest('a') && root.classList.contains('menu-open')) set(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { set(false); btn.focus(); } });
+  matchMedia('(min-width: 1180px)').addEventListener('change', e => { if (e.matches) set(false); });
 }

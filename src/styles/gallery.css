@@ -1,0 +1,33 @@
+#galerie{position:relative;z-index:3;background:var(--bg);padding:72px 0 96px}
+#galerie>.wrap{padding:0 max(20px,5vw);box-sizing:content-box}
+.gal-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 72px;align-items:end;margin-bottom:48px}
+.gal-head p{margin:0 0 20px;color:var(--mute)}
+.gal-nav{display:flex;align-items:center;gap:10px}
+.gal-nav .btn{width:52px;padding:0;font:400 18px var(--sans)}
+.gal-count{min-width:86px;text-align:center;font:500 13px var(--mono);letter-spacing:.14em;color:var(--gold)}
+.gal-strip{list-style:none;margin:0;padding:0 max(20px,calc((100vw - 1240px)/2)) 22px;display:flex;gap:clamp(16px,2.4vw,32px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 max(20px,calc((100vw - 1240px)/2));scrollbar-width:thin;scrollbar-color:rgba(198,166,107,.5) transparent;overscroll-behavior-x:contain}
+.gal-strip:focus-visible{outline:1px solid var(--gold);outline-offset:-1px}
+.gal-it{flex:none;width:min(68vw,860px);scroll-snap-align:start}
+.gal-it figure{margin:0}
+.gal-zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.gal-zoom .ph{display:block;aspect-ratio:3/2}
+.gal-zoom img{transition:opacity 1.6s var(--ease),transform 1.4s var(--ease)}
+.gal-zoom:hover img.in{transform:scale(1.03)}
+.gal-zoom:focus-visible{outline-offset:6px}
+.gal-it figcaption{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.gal-it figcaption .k{margin:0;padding-top:4px}
+.gal-it figcaption span{font:italic 400 19px/1.4 var(--serif);color:var(--mute)}
+#galBox{width:min(1280px,94vw);max-width:none;max-height:94vh;padding:0;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+#galBox::backdrop{background:rgba(5,5,5,.9)}
+#galBox figure{margin:0}
+#galBox img{display:block;width:100%;height:auto;max-height:calc(94vh - 150px);object-fit:contain;background:#0d0b0a}
+#galBox figcaption{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;padding:18px 22px 0}
+#galBox figcaption .k{margin:0;padding-top:4px}
+#galBox figcaption span{font:italic 400 19px/1.4 var(--serif);color:var(--mute)}
+.gb-nav{display:flex;gap:10px;justify-content:flex-end;padding:16px 22px 20px}
+.gb-nav .btn:not(#gbX){width:52px;padding:0;font:400 18px var(--sans)}
+@media(max-width:820px){
+  .gal-head{grid-template-columns:minmax(0,1fr)}
+  .gal-it{width:86vw}
+  .gal-it figcaption,#galBox figcaption{grid-template-columns:minmax(0,1fr)}
+}
