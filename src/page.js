@@ -1,4 +1,4 @@
-// Shared start for the inner pages: fonts, base styles, header, footer, cursor and grain.
+// Shared start for the inner pages: fonts, base styles, header, footer and grain.
 import './styles/fonts.css';
 import './styles/base.css';
 import './styles/header.css';

@@ -50,10 +50,8 @@ document.getElementById('colList').addEventListener('click', e => {
   const ph = document.getElementById('mdlPh'); ph.style.setProperty('--b0', c.bg[0]); ph.style.setProperty('--b1', c.bg[1]);
   const img = document.getElementById('mdlImg'); img.classList.remove('in'); img.alt = m.name;
   img.src = `img/${m.ref}.webp`; img.decode().then(() => img.classList.add('in')).catch(() => img.classList.add('in'));
-  document.documentElement.classList.remove('cc');
   try { mdl.showModal(); } catch (err) { mdl.setAttribute('open', ''); }
 });
 document.getElementById('mdlX').addEventListener('click', () => mdl.close());
-mdl.addEventListener('close', () => { if (document.getElementById('cur').style.display === 'block') document.documentElement.classList.add('cc'); });
 mdl.addEventListener('click', e => { if (e.target === mdl) mdl.close(); });
 }

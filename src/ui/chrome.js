@@ -1,24 +1,10 @@
-// Site chrome: header that turns solid on scroll, desktop cursor, film grain,
+// Site chrome: header that turns solid on scroll, film grain,
 // and the soft light that follows the pointer.
-import { reduceMotion as reduce } from '../lib/math.js';
 
 export function initChrome() {
 const hdr = document.getElementById('top');
 const onScroll = () => hdr.classList.toggle('solid', scrollY > 40);
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
-// custom cursor, desktop only
-if (matchMedia('(pointer: fine)').matches && !reduce) {
-  const ring = document.getElementById('cur'), dot = document.getElementById('curDot');
-  let cx = -100, cy = -100, rx = -100, ry = -100;
-  ring.style.display = dot.style.display = 'block'; document.documentElement.classList.add('cc');
-  addEventListener('pointermove', e => { cx = e.clientX; cy = e.clientY; dot.style.transform = `translate(${cx}px,${cy}px)`; });
-  addEventListener('pointerover', e => ring.classList.toggle('hov', !!e.target.closest('a,button,label,input,.card')));
-  document.addEventListener('pointerleave', () => { ring.style.opacity = dot.style.opacity = '0'; });
-  document.addEventListener('pointerenter', () => { ring.style.opacity = dot.style.opacity = '1'; });
-  const follow = () => { rx += (cx - rx) * 0.16; ry += (cy - ry) * 0.16; ring.style.transform = `translate(${rx.toFixed(1)}px,${ry.toFixed(1)}px)`; requestAnimationFrame(follow); };
-  follow();
-}
 
 // film grain tile
 {

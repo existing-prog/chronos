@@ -41,7 +41,6 @@ export function initGallery() {
   strip.addEventListener('click', e => {
     const b = e.target.closest('.gal-zoom'); if (!b) return;
     opener = b; show(+b.dataset.i);
-    document.documentElement.classList.remove('cc');
     try { box.showModal(); } catch (err) { box.setAttribute('open', ''); }
   });
   document.getElementById('gbPrev').addEventListener('click', () => show(open - 1));
@@ -53,7 +52,6 @@ export function initGallery() {
   });
   box.addEventListener('click', e => { if (e.target === box) box.close(); });
   box.addEventListener('close', () => {
-    if (document.getElementById('cur').style.display === 'block') document.documentElement.classList.add('cc');
     go(open); opener && items[open].querySelector('.gal-zoom').focus({ preventScroll: true });
   });
 }

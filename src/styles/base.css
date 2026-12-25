@@ -13,3 +13,8 @@ main:focus{outline:none}
 .k em{font-style:normal;color:var(--gold)}
 .mono{width:100%;height:100%;display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Drawn by the system, not by the page: it never trails, even while the 3D is busy. */
+@media(pointer:fine){
+  html{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cg fill='none'%3E%3Ccircle cx='16' cy='16' r='11' stroke='%23090909' stroke-opacity='.45' stroke-width='2.8'/%3E%3Ccircle cx='16' cy='16' r='11' stroke='%23C6A66B' stroke-width='1.2'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%23C6A66B' stroke='%23090909' stroke-opacity='.6'/%3E%3C/svg%3E") 16 16,auto}
+  a,button,label,summary,select,input:not([type=text],[type=email],[type=tel],[type=date]),.card,.opts label,.chips label,.cfg-att label,.f-check label,.gal-zoom{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cg fill='none'%3E%3Ccircle cx='16' cy='16' r='14' stroke='%23090909' stroke-opacity='.45' stroke-width='3.2'/%3E%3Ccircle cx='16' cy='16' r='14' stroke='%23E5D7B9' stroke-width='1.6'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%23E5D7B9' stroke='%23090909' stroke-opacity='.6'/%3E%3C/svg%3E") 16 16,pointer!important}
+}

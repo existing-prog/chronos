@@ -17,7 +17,7 @@ Projet personnel de conception et de développement : identité, direction artis
 - **Galerie macro** : six gros plans rendus dans Blender (mouvement, balancier, rochet, cadran, couronne, fond saphir), bande défilante au doigt, au clavier ou aux flèches, visionneuse en grand.
 - **Histoire** (`histoire.html`) : frise de dix dates qui défile à l'horizontale pendant le scroll sur ordinateur, avec une échelle graduée de 1897 à aujourd'hui dont l'aiguille suit l'année affichée. Simple liste sur téléphone ou avec « réduire les animations ».
 - **Boutiques** (`boutiques.html`) : heure locale en direct dans chaque ville sur un petit cadran, ouvert ou fermé selon les horaires, et formulaire de rendez-vous : validation accessible (messages reliés aux champs, récapitulatif des erreurs), jours de fermeture vérifiés, configuration du configurateur jointe à la demande. Le formulaire n'envoie rien.
-- **Ambiance** : son de tic-tac synthétisé en Web Audio, lumière qui change selon le chapitre, grain, poussières, curseur personnalisé sur ordinateur.
+- **Ambiance** : son de tic-tac synthétisé en Web Audio, lumière qui change selon le chapitre, grain, poussières, curseur dessiné en CSS sur ordinateur (rendu par le système, donc sans retard).
 
 ## Stack
 
@@ -89,7 +89,7 @@ src/
   ui/configurator.js       configurateur
   ui/collections.js        cartes et fiche technique (<dialog>)
   ui/complications.js      les quatre complications en SVG
-  ui/chrome.js             en-tête, menu mobile, curseur, grain
+  ui/chrome.js             en-tête, menu mobile, grain
   ui/gallery.js            galerie macro et visionneuse
   ui/reveals.js            apparitions du texte, entrée du héros
   audio/tick.js            tic-tac synthétisé
