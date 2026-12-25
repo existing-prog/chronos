@@ -2,12 +2,15 @@
 // and smooth bridge outlines.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { TAU } from '../lib/math.js';
-export { RoundedBoxGeometry };
+export { RoundedBoxGeometry, mergeGeometries };
 
 export const zUp = g => { g.rotateX(Math.PI / 2); return g; };
 export const xAxis = g => { g.rotateZ(Math.PI / 2); return g; };
 export const lathe = pts => zUp(new THREE.LatheGeometry(pts.map(([r, z]) => new THREE.Vector2(r, z)), 128));
+/** Lathe with crisp edges: each point pair is its own band, as if turned on a machine. */
+export const latheHard = (pts, seg = 160) => mergeGeometries(pts.slice(1).map((p, i) => new THREE.LatheGeometry([new THREE.Vector2(...pts[i]), new THREE.Vector2(...p)], seg)).map(zUp));
 export const cyl = (r, h, seg = 48) => zUp(new THREE.CylinderGeometry(r, r, h, seg));
 export const add = (grp, geo, mat, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); grp.add(m); return m; };
 export const extrude = (shape, depth, bevel) => new THREE.ExtrudeGeometry(shape, bevel
@@ -40,4 +43,13 @@ export function blob(pts) {
   const s = new THREE.Shape(); s.moveTo(pts[0][0], pts[0][1]);
   s.splineThru(pts.slice(1).concat([pts[0]]).map(([x, y]) => new THREE.Vector2(x, y)));
   return s;
+}
+
+/** Flat-shaded mesh from quads and triangles given as corner lists. */
+export function facets(faces) {
+  const pos = [];
+  for (const f of faces) for (let i = 1; i < f.length - 1; i++) pos.push(...f[0], ...f[i], ...f[i + 1]);
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(pos.length / 3 * 2), 2));
+  g.computeVertexNormals(); return g;
 }

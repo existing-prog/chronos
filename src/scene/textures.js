@@ -148,17 +148,27 @@ function drawCotes(g, S) {
     g.fillStyle = gr; g.fillRect(i * w, 0, w, S);
   }
 }
-function drawLeather(g, S) {
-  g.fillStyle = '#ece7e1'; g.fillRect(0, 0, S, S);
-  for (let i = 0; i < 9000; i++) {
-    const x = Math.random() * S, y = Math.random() * S, r = Math.random() * 2.2 + 0.6;
-    g.fillStyle = Math.random() < 0.5 ? 'rgba(0,0,0,.08)' : 'rgba(255,255,255,.1)';
-    g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
+// leather grain: small irregular cells (tileable Worley noise), used as relief and as a light tint
+let grain = null;
+function leatherGrain(S) {
+  if (grain) return grain;
+  const n = 44, cs = S / n, px = new Float32Array(n * n), py = new Float32Array(n * n); grain = new Float32Array(S * S); seedR = 23;
+  for (let i = 0; i < n * n; i++) { px[i] = srnd(); py[i] = srnd(); }
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+    const cx = Math.floor(x / cs), cy = Math.floor(y / cs); let d1 = 1e9, d2 = 1e9;
+    for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) {
+      const k = ((cy + j + n) % n) * n + (cx + i + n) % n, dx = (cx + i + px[k]) * cs - x, dy = (cy + j + py[k]) * cs - y, d = dx * dx + dy * dy;
+      if (d < d1) { d2 = d1; d1 = d; } else if (d < d2) d2 = d;
+    }
+    grain[y * S + x] = Math.min(1, (Math.sqrt(d2) - Math.sqrt(d1)) / cs * 1.7);
   }
-  g.strokeStyle = 'rgba(255,250,240,.95)'; g.lineWidth = S * 0.012; g.setLineDash([S * 0.03, S * 0.02]);
-  for (const u of [0.07, 0.93]) { g.beginPath(); g.moveTo(u * S, 0); g.lineTo(u * S, S); g.stroke(); }
-  g.setLineDash([]);
+  return grain;
 }
+const drawGrain = (lo, hi) => (g, S) => {
+  const f = leatherGrain(S), im = g.createImageData(S, S);
+  for (let i = 0; i < S * S; i++) { const v = lo + (hi - lo) * Math.sqrt(f[i]); im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255; }
+  g.putImageData(im, 0, 0);
+};
 function drawEngraving(g, S) {
   const c = S / 2;
   g.fillStyle = '#000'; g.fillRect(0, 0, S, S);
@@ -174,7 +184,8 @@ function drawEngraving(g, S) {
   }
 }
 export const dialTex = canvasTex(1024, drawDial);
-export const leatherTex = canvasTex(512, drawLeather); leatherTex.wrapS = leatherTex.wrapT = THREE.RepeatWrapping;
+export const leatherTex = canvasTex(512, drawGrain(165, 255), 1);
+export const leatherBump = canvasTex(512, drawGrain(0, 255), 1); leatherBump.colorSpace = THREE.NoColorSpace;
 export const engrTex = canvasTex(1024, drawEngraving); engrTex.colorSpace = THREE.NoColorSpace;
 export const perlTex = canvasTex(512, drawPerlage, 6);
 export const cotesTex = canvasTex(256, drawCotes, 0.09); cotesTex.rotation = 0.5;

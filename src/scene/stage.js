@@ -11,10 +11,10 @@ renderer.toneMappingExposure = 0.95;
 
 export const scene = new THREE.Scene();
 const pmrem = new THREE.PMREMGenerator(renderer);
-function studioEnv() {
+function studioEnv(room = 0x24211e, front = 1.3) {
   // a dark studio with softboxes: crisp strip highlights on polished metal
   const sc = new THREE.Scene();
-  sc.add(new THREE.Mesh(new THREE.BoxGeometry(100, 100, 100), new THREE.MeshBasicMaterial({ color: 0x24211e, side: THREE.BackSide })));
+  sc.add(new THREE.Mesh(new THREE.BoxGeometry(100, 100, 100), new THREE.MeshBasicMaterial({ color: room, side: THREE.BackSide })));
   const box = (w, h, k, col, pos) => {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(col).multiplyScalar(k), side: THREE.DoubleSide }));
     m.position.set(...pos); m.lookAt(0, 0, 0); sc.add(m);
@@ -23,12 +23,21 @@ function studioEnv() {
   box(9, 70, 6, 0xfff2e0, [-46, 4, 22]);
   box(7, 70, 4.5, 0xe6eeff, [46, 0, 14]);
   box(44, 9, 2.6, 0xffd6a0, [0, -24, -46]);
-  box(54, 34, 1.3, 0xffffff, [0, 0, 49]);
+  box(54, 34, front, 0xffffff, [0, 0, 49]);
   return pmrem.fromScene(sc, 0.02).texture;
 }
 scene.environment = studioEnv();
+/** Same studio without the big front softbox: keeps dark dials dark when seen straight on. */
+export const dialEnv = studioEnv(0x24211e, 0.3);
+/** Brighter studio for hands and indices, so they stay legible at every angle. */
+export const handEnv = studioEnv(0xb0a899, 1.5);
 export const key = new THREE.DirectionalLight(0xfff0d8, 2.4); key.position.set(40, 50, 70);
 export const rim = new THREE.DirectionalLight(0xd6dbe6, 1.4); rim.position.set(-60, -20, -50);
+// the key light casts the shadows: hands on the dial, bezel on the dial, lugs on the strap
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+key.castShadow = true; key.shadow.mapSize.setScalar(matchMedia('(pointer: coarse)').matches ? 1024 : 2048);
+Object.assign(key.shadow.camera, { left: -44, right: 44, top: 44, bottom: -44, near: 20, far: 190 });
+key.shadow.bias = -0.0004; key.shadow.normalBias = 0.04; key.shadow.radius = 3;
 scene.add(key, rim);
 
 export const camera = new THREE.PerspectiveCamera(30, 1, 1, 1000);

@@ -13,7 +13,7 @@ export const DIALS = {
 /** Configurator options: [colour, label, reference code]. */
 export const METALS = { acier: [0xd9dce1, 'Acier', 'AC'], rose: [0xe2ae96, 'Or rose', 'OR'], champagne: [0xd9bd86, 'Or champagne', 'OC'], platine: [0xcdd0d4, 'Platine', 'PT'] };
 export const DIALN = { noir: ['obsidienne', 'OB'], ivoire: ['ivoire', 'IV'], bronze: ['bronze', 'BZ'], bleu: ['bleu nuit', 'BN'], argent: ['argenté', 'AR'] };
-export const HANDS = { or: [0xd9bd86, 'aiguilles or champagne', 'G'], rhodie: [0xe8eaee, 'aiguilles rhodiées', 'R'], bleui: [0x2b52d6, 'aiguilles bleuies', 'B'] };
+export const HANDS = { or: [0xd9bd86, 'aiguilles or champagne', 'G'], rhodie: [0xe8eaee, 'aiguilles rhodiées', 'R'], bleui: [0x2444a8, 'aiguilles bleuies', 'B'] };
 export const STRAPS = { noir: [0x141312, 'cuir noir', 'N'], tabac: [0x5a3920, 'cuir tabac', 'T'], bleu: [0x1a2440, 'cuir bleu nuit', 'B'], gris: [0x3a3937, 'cuir anthracite', 'A'] };
 
 /** Case metals: colour, roughness and metalness for each finish. */

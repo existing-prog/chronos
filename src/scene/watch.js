@@ -3,8 +3,9 @@
 // bridges and case back. Each part is its own group so it can leave on its own level.
 import * as THREE from 'three';
 import { scene } from './stage.js';
-import { M, P, handM, crownM, crownP, strapM, engM } from './materials.js';
-import { zUp, xAxis, lathe, cyl, add, extrude, gearShape, blob, RoundedBoxGeometry } from './geometry.js';
+import { M, P, handM, secM, crownM, crownP, strapM, stitchM, engM } from './materials.js';
+import { strapGeo, stitchGeo, lugGeo } from './strap.js';
+import { zUp, xAxis, lathe, cyl, add, latheHard, extrude, gearShape, blob, facets } from './geometry.js';
 import { TAU, clamp, smooth } from '../lib/math.js';
 
 export const watch = new THREE.Group(); scene.add(watch);
@@ -24,39 +25,17 @@ const jewel = (grp, x, y, z) => { add(grp, cyl(0.4, 0.14, 20), M.ruby, x, y, z);
 const screwGeo = cyl(0.5, 0.22, 24), slotGeo = new THREE.BoxGeometry(0.85, 0.13, 0.1);
 const screw = (grp, x, y, z, r = 0) => { add(grp, screwGeo, M.blued, x, y, z); const s = add(grp, slotGeo, M.dark, x, y, z - 0.1); s.rotation.z = r; };
 
-// leather strap: a rectangle swept along a curve that bends behind the wrist
-function strapGeo(pts, w0, w1, th, N = 48) {
-  const curve = new THREE.CatmullRomCurve3(pts.map(([y, z]) => new THREE.Vector3(0, y, z)));
-  const len = curve.getLength(), S = [];
-  for (let i = 0; i <= N; i++) {
-    const t = i / N, p = curve.getPointAt(t), T = curve.getTangentAt(t);
-    S.push({ t, p, n: new THREE.Vector3(0, -T.z, T.y).normalize(), w: (w0 + (w1 - w0) * t) / 2 });
-  }
-  const pos = [], nor = [], uv = [], idx = [], X = new THREE.Vector3(1, 0, 0), Xn = new THREE.Vector3(-1, 0, 0);
-  const V = (q, sx, sn) => new THREE.Vector3(sx * q.w, 0, 0).add(q.p).addScaledVector(q.n, sn * th / 2);
-  const strip = (fa, fb, fn, u0, u1) => {
-    const base = pos.length / 3;
-    for (const q of S) {
-      const a = fa(q), b = fb(q), nn = fn(q), vv = q.t * len / 20;
-      pos.push(a.x, a.y, a.z, b.x, b.y, b.z); nor.push(nn.x, nn.y, nn.z, nn.x, nn.y, nn.z); uv.push(u0, vv, u1, vv);
-    }
-    for (let i = 0; i < N; i++) { const k = base + i * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); }
-  };
-  strip(q => V(q, -1, 1), q => V(q, 1, 1), q => q.n, 0, 1);
-  strip(q => V(q, 1, -1), q => V(q, -1, -1), q => q.n.clone().negate(), 1, 0);
-  strip(q => V(q, 1, 1), q => V(q, 1, -1), () => X, 0, 0.04);
-  strip(q => V(q, -1, -1), q => V(q, -1, 1), () => Xn, 0, 0.04);
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
-  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
-  g.setIndex(idx); return g;
+// leather strap closed around the wrist, its stitches and the buckle (strap.js)
+export const buckM = ghostMat(M.polish);
+const strapG = part('strap', 0, { ghost: [strapM, stitchM, buckM], min: 0, casing: true });
+add(strapG, strapGeo, strapM);
+add(strapG, stitchGeo, stitchM);
+{
+  const s = new THREE.Shape(); s.moveTo(-8.7, -4.2); s.lineTo(8.7, -4.2); s.lineTo(8.7, 4.2); s.lineTo(-8.7, 4.2); s.closePath();
+  const h = new THREE.Path(); h.moveTo(-7.5, -2.8); h.lineTo(-7.5, 2.8); h.lineTo(7.5, 2.8); h.lineTo(7.5, -2.8); h.closePath(); s.holes.push(h);
+  add(strapG, new THREE.ExtrudeGeometry(s, { depth: 0.8, bevelEnabled: true, bevelThickness: 0.35, bevelSize: 0.35, bevelSegments: 4 }), buckM, 0, 0, -50.4);
+  add(strapG, new THREE.BoxGeometry(1.2, 7.6, 0.7), buckM, 0, 0, -50.2);
 }
-const strapG = part('strap', 0, { ghost: [strapM], min: 0, casing: true });
-const sGeo = strapGeo([[22.6, -0.6], [27.5, -0.9], [31.5, -2.4], [34.5, -5.2], [36.6, -9], [37.6, -14]], 20.4, 17.4, 1.5);
-add(strapG, sGeo, strapM);
-add(strapG, sGeo.clone().rotateZ(Math.PI), strapM);
-for (const sy of [-1, 1]) add(strapG, xAxis(new THREE.CylinderGeometry(0.4, 0.4, 24.6, 12)), M.steel, 0, sy * 22.6, -0.6);
 
 // crystal
 const glC = M.glass.clone(), edC = M.glassEdge.clone();
@@ -66,23 +45,26 @@ add(crys, new THREE.TorusGeometry(16.9, 0.16, 8, 96), edC, 0, 0, 3.55);
 
 // bezel
 export const bezM = ghostMat(M.polish);
-add(part('bezel', 17.5, { ghost: [bezM], min: 0.12, casing: true }), lathe([[16.7, 2.5], [18.8, 2.5], [19.1, 3.0], [18.4, 3.7], [17.2, 3.9], [16.7, 3.7], [16.7, 2.5]]), bezM);
+add(part('bezel', 17.5, { ghost: [bezM], min: 0.12, casing: true }), latheHard([[19.35, 2.35], [19.35, 2.75], [18.95, 3.05], [17.75, 3.95], [17.2, 4.05], [16.95, 3.85], [16.75, 2.9], [16.35, 1.75]]), bezM);
 
 // hands, each on its own level
 function handPart(name, dz, z) { const piv = new THREE.Group(); piv.position.z = z; part(name, dz).add(piv); return piv; }
+// dauphine hand: two polished facets meeting on a ridge, one always catches the light
 function dauphine(piv, len, w, tail, mat, hubR) {
-  const s = new THREE.Shape(); s.moveTo(0, -tail); s.lineTo(w, 0.6); s.lineTo(0, len); s.lineTo(-w, 0.6); s.closePath();
-  piv.add(new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: 0.1, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 1 }), mat));
-  add(piv, cyl(hubR, 0.22, 32), mat, 0, 0, 0.05);
+  const z = 0.06, r = 0.3, tip = [0, len, z], end = [0, -tail, z], L = [-w, 0.8, z], R = [w, 0.8, z], top = [0, 0.8, r];
+  const lo = p => [p[0], p[1], -0.06];
+  piv.add(new THREE.Mesh(facets([[tip, L, top], [L, end, top], [end, R, top], [R, tip, top],
+    [tip, lo(tip), lo(L), L], [L, lo(L), lo(end), end], [end, lo(end), lo(R), R], [R, lo(R), lo(tip), tip]]), mat));
+  add(piv, cyl(hubR, 0.34, 40), mat, 0, 0, 0.1);
   add(piv, cyl(hubR * 0.55, 0.9, 16), mat, 0, 0, -0.4);
 }
 export const secH = handPart('sec', 15.5, 2.26);
 {
-  const s = new THREE.Shape(); s.moveTo(-0.09, -3.4); s.lineTo(0.09, -3.4); s.lineTo(0.05, 15); s.lineTo(-0.05, 15); s.closePath();
-  secH.add(new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: 0.06, bevelEnabled: false }), M.blued));
-  add(secH, cyl(0.7, 0.08, 24), M.blued, 0, -2.6, 0.03);
-  add(secH, cyl(0.5, 0.25, 24), M.blued, 0, 0, 0.05);
-  add(secH, cyl(0.16, 2.4, 8), M.blued, 0, 0, -1.1);
+  const s = new THREE.Shape(); s.moveTo(-0.13, -3.4); s.lineTo(0.13, -3.4); s.lineTo(0.06, 15); s.lineTo(-0.06, 15); s.closePath();
+  secH.add(new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: 0.06, bevelEnabled: false }), secM));
+  add(secH, cyl(0.7, 0.08, 24), secM, 0, -2.6, 0.03);
+  add(secH, cyl(0.5, 0.25, 24), secM, 0, 0, 0.05);
+  add(secH, cyl(0.16, 2.4, 8), secM, 0, 0, -1.1);
 }
 export const minH = handPart('min', 14, 2.06); dauphine(minH, 13.4, 0.72, 2.0, handM, 0.85);
 export const hourH = handPart('hour', 12.5, 1.86); dauphine(hourH, 9.2, 0.95, 1.6, handM, 1.15);
@@ -92,7 +74,14 @@ const dialG = part('dial', 9.5, { spin: 0.35 });
 add(dialG, new THREE.CircleGeometry(16.6, 128), M.dial, 0, 0, 1.63);
 export const dialSideMesh = add(dialG, zUp(new THREE.CylinderGeometry(16.6, 16.6, 0.25, 128, 1, true)), M.dialSide, 0, 0, 1.5);
 export const idxMeshes = [];
-const idxGeo = new THREE.BoxGeometry(0.8, 2.6, 0.3);
+// applied index: a bar with bevelled sides
+const idxGeo = (() => {
+  const w = 0.44, l = 1.55, i = 0.2, z = 0.34, b = -0.16;
+  const o = [[-w, -l], [w, -l], [w, l], [-w, l]], t = [[-w + i, -l + i], [w - i, -l + i], [w - i, l - i], [-w + i, l - i]];
+  const f = [t.map(([x, y]) => [x, y, z])];
+  for (let k = 0; k < 4; k++) { const n = (k + 1) % 4; f.push([[...o[k], 0.08], [...o[n], 0.08], [...t[n], z], [...t[k], z]], [[...o[k], b], [...o[n], b], [...o[n], 0.08], [...o[k], 0.08]]); }
+  return facets(f);
+})();
 for (let i = 0; i < 12; i++) {
   const a = i / 12 * TAU, offs = i === 0 ? [-0.65, 0.65] : [0];
   for (const o of offs) {
@@ -117,11 +106,9 @@ add(cannon, pinionGeo(0.75, 12, 0.3), M.steel, 0, 0, 1.15);
 // case middle
 export const caseM = ghostMat(M.steel); caseM.roughness = 0.3;
 const caseG = part('case', 0, { ghost: [caseM], min: 0.1, casing: true });
-add(caseG, lathe([[17, -2.6], [19.6, -2.6], [20.4, -1.4], [20.6, 0.4], [20, 1.9], [18.8, 2.5], [17, 2.5], [17, -2.6]]), caseM);
-const lugGeo = new RoundedBoxGeometry(3.2, 8.4, 3.8, 3, 0.9);
-for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
-  const l = add(caseG, lugGeo, caseM, sx * 12.4, sy * 21.2, -0.3); l.rotation.z = -sx * sy * 0.1;
-}
+add(caseG, latheHard([[17, -2.6], [19.5, -2.6], [20.35, -2.0], [20.6, -1.7], [20.6, 1.35], [20.2, 1.75], [19.4, 2.1], [18.6, 2.5], [17, 2.5]]), caseM);
+export const lugM = ghostMat(M.polish); parts.case && seq[seq.length - 1].ghost.push(lugM); lugM.userData.base = 1;
+for (const sx of [-1, 1]) for (const sy of [-1, 1]) { const l = lugGeo(sx, sy); add(caseG, l.body, caseM); add(caseG, l.bevel, lugM); }
 
 // crown, winding stem, keyless works
 const crownG = part('crown', 0, { dx: 10 });
@@ -256,7 +243,7 @@ add(backG, cyl(11.25, 0.35, 96), glB, 0, 0, -3.05);
 add(backG, new THREE.TorusGeometry(11.25, 0.14, 8, 96), edB, 0, 0, -3.05);
 
 // stable material names for the Blender pipeline (blender/render_watch.py maps them)
-Object.entries({ crystal: glC, crystalEdge: edC, bezel: bezM, case: caseM, plate: plM, drumIn, mainspring: springM, bridges: brM, bridgesBev: brBev, cock: ckM, back: bkM, backGlass: glB, backEdge: edB })
+Object.entries({ crystal: glC, crystalEdge: edC, bezel: bezM, case: caseM, plate: plM, drumIn, mainspring: springM, bridges: brM, bridgesBev: brBev, cock: ckM, back: bkM, backGlass: glB, backEdge: edB, lugBevel: lugM, buckle: buckM })
   .forEach(([k, m]) => { m.name = k; });
 
 /* ---------- explode sequence ---------- */
@@ -271,6 +258,12 @@ export function applyExplode(Ex, focus) {
       const o = (1 - (1 - it.min) * p) * (it.casing ? 1 - focus : 1);
       for (const m of it.ghost) { m.opacity = m.userData.base * o; m.depthWrite = o > 0.98 && m.userData.base === 1; }
       it.g.visible = o > 0.01;
+      const cast = o > 0.6; if (it.cast !== cast) { it.cast = cast; it.g.traverse(q => { if (q.isMesh) q.castShadow = cast && !NO_CAST.has(q.material); }); }
     }
   });
 }
+
+/* ---------- shadows ---------- */
+// Opaque parts cast and receive; glass and ghosted parts do not cast.
+const NO_CAST = new Set([glC, edC, glB, edB, engM, stitchM]);
+watch.traverse(o => { if (o.isMesh) { o.castShadow = !NO_CAST.has(o.material); o.receiveShadow = !NO_CAST.has(o.material); } });
