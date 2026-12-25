@@ -3,18 +3,14 @@
 import sys, json, math, tempfile
 from pathlib import Path
 kind, OUT, RW, RH, SPP = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5])
-HERE = Path(__file__).resolve().parent
-nojobs = Path(tempfile.gettempdir()) / 'chronos_nojobs.json'; nojobs.write_text('[]')
-sys.argv = [str(HERE / 'render_watch.py'), str(nojobs)]
-src = (HERE / 'render_watch.py').read_text()
-__file__ = str(HERE / 'render_watch.py')
-exec(src[:src.index("cd = bpy.data.cameras.new")])          # import + house materials + apply_look()
-import bmesh
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bpy, bmesh
+import watch_lib as wl
+from watch_lib import srgb, bsdf
 from mathutils import Vector, Matrix, Euler
-
-looks['default'] = {'col': 'noctis', 'metal': {'color': 0xd9dce1, 'rough': 0.3}, 'hands': 0xd9bd86, 'strap': 0x141312, 'skeleton': False,
-                    'noIdx': False, 'noSec': False, 'chrono': False, 'rubber': False, 'dial': {'side': 0x101010}}
-apply_look('default')
+WEB = str(wl.A) + '/'
+wl.reset(); scn = bpy.context.scene
+W = wl.Watch({'marbre': 'A-01'}.get(kind, 'default')); root, MAT, part_meshes = W.root, W.M, W.part
 mm = lambda x, y, z: Vector((x, y, z)) * 0.001            # Blender axes, millimetres -> metres
 def hide_parts(names):
     for n in names:
@@ -95,9 +91,7 @@ sun = bpy.data.objects.new('sun', sun_d); scn.collection.objects.link(sun)
 def aim_sun(frm): sun.rotation_euler = (Vector((0, 0, 0)) - Vector(frm)).to_track_quat('-Z', 'Y').to_euler()
 fill_d = bpy.data.lights.new('fill2', 'AREA'); fill_d.size = 0.5; fill_d.energy = 6; fill_d.color = (0.9, 0.93, 1)
 fill = bpy.data.objects.new('fill2', fill_d); scn.collection.objects.link(fill)
-for n in ('key', 'rim', 'top', 'fill'):
-    if bpy.data.objects.get(n): bpy.data.objects[n].hide_render = True
-glass_m = MAT['crystal']; steel_m = MAT['steel']
+glass_m, _ = newmat('lens_glass', 0xffffff, 0.0, 0.0, **{'Transmission Weight': 1.0, 'IOR': 1.45}); steel_m = MAT['steel']
 leather_m, lb = newmat('mat_leather', 0x2a2119, 0.78, 0.0, **{'Specular IOR Level': 0.25})
 ground = lambda m: obj_from_bm('ground', (lambda bm: (bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=0.6), bm)[1])(bmesh.new()), m, smooth=False)
 
@@ -113,7 +107,6 @@ if kind == 'etabli':
     black, _ = newmat('holder', 0x151515, 0.4, 0.6)
     lathe('holder', [(14, 0), (24, 0), (24, 4.6), (17, 4.6), (17, 3.1), (14, 3.1)], black)
     hide_parts(['strap', 'crystal', 'bezel', 'case', 'back', 'dial', 'sec', 'min', 'hour', 'hourW', 'minW', 'cannon', 'crown', 'stem', 'keyless'])
-    for o in objs('pusher_'): o.hide_render = True
     root.matrix_world = Matrix.Translation(mm(0, 0, 4.2)) @ Matrix.Rotation(0.6, 4, 'Z') @ Matrix.Rotation(math.pi / 2, 4, 'X') @ Matrix.Diagonal((0.001, 0.001, 0.001, 1))
     tw = tweezers(steel_m); tw.location = mm(9, -5, 15)
     d = Vector((1, 0.4, 0.42)).normalized(); tw.rotation_euler = d.to_track_quat('X', 'Z').to_euler()
@@ -122,42 +115,34 @@ if kind == 'etabli':
     lp = loupe(glass_m); lp.location = mm(-44, 14, 0)
     sd = screwdriver(0xd9bd86, steel_m); sd.location = mm(-6, -33, 2.6); sd.rotation_euler = (0, 0, 0.16)
     aim_sun((-1.4, 0.3, 1.2)); fill.location = mm(90, -120, 40); fill.rotation_euler = (Vector((0, 0, 0)) - fill.location).to_track_quat('-Z', 'Y').to_euler()
+    wl.area('bank', (0.05, 0.03), mm(10, 100, 95), 0.03, (1, 0.97, 0.92), mm(0, 0, 5))      # reflected in the bridges
     shoot((16, -68, 70), (3, -4, 5), 28, 9.0, (2, 0, 6))
 elif kind == 'marbre':
     mar, mb = newmat('marble', 0xffffff, 0.18, 0.0, **{'Coat Weight': 0.7, 'Coat Roughness': 0.05})
     textured(mar, mb, WEB + 'marble.png', 1 / 0.6); ground(mar)
-    hide_parts(['strap'])
-    root.matrix_world = Matrix.Translation(mm(-4, -12, 3.5)) @ Matrix.Rotation(0.55, 4, 'Z') @ Matrix.Rotation(-math.pi / 2, 4, 'X') @ Matrix.Diagonal((0.001, 0.001, 0.001, 1))
-    wg = copy_of('C_0'); wg.scale = (0.001,) * 3; wg.rotation_euler = (math.pi / 2, 0, 0.4); wg.location = mm(28, 26, 0.05)
-    for x, y in ((20, 38), (34, 14)): cylz('screw', 0.9, 0.5, MAT['blued'], mm(x, y, 0.25), segs=24)
-    aim_sun((-1.6, 0.4, 0.55)); sun_d.energy = 3.6; fill.location = mm(60, -120, 80); fill_d.energy = 4
+    # resting on its side, crown up, on the edge of the case and of the strap
+    root.matrix_world = Matrix.Translation(mm(0, 0, 20.4)) @ Matrix.Rotation(0.42, 4, 'Z') @ Matrix.Rotation(-0.235, 4, 'X') @ Matrix.Rotation(-math.pi / 2, 4, 'Y') @ Matrix.Diagonal((0.001, 0.001, 0.001, 1))
+    wg = copy_of('C_0'); wg.scale = (0.001,) * 3; wg.rotation_euler = (math.pi / 2, 0, 0.4); wg.location = mm(-34, -26, 0.05)
+    for x, y in ((-26, -38), (-42, -12)): cylz('screw', 0.9, 0.5, MAT['blued'], mm(x, y, 0.25), segs=24)
+    aim_sun((-1.6, 0.4, 0.55)); sun_d.energy = 2.3; fill.location = mm(330, 40, 60); fill_d.energy = 5
     fill.rotation_euler = (Vector((0, 0, 0)) - fill.location).to_track_quat('-Z', 'Y').to_euler()
-    shoot((8, -96, 170), (2, 8, 0), 30, 5.6, (-4, -12, 3.5))
+    shoot((-34, -196, 92), (0, 8, 15), 21, 8, (0, 0, 20))
 elif kind == 'outils':
     textured(leather_m, lb, WEB + 'grain.png', 11, as_bump=0.12); ground(leather_m)
-    for o in bpy.data.objects:
-        if o.type == 'MESH' and o.name not in ('C_0', 'F_0', 'E_0', 'T_0'): pass
-    root.location = (0, 0, -5)                                 # the watch itself stays out of this plate
-    for o in bpy.data.objects:
-        if o.type == 'MESH' and o.parent is not None and o.name.split('_')[0] in looks.get('__', []): pass
-    for n in list(bpy.data.objects.keys()):
-        o = bpy.data.objects[n]
-        if o.type == 'MESH' and (o.parent is not None and o.users_collection and not o.name.endswith('_copy')) and o.name not in ('ground',):
-            if o.name.split('_')[0] in ('back', 'balance', 'bridges', 'C', 'cannon', 'case', 'cock', 'cover', 'crown', 'crystal', 'dial', 'drum', 'E', 'F', 'fork', 'hair', 'hour', 'hourW', 'index', 'keyless', 'mainspring', 'min', 'minW', 'plate', 'pusher', 'ratchet', 'sec', 'stem', 'strap', 'T', 'bezel'):
-                o.hide_render = True
-    for (c, x, y) in ((0xd9bd86, -34, -4), (0x2b52d6, -20, 6), (0x8a5a3a, -6, -8), (0xd9dce1, 8, 2)):
+    for o in W.meshes: o.hide_render = True                    # the watch itself stays out of this plate
+    for (c, x, y) in ((0xd9bd86, -18, -2), (0x2b52d6, -7, 7), (0x8a5a3a, 4, -4), (0xd9dce1, 15, 4)):
         sd = screwdriver(c, steel_m); sd.location = mm(x, y, 2.6); sd.rotation_euler = (0, 0, -math.pi / 2)
-    tw = tweezers(steel_m); tw.location = mm(26, 28, 1.4); tw.rotation_euler = (math.pi / 2, 0, 0.42)
-    lp = loupe(glass_m); lp.location = mm(52, -30, 0)
+    tw = tweezers(steel_m); tw.location = mm(24, 14, 1.4); tw.rotation_euler = (math.pi / 2, 0, 0.42)
+    lp = loupe(glass_m); lp.location = mm(36, -24, 0)
     tray_m, _ = newmat('tray', 0xbfc3c8, 0.42, 1.0)
-    lathe('tray', [(0, 0), (20, 0), (22, 3.5), (21, 3.5), (19.2, 1), (0, 1)], tray_m, mm(-52, 42, 0))
+    lathe('tray', [(0, 0), (20, 0), (22, 3.5), (21, 3.5), (19.2, 1), (0, 1)], tray_m, mm(-48, 24, 0))
     for i, (src, x, y) in enumerate((('C_0', -7, 4), ('E_0', 6, -5), ('T_0', 4, 8))):
-        g = copy_of(src); g.hide_render = False; g.scale = (0.001,) * 3; g.rotation_euler = (math.pi / 2, 0, i * 0.7); g.location = mm(-52 + x, 42 + y, 1.05 + i * 0.35)
-    for x, y in ((-10, -8), (-3, -12), (10, -11), (12, 2)): cylz('screw', 0.9, 0.5, MAT['blued'], mm(-52 + x, 42 + y, 1.25), segs=24)
-    for x, y in ((-12, 2), (-6, -2)): cylz('jewel', 0.8, 0.4, MAT['ruby'], mm(-52 + x, 42 + y, 1.2), segs=24)
+        g = copy_of(src); g.hide_render = False; g.scale = (0.001,) * 3; g.rotation_euler = (math.pi / 2, 0, i * 0.7); g.location = mm(-48 + x, 24 + y, 1.05 + i * 0.35)
+    for x, y in ((-10, -8), (-3, -12), (10, -11), (12, 2)): cylz('screw', 0.9, 0.5, MAT['blued'], mm(-48 + x, 24 + y, 1.25), segs=24)
+    for x, y in ((-12, 2), (-6, -2)): cylz('jewel', 0.8, 0.4, MAT['ruby'], mm(-48 + x, 24 + y, 1.2), segs=24)
     aim_sun((-2.0, -0.4, 0.7)); sun_d.energy = 3.4; fill.location = mm(80, -100, 100); fill_d.energy = 3
     fill.rotation_euler = (Vector((0, 0, 0)) - fill.location).to_track_quat('-Z', 'Y').to_euler()
-    shoot((0, -26, 205), (0, 2, 0), 26, 8.0, (0, 0, 2))
+    shoot((-4, -30, 172), (-4, 0, 0), 26, 9.0, (-4, 0, 2))
 
 w = bpy.data.worlds.new('w'); scn.world = w; w.use_nodes = True
 cy = scn.cycles; cy.device = 'CPU'; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.02; cy.use_denoising = True

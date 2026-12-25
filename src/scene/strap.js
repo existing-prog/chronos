@@ -8,13 +8,14 @@ import { clamp, sstep } from '../lib/math.js';
 const LINE = [[17.4, 0.1], [21.5, -0.35], [25.5, -1.9], [29.2, -5.2], [31.9, -10.2], [33.4, -17], [33.1, -25], [30.6, -33], [25.6, -39.8], [18.2, -45], [9, -48], [-0.4, -49]];
 const curve = new THREE.CatmullRomCurve3(LINE.map(([y, z]) => new THREE.Vector3(0, y, z)));
 curve.arcLengthDivisions = 600;
-const LEN = curve.getLength(), CASE_R = 20.75, Y0 = LINE[0][0];
+let caseR = 20.75;                                   // the leather is cut to this radius at the case
+const LEN = curve.getLength(), Y0 = LINE[0][0];
 
 const halfWidth = t => 10.15 - 2.0 * sstep(0.1, 0.85, t);
 const thick = t => 3.1 - 1.3 * sstep(0.02, 0.5, t);
 /** Point, normal of the leather at t (0..1 along) and x (mm across). The end is cut to the curve of the case. */
 function frame(t, x) {
-  const start = Math.sqrt(CASE_R * CASE_R - x * x) - Y0, s = clamp((start + (LEN - start) * t) / LEN);
+  const start = Math.sqrt(caseR * caseR - x * x) - Y0, s = clamp((start + (LEN - start) * t) / LEN);
   const p = curve.getPointAt(s), T = curve.getTangentAt(s);
   return { p, n: new THREE.Vector3(0, -T.z, T.y), T, s };
 }
@@ -64,8 +65,12 @@ function stitches() {
   return mergeGeometries(out);
 }
 const flip = g => g.clone().rotateZ(Math.PI);
-export const strapGeo = (() => { const g = half(); return mergeGeometries([g, flip(g)]); })();
-export const stitchGeo = (() => { const g = stitches(); return mergeGeometries([g, flip(g)]); })();
+/** Leather and stitches for a case of radius `r`. */
+export function makeStrap(r) {
+  caseR = r; const g = half(), s = stitches();
+  return { strap: mergeGeometries([g, flip(g)]), stitch: mergeGeometries([s, flip(s)]) };
+}
+export const { strap: strapGeo, stitch: stitchGeo } = makeStrap(20.75);
 
 /* ---------- lugs ---------- */
 // One lug (x > 0, y > 0): stations from inside the case to the tip. Inner side straight
@@ -74,11 +79,11 @@ const LUG = [ // y, inner x, outer x, top z, bottom z
   [10.6, 10.5, 17.6, 1.35, -1.9], [13, 10.5, 16.65, 1.35, -2.2], [15.3, 10.5, 16.05, 1.3, -2.6], [17.6, 10.5, 15.65, 1.15, -3.0], [20, 10.5, 15.2, 0.85, -3.5],
   [22.3, 10.5, 14.7, -0.15, -4.2], [24.3, 10.5, 14.2, -1.5, -4.95], [25.9, 10.55, 13.75, -3.1, -5.6], [26.8, 10.8, 13.3, -4.6, -5.85]];
 /** { body, bevel }: brushed flanks and top, polished chamfers. */
-export function lugGeo(sx, sy) {
-  const sp = [0, 1, 2, 3, 4].map(c => new THREE.CatmullRomCurve3(LUG.map(l => new THREE.Vector3(l[0], l[c], 0)))), N = 28;
+export function lugGeo(sx, sy, { table = LUG, c = 0.95, d = 0.45, straight = false } = {}) {
+  const sp = [0, 1, 2, 3, 4].map(c => { const v = table.map(l => new THREE.Vector3(l[0], l[c], 0)); if (!straight) return new THREE.CatmullRomCurve3(v); const p = new THREE.CurvePath(); v.slice(1).forEach((b, i) => p.add(new THREE.LineCurve3(v[i], b))); return p; }), N = straight ? 60 : 28;
   const st = []; for (let i = 0; i <= N; i++) { const v = sp.map((q, c) => { const p = q.getPoint(i / N); return c ? p.y : p.x; }); st.push(v); }
   // section corners, going round: chamfer c on the top edges
-  const ring = ([y, xi, xo, zt, zb]) => { const c = 0.95, d = 0.45; return [[xi, y, zb], [xi, y, zt - d], [xi + d, y, zt], [xo - c, y, zt], [xo, y, zt - c], [xo, y, zb + d], [xo - d, y, zb]]; };
+  const ring = ([y, xi, xo, zt, zb]) => { return [[xi, y, zb], [xi, y, zt - d], [xi + d, y, zt], [xo - c, y, zt], [xo, y, zt - c], [xo, y, zb + d], [xo - d, y, zb]]; };
   const rings = st.map(ring), n = 7, faceOf = { body: [0, 2, 4, 6], bevel: [1, 3, 5] };
   const flipW = sx * sy < 0, make = list => {
     const pos = [], idx = [];

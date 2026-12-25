@@ -30,7 +30,7 @@ Projet personnel de conception et de développement : identité, direction artis
 ## Qualité
 
 - **Sans WebGL** : le site le détecte avant de télécharger la 3D (540 ko) et affiche à la place une image fixe de la montre (`public/img/poster-*.webp`, capturée depuis la scène). Le reste de la page fonctionne de la même façon.
-- **Images** : WebP avec dimensions déclarées et chargement différé, environ 60 % plus légères que les JPEG d'origine.
+- **Images** : WebP avec dimensions déclarées et chargement différé, en deux tailles (`srcset`) : le téléphone reçoit la petite, les écrans haute densité la grande.
 - **Accessibilité** : lien d'évitement, contour de focus partout, ordre de tabulation vérifié, contrastes AA (le gris anthracite des petits textes est éclairci à `#86827A`, la teinte de marque `#77736B` reste pour les filets), légendes 3D masquées aux lecteurs d'écran car le texte du récit porte la même information, animations coupées avec « réduire les animations ».
 - **Référencement et partage** : description, URL canonique, Open Graph et Twitter avec une image 1200 × 630 (`public/og.jpg`), sitemap, icônes.
 - **Mobile** : dans le configurateur, la caméra place la montre dans l'espace laissé libre au-dessus du panneau, quelle que soit la hauteur de l'écran.
@@ -77,6 +77,8 @@ src/
   scene/materials.js       matériaux PBR
   scene/geometry.js        tours (lathe), roues dentées, contours des ponts
   scene/watch.js           la montre pièce par pièce, et la séquence d'éclatement
+  scene/strap.js           bracelet, coutures et cornes
+  scene/variants.js        boîtiers des quatre collections (export Blender seulement)
   scene/looks.js           habille la même montre en n'importe quel modèle
   scene/dust.js            poussières dans la lumière
   story/timeline.js        chorégraphie du scroll (état partagé `s`)
@@ -101,20 +103,22 @@ tools/export_watch.py      exporte la montre du site vers Blender
 
 Les visuels des collections et les planches ne sont pas des photos. C'est la montre du site, rendue en photoréaliste.
 
-1. **Export** (facultatif, les fichiers sont déjà dans `blender/assets/`) : lancer `npm run dev`, puis
-   `python3 tools/export_watch.py`. Le script écrit la montre en GLB, avec ses pièces et ses matériaux nommés, plus le cadran de chaque modèle tel que le site le dessine.
+1. **Export** : lancer `npm run dev`, puis `python3 tools/export_watch.py`.
+   Le script écrit dans `blender/assets/` une montre par référence (GLB), les cadrans en 3072 px tels que le site les dessine, et les textures (cuir, lunette tachymétrique, gravures). Ces fichiers lourds se régénèrent, ils ne sont pas dans le dépôt.
    Il faut `pip install playwright pillow` puis `playwright install chromium`.
+   Les quatre familles de boîtiers (NOCTIS facetté, ASTRUM fin, VANTAGE tachymètre, HERITAGE classique) sont dans `src/scene/variants.js`, qui ne sert qu'à l'export et n'est pas envoyé aux visiteurs.
 2. **Rendu** avec Blender en module Python (`pip install bpy`) :
    ```bash
-   python3 blender/render_watch.py blender/jobs.json        # 12 modèles, 4 macros, 6 gros plans (mode "shot")
-   python3 blender/stills.py etabli blender/renders/pl_etabli.png 1200 800 128
-   python3 blender/stills.py marbre blender/renders/pl_marbre.png 800 1000 128
-   python3 blender/stills.py outils blender/renders/pl_outils.png 1200 800 128
-   python3 blender/make_tex.py && python3 blender/ecrin.py -- blender/renders/pl_ecrin.png 800 1000
-   python3 blender/composite.py                              # fonds maison + vignettage
+   python3 blender/make_relief.py                            # relief du guillochage
+   python3 blender/render_watch.py blender/jobs.json         # 12 modèles, 4 macros, 6 gros plans
+   python3 blender/stills.py etabli blender/renders/pl_etabli.png 1500 1000 128
+   python3 blender/stills.py marbre blender/renders/pl_marbre.png 1000 1250 128
+   python3 blender/stills.py outils blender/renders/pl_outils.png 1500 1000 128
+   python3 blender/make_tex.py && python3 blender/ecrin.py -- blender/renders/pl_ecrin.png 1000 1250
+   python3 blender/composite.py                              # fonds, cadrage, vignettage, WebP en deux tailles
    ```
-   Compter 2 à 4 minutes par image sur un processeur récent. C'est beaucoup moins avec un GPU : passer `cycles.device` à `GPU`.
-3. Copier les WebP de `blender/final/` dans `public/img/` et convertir les planches en WebP (qualité 80).
+   Compter quelques minutes par image sur un processeur récent. C'est beaucoup moins avec un GPU : passer `cycles.device` à `GPU`.
+3. Copier les WebP de `blender/final/` dans `public/img/`.
 
 ## Crédits
 

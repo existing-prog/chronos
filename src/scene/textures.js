@@ -15,7 +15,7 @@ export function canvasTex(size, draw, rep) {
   t.userData.redraw = () => { draw(c.getContext('2d'), size); t.needsUpdate = true; };
   return t;
 }
-let dialCfg = DIALS.noir;
+let dialCfg = DIALS.noir, printOnly = false;
 /** Switch the dial design and repaint the dial texture. */
 export function setDial(cfg) { dialCfg = cfg; dialTex.userData.redraw(); }
 // the CHRONOS monogram: C inside a graduated wheel (same geometry as the SVG symbol)
@@ -30,7 +30,25 @@ export function drawMono(g, x, y, size, col) {
   g.lineWidth = 0.9 * k; g.beginPath(); g.arc(0, 0, 18.2 * k, -o, o, true); g.stroke();
   g.beginPath(); g.arc(0, 0, 2.2 * k, 0, TAU); g.fill(); g.restore();
 }
+/** Paint a dial at `k` times its size, without the parts the Blender models carry in relief. */
+export function paintDial(cfg, k) {
+  const c = document.createElement('canvas'), keep = dialCfg; c.width = c.height = 1024 * k;
+  const g = c.getContext('2d'); g.scale(k, k); dialCfg = cfg; printOnly = true; drawDial(g, 1024); dialCfg = keep; printOnly = false; return c;
+}
 let seedR = 7; const srnd = () => (seedR = (seedR * 16807) % 2147483647) / 2147483647;
+// constellations as [right ascension (h), declination (deg)] and the figures joining them
+const SKY = [
+  { stars: [[11.06, 61.8], [11.03, 56.4], [11.9, 53.7], [12.26, 57], [12.9, 56], [13.4, 54.9], [13.79, 49.3]], lines: [[0, 1, 2, 3, 0], [3, 4, 5, 6]] },                      // Ursa Major
+  { stars: [[2.53, 89.3], [17.5, 86.6], [16.77, 82], [15.73, 77.8], [14.85, 74.2], [15.35, 71.8], [16.29, 75.8]], lines: [[0, 1, 2, 3, 4, 5, 6, 3]] },                         // Ursa Minor
+  { stars: [[0.15, 59.1], [0.675, 56.5], [0.945, 60.7], [1.43, 60.2], [1.9, 63.7]], lines: [[0, 1, 2, 3, 4]] },                                                                // Cassiopeia
+  { stars: [[20.69, 45.3], [20.37, 40.3], [19.51, 28], [20.77, 34], [19.75, 45.1]], lines: [[0, 1, 2], [3, 1, 4]] },                                                            // Cygnus
+  { stars: [[5.92, 7.4], [5.42, 6.35], [5.53, -0.3], [5.6, -1.2], [5.68, -1.9], [5.24, -8.2], [5.8, -9.7]], lines: [[0, 1, 2, 5, 6, 4, 0], [2, 3, 4]] },                       // Orion
+  { stars: [[10.14, 12], [10.12, 16.8], [10.33, 19.8], [11.24, 20.5], [11.82, 14.6], [11.24, 15.4]], lines: [[0, 1, 2, 3, 4, 5, 0]] },                                         // Leo
+  { stars: [[14.26, 19.2], [14.75, 27.1], [15.26, 33.3], [15.03, 40.4], [14.53, 38.3]], lines: [[0, 1, 2, 3, 4, 0]] },                                                         // Bootes
+  { stars: [[5.28, 46], [5.99, 44.9], [5.99, 37.2], [5.44, 28.6], [4.95, 33.2]], lines: [[0, 1, 2, 3, 4, 0]] },                                                                // Auriga
+  { stars: [[7.58, 31.9], [7.76, 28], [6.63, 16.4], [6.38, 22.5]], lines: [[3, 0, 1, 2]] },                                                                                    // Gemini
+  { stars: [[18.62, 38.8], [18.83, 33.4], [18.98, 32.7]], lines: [[0, 1, 2, 0]] }                                                                                              // Lyra
+];
 const spaced = t => t.split('').join(' ');
 function drawDial(g, S) {
   const c = S / 2, dc = dialCfg, st = dc.style || 'sun';
@@ -62,12 +80,9 @@ function drawDial(g, S) {
     g.setLineDash([]); for (let k = 0; k < 12; k++) { const a = k / 12 * TAU; g.beginPath(); g.moveTo(c + Math.cos(a) * S * 0.06, c + Math.sin(a) * S * 0.06); g.lineTo(c + Math.cos(a) * S * 0.4, c + Math.sin(a) * S * 0.4); g.stroke(); }
     g.restore();
     g.strokeStyle = 'rgba(198,166,107,.75)'; g.fillStyle = '#d6bd88'; g.lineWidth = 2;
-    for (let k = 0; k < 7; k++) {
-      const a0 = srnd() * TAU, r0 = S * (0.12 + srnd() * 0.24), pts = [];
-      for (let j = 0; j < 4 + (k % 3); j++) pts.push([c + Math.cos(a0 + (srnd() - 0.5) * 0.7) * (r0 + (srnd() - 0.5) * S * 0.08), c + Math.sin(a0 + (srnd() - 0.5) * 0.7) * (r0 + (srnd() - 0.5) * S * 0.08)]);
-      g.beginPath(); pts.forEach(([x, y], j) => j ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke();
-      pts.forEach(([x, y]) => { g.beginPath(); g.arc(x, y, 4.5, 0, TAU); g.fill(); });
-    }
+    // the real northern sky, pole at the centre
+    const at = ([ra, dec]) => { const a = -(ra - 22.4) / 24 * TAU, r = (90 - dec) / 100 * S * 0.4; return [c + Math.sin(a) * r, c - Math.cos(a) * r]; };
+    for (const f of SKY) { const p = f.stars.map(at); g.beginPath(); for (const l of f.lines) l.forEach((n, j) => j ? g.lineTo(...p[n]) : g.moveTo(...p[n])); g.stroke(); p.forEach(([x, y]) => { g.beginPath(); g.arc(x, y, 4.2, 0, TAU); g.fill(); }); }
     g.strokeStyle = dc.ink; g.fillStyle = dc.ink;
   }
   // minute track: railway for the classic dials, dial-maker ticks otherwise
@@ -88,26 +103,29 @@ function drawDial(g, S) {
     for (let k = 1; k <= 12; k++) { if (k === 6) continue; const a = k / 12 * TAU; g.fillText(String(k), c + Math.sin(a) * S * 0.355, c - Math.cos(a) * S * 0.355); }
   }
   if (st === 'enamel') {     // small seconds at 6
-    const x = c, y = c + S * 0.22, r = S * 0.07;
+    const x = c, y = c + S * 0.215, r = S * 0.108;
     g.lineWidth = 1.5; g.beginPath(); g.arc(x, y, r, 0, TAU); g.stroke();
     for (let i = 0; i < 60; i++) { const a = i / 60 * TAU, r0 = r * (i % 5 ? 0.84 : 0.74); g.lineWidth = i % 5 ? 1 : 2; g.beginPath(); g.moveTo(x + Math.sin(a) * r0, y - Math.cos(a) * r0); g.lineTo(x + Math.sin(a) * r * 0.96, y - Math.cos(a) * r * 0.96); g.stroke(); }
-    g.strokeStyle = '#2b4fc4'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.sin(2.1) * r * 0.85, y - Math.cos(2.1) * r * 0.85); g.stroke(); g.strokeStyle = dc.ink;
+    g.font = `500 ${S * 0.02}px "IBM Plex Mono", monospace`; for (const n of [15, 30, 45, 60]) { const a = n / 60 * TAU; g.fillText(String(n), x + Math.sin(a) * r * 0.55, y - Math.cos(a) * r * 0.55); }
+    if (!printOnly) { g.strokeStyle = '#2b4fc4'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.sin(2.1) * r * 0.85, y - Math.cos(2.1) * r * 0.85); g.stroke(); g.strokeStyle = dc.ink; }
   }
   if (st === 'chrono') for (const sx of [-1, 1]) {
-    const x = c + sx * S * 0.2, y = c, r = S * 0.085;
+    const x = c + sx * S * 0.2, y = c, r = S * 0.1;
     g.fillStyle = dc.sub; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
     g.strokeStyle = dc.subRing || dc.subInk || dc.ink; g.lineWidth = 2; g.beginPath(); g.arc(x, y, r, 0, TAU); g.stroke();
     g.strokeStyle = dc.subInk || dc.ink;
     for (let i = 0; i < 30; i++) { const a = i / 30 * TAU, r0 = r * (i % 5 ? 0.82 : 0.7); g.lineWidth = i % 5 ? 1 : 2.2; g.beginPath(); g.moveTo(x + Math.sin(a) * r0, y - Math.cos(a) * r0); g.lineTo(x + Math.sin(a) * r * 0.93, y - Math.cos(a) * r * 0.93); g.stroke(); }
+    g.font = `500 ${S * 0.019}px "IBM Plex Mono", monospace`; g.fillStyle = dc.subInk || dc.ink; for (const n of sx < 0 ? [20, 40, 60] : [10, 20, 30]) { const a = n / (sx < 0 ? 60 : 30) * TAU; g.fillText(String(n), x + Math.sin(a) * r * 0.5, y - Math.cos(a) * r * 0.5); }
+    if (printOnly) continue;
     const ha = sx < 0 ? -0.8 : 2.2; g.lineWidth = 3; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.sin(ha) * r * 0.8, y - Math.cos(ha) * r * 0.8); g.stroke();
     g.fillStyle = dc.subInk || dc.ink; g.beginPath(); g.arc(x, y, 5, 0, TAU); g.fill();
   }
   if (st === 'astro') {      // moon-phase aperture at 6
-    const mx = c, my = c + S * 0.215, Rm = S * 0.088;
+    const mx = c, my = c + S * 0.25, Rm = S * 0.118;
     g.save(); g.beginPath(); g.arc(mx, my, Rm, Math.PI, 0); g.closePath(); g.clip();
     g.fillStyle = dc.sky; g.fillRect(mx - Rm, my - Rm, Rm * 2, Rm);
     for (let i = 0; i < 40; i++) { g.fillStyle = 'rgba(229,215,185,.7)'; g.fillRect(mx - Rm + srnd() * Rm * 2, my - srnd() * Rm, 2, 2); }
-    g.fillStyle = '#d6bd88'; g.beginPath(); g.arc(mx + Rm * 0.12, my - Rm * 0.45, Rm * 0.36, 0, TAU); g.fill();
+    if (!printOnly) { g.fillStyle = '#d6bd88'; g.beginPath(); g.arc(mx + Rm * 0.12, my - Rm * 0.45, Rm * 0.36, 0, TAU); g.fill(); }
     g.restore();
     g.fillStyle = dc.base;
     for (const sx of [-1, 1]) { g.beginPath(); g.arc(mx + sx * Rm / 2, my, Rm / 2, Math.PI, 0); g.fill(); }
@@ -117,15 +135,22 @@ function drawDial(g, S) {
     g.beginPath(); g.moveTo(mx - Rm * 1.1, my); g.lineTo(mx + Rm * 1.1, my); g.stroke();
     g.strokeStyle = dc.ink;
   }
+  if (dc.cal) for (const sx of [-1, 1]) {      // annual calendar: month at 9, date at 3
+    const x = c + sx * S * 0.215, r = S * 0.098, L = sx < 0 ? 'JFMAMJJASOND'.split('') : ['1', '6', '11', '16', '21', '26'];
+    g.fillStyle = dc.sky; g.beginPath(); g.arc(x, c, r, 0, TAU); g.fill(); g.strokeStyle = '#C6A66B'; g.lineWidth = 2; g.beginPath(); g.arc(x, c, r, 0, TAU); g.stroke();
+    g.fillStyle = dc.ink; g.strokeStyle = dc.ink; g.font = `500 ${S * 0.0185}px "IBM Plex Mono", monospace`;
+    L.forEach((t, i) => { const a = (sx < 0 ? i / 12 : (+t - 1) / 31) * TAU; g.fillText(t, x + Math.sin(a) * r * 0.74, c - Math.cos(a) * r * 0.74); });
+    for (let i = 0; i < (sx < 0 ? 12 : 31); i++) { const a = i / (sx < 0 ? 12 : 31) * TAU; g.lineWidth = 1.4; g.beginPath(); g.moveTo(x + Math.sin(a) * r * 0.88, c - Math.cos(a) * r * 0.88); g.lineTo(x + Math.sin(a) * r * 0.97, c - Math.cos(a) * r * 0.97); g.stroke(); }
+  }
   if (st === 'skeleton') return;
   g.fillStyle = dc.ink;
   drawMono(g, c, c - S * 0.255, S * 0.095, dc.ink);
   g.font = `500 ${S * 0.046}px "Cormorant Garamond", Georgia, serif`;
   g.fillText('C H R O N O S', c, c - S * 0.165);
   g.font = `500 ${S * 0.019}px "IBM Plex Mono", monospace`;
-  const ny = { chrono: 0.14, astro: 0.075, enamel: 0.1 }[st] ?? 0.19;
+  const ny = { chrono: 0.17, astro: 0.085, enamel: 0.055 }[st] ?? 0.19;
   g.fillText(spaced(dc.name || 'CALIBRE CH-1897'), c, c + S * ny);
-  g.fillText('S U I S S E', c, c + S * (st === 'enamel' ? 0.352 : 0.31));
+  g.fillText('S U I S S E', c, c + S * (st === 'enamel' ? 0.352 : st === 'astro' ? 0.3 : 0.31));
 }
 // openwork for skeleton dials: the centre of the dial is cut away
 export const skelTex = canvasTex(512, (g, S) => { g.fillStyle = '#fff'; g.fillRect(0, 0, S, S); g.fillStyle = '#000'; g.beginPath(); g.arc(S / 2, S / 2, S * 0.355, 0, TAU); g.fill(); });

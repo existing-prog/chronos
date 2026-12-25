@@ -14,11 +14,11 @@ document.getElementById('colList').innerHTML = COLS.map(c => `
         <p>${c.text}</p>
         <p class="pos">${c.pos} · 3 références</p>
       </div>
-      ${phHTML('macro', c.bg, `<img alt="${c.models[0].name}, détail macro" src="img/macro_${c.id}.webp" width="960" height="540" loading="lazy" decoding="async"><figcaption>${c.models[0].name} · détail</figcaption>`)}
+      ${phHTML('macro', c.bg, `<img alt="${MODELS[c.macro].name}, détail macro" src="img/macro_${c.id}.webp" srcset="img/macro_${c.id}-s.webp 720w, img/macro_${c.id}.webp 1440w" sizes="(max-width: 820px) 92vw, 640px" width="1440" height="810" loading="lazy" decoding="async"><figcaption>${MODELS[c.macro].name} · détail</figcaption>`)}
     </div>
     <div class="cards">${c.models.map(m => `
       <button class="card" type="button" data-ref="${m.ref}" aria-label="Fiche technique ${m.name}">
-        ${phHTML('', c.bg, `<img alt="${m.name}, réf. ${m.ref}" src="img/${m.ref}.webp" width="640" height="800" loading="lazy" decoding="async">`)}
+        ${phHTML('', c.bg, `<img alt="${m.name}, réf. ${m.ref}" src="img/${m.ref}.webp" srcset="img/${m.ref}-s.webp 520w, img/${m.ref}.webp 1040w" sizes="(max-width: 820px) 80vw, 410px" width="1040" height="1300" loading="lazy" decoding="async">`)}
         <span class="cap"><span class="k">${c.name} · Réf. ${m.ref}</span><b>${m.name}</b><i>${m.tag}</i><u>Fiche technique</u></span>
       </button>`).join('')}
     </div>

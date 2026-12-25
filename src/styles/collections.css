@@ -16,7 +16,7 @@ html.cc,html.cc *{cursor:none!important}
 .ph img.in{opacity:1}
 .macro{aspect-ratio:16/9}
 .macro img.dof{filter:blur(6px);-webkit-mask-image:radial-gradient(ellipse 42% 48% at 58% 55%,transparent 35%,#000 92%);mask-image:radial-gradient(ellipse 42% 48% at 58% 55%,transparent 35%,#000 92%)}
-.macro figcaption{position:absolute;left:16px;bottom:14px;font:500 13px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:rgba(229,215,185,.7)}
+.macro figcaption{position:absolute;left:16px;bottom:14px;font:500 13px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ivory);background:rgba(9,9,9,.72);padding:7px 10px}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .card{position:relative;display:block;width:100%;padding:0;border:0;background:none;color:inherit;text-align:start;font:inherit;cursor:pointer}
 .card .ph{aspect-ratio:4/5}

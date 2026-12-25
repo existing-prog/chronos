@@ -99,65 +99,16 @@ def cyl(name, r, h, loc, m, verts=96, parent=root, rot=(0, 0, 0), bevel=0.0):
     if bevel: b = ob.modifiers.new('bev', 'BEVEL'); b.width = bevel; b.segments = 3; b.limit_method = 'ANGLE'
     smooth(ob, 40); return ob
 
-# ---------- the watch (mm), dial facing +Z ----------
-watch = bpy.data.objects.new('watch', None); scn.collection.objects.link(watch); watch.parent = root
-W = dict(parent=watch)
-def wspun(name, prof, m): ob = spun(name, prof, m); ob.parent = watch; return ob
-wspun('case', [(17, -2.6), (19.6, -2.6), (20.3, -1.8), (20.6, -0.6), (20.6, 0.6), (20.3, 1.6), (19.6, 2.3), (18.8, 2.5), (17, 2.5)], brushed)
-wspun('bezel', [(16.7, 2.5), (18.8, 2.5), (19.05, 2.8), (19.0, 3.2), (18.4, 3.7), (17.6, 3.9), (17.0, 3.9), (16.7, 3.7)], polish)
-wspun('back', [(11.2, -3.35), (16.5, -3.5), (18.6, -3.35), (19.4, -3.0), (19.6, -2.6), (17, -2.6), (11.2, -2.75)], brushed)
-for sx in (-1, 1):
-    for sy in (-1, 1):
-        box('lug', (3.2, 8.4, 3.8), (sx * 12.4, sy * 21.2, -0.3), steel, bevel=0.9, segs=5, parent=watch, rot=(0, 0, -sx * sy * 0.1))
-cyl('crystal', 16.95, 0.6, (0, 0, 3.55), sapph, parent=watch, bevel=0.2)
-cyl('backglass', 11.3, 0.35, (0, 0, -3.05), sapph, parent=watch)
-d = cyl('dial', 16.6, 0.3, (0, 0, 1.48), dial, parent=watch, verts=192)
-for i in range(12):
-    a = i / 12 * 2 * math.pi
-    for o in ((-0.65, 0.65) if i == 0 else (0,)):
-        box('index', (0.8, 2.6, 0.3), (math.sin(a) * 13 + math.cos(a) * o, math.cos(a) * 13 - math.sin(a) * o, 1.78), gold, bevel=0.08, segs=2, parent=watch, rot=(0, 0, -a))
-def dauphine(name, length, w, tail, z, ang, m, hub):
-    bm = bmesh.new()
-    B = bm.verts.new((0, -tail, 0.09)); T = bm.verts.new((0, length, 0.09))
-    Lv = bm.verts.new((-w, 0.6, 0)); Rv = bm.verts.new((w, 0.6, 0))
-    bm.faces.new((B, Lv, T)); bm.faces.new((B, T, Rv))
-    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
-    ob = link(bpy.data.objects.new(name, me), watch, m); ob.location = (0, 0, z); ob.rotation_euler = (0, 0, ang)
-    so = ob.modifiers.new('sol', 'SOLIDIFY'); so.thickness = 0.08
-    cyl(name + '_hub', hub, 0.22, (0, 0, z + 0.05), m, verts=48, parent=watch)
-    return ob
-dauphine('hour', 9.2, 0.95, 1.6, 1.88, -math.radians((10 + 10 / 60) * 30), gold, 1.15)
-dauphine('minute', 13.4, 0.72, 2.0, 2.1, -math.radians(10 * 6), gold, 0.85)
-sec = box('seconds', (0.16, 18.4, 0.06), (0, 5.8, 2.3), blued, bevel=0, parent=watch)
-sp = bpy.data.objects.new('secpivot', None); scn.collection.objects.link(sp); sp.parent = watch; sp.rotation_euler = (0, 0, -math.radians(216))
-sec.parent = sp; cyl('sec_hub', 0.5, 0.25, (0, 0, 2.32), blued, verts=32, parent=sp); cyl('sec_cw', 0.7, 0.08, (0, -2.6, 2.3), blued, verts=32, parent=sp)
-crown = cyl('crown', 2.3, 2.6, (22.5, 0, 0), steel, verts=36, parent=watch, rot=(0, math.pi / 2, 0), bevel=0.25)
-for k in range(30):
-    a = k / 30 * 2 * math.pi
-    box('knurl', (2.2, 0.26, 0.26), (22.5, math.cos(a) * 2.33, math.sin(a) * 2.33), steel, bevel=0.06, segs=1, parent=watch, rot=(a, 0, 0))
-cyl('crowncap', 1.9, 0.25, (23.85, 0, 0), polish, verts=48, parent=watch, rot=(0, math.pi / 2, 0), bevel=0.08)
-cyl('stem', 0.8, 1.4, (20.8, 0, 0), steel, verts=24, parent=watch, rot=(0, math.pi / 2, 0))
-
+# ---------- the site's watch ----------
+sys.path.insert(0, str(HERE)); import watch_lib as wl
 from mathutils import Matrix
-def strap(name, pts):
-    cu = bpy.data.curves.new(name, 'CURVE'); cu.dimensions = '2D'; cu.extrude = 10; cu.resolution_u = 24
-    sp = cu.splines.new('BEZIER'); sp.bezier_points.add(len(pts) - 1)
-    for bp_, (x, y) in zip(sp.bezier_points, pts):
-        bp_.co = (x, y, 0); bp_.handle_left_type = bp_.handle_right_type = 'AUTO'
-    ob = bpy.data.objects.new(name, cu); scn.collection.objects.link(ob); ob.parent = watch
-    ob.matrix_basis = Matrix(((0, 0, 1, 0), (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 0, 1)))
-    ob.data.materials.append(leather)
-    so = ob.modifiers.new('sol', 'SOLIDIFY'); so.thickness = 1.5; so.offset = 0
-    return ob
-up = [(22.6, -0.6), (26.2, -1.5), (28.8, -4.8), (29.4, -9.5), (27.6, -14.2), (23.5, -17.2), (16, -18.4)]
-strap('strap_12', up); strap('strap_6', [(-x, y) for x, y in up])
-for sy in (-1, 1): cyl('springbar', 0.4, 24.6, (0, sy * 22.6, -0.6), steel, verts=16, parent=watch, rot=(0, math.pi / 2, 0))
+watch = wl.Watch('default').root
 
 # ---------- the box (mm) ----------
 BW, BD, BH = 112, 96, 34
 box('base', (BW, BD, BH), (0, 0, BH / 2), lacq, bevel=3.0, segs=6)
 box('bed', (BW - 8, BD - 8, 2), (0, 0, BH - 0.6), velvet, bevel=0.8, segs=3)
-c = box('cushion', (50, 38, 17), (0, 4, BH + 6.5), cush, bevel=0, parent=root)
+c = box('cushion', (48, 50, 34), (0, 0, 0), cush, bevel=0, parent=root)
 ss = c.modifiers.new('sub', 'SUBSURF'); ss.levels = ss.render_levels = 3
 ca = c.data.attributes.get('crease_edge') or c.data.attributes.new('crease_edge', 'FLOAT', 'EDGE')
 for i in range(len(c.data.edges)): ca.data[i].value = 0.2
@@ -178,9 +129,11 @@ for lp in me.loops:
     me.uv_layers[0].data[lp.index].uv = ((u - 0.5) * (BW - 10) / 62 + 0.5, (v - 0.5) * (BD - 10) / 62 + 0.5)
 fi.extension = 'CLIP'
 
-# watch resting on the cushion, tilted toward the lens, at 10:10
-watch.location = (0, 3, BH + 6.5 + 7.5 + 3.2)
-watch.rotation_euler = Euler((math.radians(22), 0, math.radians(-6)), 'XYZ')
+# watch closed around the cushion, tilted toward the lens
+R = Matrix.Rotation(math.radians(-6), 4, 'Z') @ Matrix.Rotation(math.radians(24), 4, 'X')
+P0 = Matrix.Translation((0, 0.004, 0.001 * (BH + 27)))
+watch.matrix_world = P0 @ R @ Matrix.Rotation(-math.pi / 2, 4, 'X') @ Matrix.Diagonal((0.001, 0.001, 0.001, 1))
+q = P0 @ R @ Matrix.Translation((0, 0, -0.0235)); c.location = q.to_translation() * 1000; c.rotation_euler = q.to_euler()
 
 # ground
 bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=600)
@@ -191,17 +144,17 @@ def area(name, size, loc, power, color=(1, 0.95, 0.88), aim=(0, 0, 0.045)):
     ld = bpy.data.lights.new(name, 'AREA'); ld.shape = 'RECTANGLE'; ld.size, ld.size_y = size; ld.energy = power; ld.color = color
     ob = bpy.data.objects.new(name, ld); scn.collection.objects.link(ob); ob.location = loc
     ob.rotation_euler = (Vector(aim) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler(); return ob
-area('key', (0.55, 0.28), (-0.42, -0.16, 0.36), 17)
-area('rim', (0.08, 0.7), (0.34, 0.32, 0.26), 14, (1, 0.97, 0.92))
-area('top', (0.7, 0.12), (0.02, -0.12, 0.55), 7, (1, 1, 1))
-area('fill', (0.5, 0.5), (0.45, -0.45, 0.18), 2.2, (0.9, 0.93, 1))
+area('key', (0.55, 0.28), (-0.42, -0.16, 0.36), 9)
+area('rim', (0.08, 0.7), (0.34, 0.32, 0.26), 8, (1, 0.97, 0.92))
+area('top', (0.7, 0.12), (0.02, -0.12, 0.55), 4, (1, 1, 1))
+area('fill', (0.5, 0.5), (0.45, -0.45, 0.18), 1.1, (0.9, 0.93, 1))
 w = bpy.data.worlds.new('w'); scn.world = w; w.use_nodes = True
 w.node_tree.nodes['Background'].inputs['Color'].default_value = (0.004, 0.0035, 0.003, 1)
 
 # ---------- camera: 85 mm, shallow depth of field on the dial ----------
 cd = bpy.data.cameras.new('cam'); cd.lens = 85; cd.sensor_fit = 'VERTICAL'; cd.sensor_height = 36
 cam = bpy.data.objects.new('cam', cd); scn.collection.objects.link(cam); scn.camera = cam
-target = Vector((0, 0.008, 0.062)); cam.location = (0.085, -0.32, 0.21)
+target = Vector((0, 0.010, 0.060)); cam.location = (0.085, -0.32, 0.21)
 cam.rotation_euler = (target - cam.location).to_track_quat('-Z', 'Y').to_euler()
 cd.dof.use_dof = True; cd.dof.focus_object = watch; cd.dof.aperture_fstop = 3.2
 cd.clip_start = 0.01

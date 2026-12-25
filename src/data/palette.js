@@ -27,7 +27,7 @@ export const MT = {
 export const DL = {
   skel: { base: '#0b0b0b', ink: '#E5D7B9', side: 0x101010, style: 'skeleton' },
   astroBlue: { base: '#0b1430', ink: '#E5D7B9', side: 0x0e1630, style: 'astro', sky: '#060a17', name: 'ASTRUM' },
-  astroObs: { base: '#0b0b0d', ink: '#E5D7B9', side: 0x0f0f11, style: 'astro', sky: '#040405', name: 'ASTRUM' },
+  astroObs: { base: '#0b0b0d', ink: '#E5D7B9', side: 0x0f0f11, style: 'astro', sky: '#040405', name: 'ASTRUM', cal: true },
   chart: { base: '#0a1124', ink: '#E5D7B9', side: 0x0d1428, style: 'chart', name: 'CÉLESTE' },
   chronoAnth: { base: '#25272b', hue: 220, sat: 5, l0: 14, l1: 14, ink: '#E5D7B9', side: 0x1e2024, style: 'chrono', sub: '#16171a', name: 'VANTAGE' },
   chronoPanda: { base: '#e4dac4', hue: 40, sat: 25, l0: 74, l1: 12, ink: '#1b1b1b', side: 0xd8ccb2, style: 'chrono', sub: '#141414', subInk: '#E5D7B9', name: 'FLYBACK' },

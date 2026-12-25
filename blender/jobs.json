@@ -1,278 +1,529 @@
 [
  {
   "ref": "N-01",
-  "mode": "product",
-  "out": "blender/renders/N-01.png",
-  "w": 640,
-  "h": 800,
-  "samples": 96
+  "out": "N-01",
+  "w": 1040,
+  "h": 1300,
+  "pose": [
+   0.18,
+   0.46,
+   -0.06
+  ],
+  "dist": 300,
+  "fov": 15.4,
+  "target": [
+   -3,
+   0,
+   -15
+  ],
+  "light": {
+   "key": 1.25,
+   "strip": 1.3,
+   "top": 1.3
+  },
+  "samples": 44
  },
  {
   "ref": "N-02",
-  "mode": "product",
-  "out": "blender/renders/N-02.png",
-  "w": 640,
-  "h": 800,
-  "samples": 96
+  "out": "N-02",
+  "w": 1040,
+  "h": 1300,
+  "pose": [
+   0.18,
+   0.46,
+   -0.06
+  ],
+  "dist": 300,
+  "fov": 15.4,
+  "target": [
+   -3,
+   0,
+   -15
+  ],
+  "light": {
+   "key": 1.25,
+   "strip": 1.3,
+   "top": 1.3
+  },
+  "samples": 44
  },
  {
   "ref": "N-03",
-  "mode": "product",
-  "out": "blender/renders/N-03.png",
-  "w": 640,
-  "h": 800,
-  "samples": 96
+  "out": "N-03",
+  "w": 1040,
+  "h": 1300,
+  "pose": [
+   0.18,
+   0.46,
+   -0.06
+  ],
+  "dist": 300,
+  "fov": 15.4,
+  "target": [
+   -3,
+   0,
+   -15
+  ],
+  "light": {
+   "key": 1.25,
+   "strip": 1.3,
+   "top": 1.3
+  },
+  "samples": 44
  },
  {
   "ref": "A-01",
-  "mode": "product",
-  "out": "blender/renders/A-01.png",
-  "w": 640,
-  "h": 800,
-  "samples": 96
+  "out": "A-01",
+  "w": 1040,
+  "h": 1300,
+  "pose": [
+   -0.12,
+   0.36,
+   -0.08
+  ],
+  "dist": 300,
+  "fov": 15.0,
+  "target": [
+   -3,
+   0,
+   -14
+  ],
+  "samples": 44
  },
  {
   "ref": "A-02",
-  "mode": "product",
-  "out": "blender/renders/A-02.png",
-  "w": 640,
-  "h": 800,
-  "samples": 96
+  "out": "A-02",
+  "w": 1040,
+  "h": 1300,
+  "pose": [
+   -0.12,
+   0.36,
+   -0.08
+  ],
+  "dist": 300,
+  "fov": 15.0,
+  "target": [
+   -3,
+   0,
+   -14
+  ],
+  "samples": 44
  },
  {
   "ref": "A-03",
-  "mode": "product",
-  "out": "blender/renders/A-03.png",
-  "w": 640,
-  "h": 800,
-  "samples": 96
+  "out": "A-03",
+  "w": 1040,
+  "h": 1300,
+  "pose": [
+   -0.12,
+   0.36,
+   -0.08
+  ],
+  "dist": 300,
+  "fov": 15.0,
+  "target": [
+   -3,
+   0,
+   -14
+  ],
+  "samples": 44
  },
  {
   "ref": "V-01",
-  "mode": "product",
-  "out": "blender/renders/V-01.png",
-  "w": 640,
-  "h": 800,
-  "samples": 96
+  "out": "V-01",
+  "w": 1040,
+  "h": 1300,
+  "pose": [
+   0.12,
+   -0.44,
+   -0.1
+  ],
+  "dist": 300,
+  "fov": 15.4,
+  "target": [
+   4,
+   0,
+   -14
+  ],
+  "light": {
+   "mirror": true
+  },
+  "samples": 44
  },
  {
   "ref": "V-02",
-  "mode": "product",
-  "out": "blender/renders/V-02.png",
-  "w": 640,
-  "h": 800,
-  "samples": 96
+  "out": "V-02",
+  "w": 1040,
+  "h": 1300,
+  "pose": [
+   0.12,
+   -0.44,
+   -0.1
+  ],
+  "dist": 300,
+  "fov": 15.4,
+  "target": [
+   4,
+   0,
+   -14
+  ],
+  "light": {
+   "mirror": true,
+   "key": 0.7,
+   "card": 0.7
+  },
+  "samples": 44
  },
  {
   "ref": "V-03",
-  "mode": "product",
-  "out": "blender/renders/V-03.png",
-  "w": 640,
-  "h": 800,
-  "samples": 96
+  "out": "V-03",
+  "w": 1040,
+  "h": 1300,
+  "pose": [
+   0.12,
+   -0.44,
+   -0.1
+  ],
+  "dist": 300,
+  "fov": 15.4,
+  "target": [
+   4,
+   0,
+   -14
+  ],
+  "light": {
+   "mirror": true
+  },
+  "samples": 44
  },
  {
   "ref": "H-01",
-  "mode": "product",
-  "out": "blender/renders/H-01.png",
-  "w": 640,
-  "h": 800,
-  "samples": 96
+  "out": "H-01",
+  "w": 1040,
+  "h": 1300,
+  "pose": [
+   0.28,
+   -0.22,
+   -0.04
+  ],
+  "dist": 300,
+  "fov": 15.2,
+  "target": [
+   2,
+   0,
+   -14
+  ],
+  "light": {
+   "key": 0.55,
+   "card": 0.5
+  },
+  "samples": 44
  },
  {
   "ref": "H-02",
-  "mode": "product",
-  "out": "blender/renders/H-02.png",
-  "w": 640,
-  "h": 800,
-  "samples": 96
+  "out": "H-02",
+  "w": 1040,
+  "h": 1300,
+  "pose": [
+   0.28,
+   -0.22,
+   -0.04
+  ],
+  "dist": 300,
+  "fov": 15.2,
+  "target": [
+   2,
+   0,
+   -14
+  ],
+  "light": {
+   "key": 0.75,
+   "card": 0.7
+  },
+  "samples": 44
  },
  {
   "ref": "H-03",
-  "mode": "product",
-  "out": "blender/renders/H-03.png",
-  "w": 640,
-  "h": 800,
-  "samples": 96
- },
- {
-  "ref": "N-01",
-  "mode": "macro",
-  "out": "blender/renders/macro_noctis.png",
-  "w": 960,
-  "h": 540,
-  "samples": 112
- },
- {
-  "ref": "A-01",
-  "mode": "macro",
-  "out": "blender/renders/macro_astrum.png",
-  "w": 960,
-  "h": 540,
-  "samples": 112
- },
- {
-  "ref": "V-01",
-  "mode": "macro",
-  "out": "blender/renders/macro_vantage.png",
-  "w": 960,
-  "h": 540,
-  "samples": 112
- },
- {
-  "ref": "H-01",
-  "mode": "macro",
-  "out": "blender/renders/macro_heritage.png",
-  "w": 960,
-  "h": 540,
-  "samples": 112
- },
- {
-  "ref": "N-01",
-  "mode": "shot",
-  "hide": [
-   "back",
-   "case",
-   "strap",
-   "bezel",
-   "crystal",
-   "crown",
-   "stem"
-  ],
+  "out": "H-03",
+  "w": 1040,
+  "h": 1300,
   "pose": [
-   0.6,
-   2.9,
-   0.4
+   0.28,
+   -0.22,
+   -0.04
   ],
-  "aim": "bridges",
-  "dist": 80,
-  "fov": 20,
-  "fstop": 10,
-  "out": "blender/renders/g1_mouvement.png",
-  "w": 1500,
-  "h": 1000,
-  "samples": 80
- },
- {
-  "ref": "N-01",
-  "mode": "shot",
-  "hide": [
-   "back",
-   "case",
-   "strap",
-   "bezel",
-   "crystal",
-   "crown",
-   "stem"
-  ],
-  "pose": [
-   0.45,
-   3.35,
-   0.2
-  ],
-  "aim": "balance",
-  "dist": 62,
-  "fov": 17,
-  "fstop": 8,
-  "out": "blender/renders/g2_balancier.png",
-  "w": 1500,
-  "h": 1000,
-  "samples": 80
- },
- {
-  "ref": "N-01",
-  "mode": "shot",
-  "hide": [
-   "back",
-   "case",
-   "strap",
-   "bezel",
-   "crystal",
-   "crown",
-   "stem"
-  ],
-  "pose": [
-   0.35,
-   3.0,
-   -0.3
-  ],
-  "aim": "ratchet",
-  "dist": 58,
-  "fov": 16,
-  "fstop": 8,
-  "out": "blender/renders/g3_rochet.png",
-  "w": 1500,
-  "h": 1000,
-  "samples": 80
- },
- {
-  "ref": "A-01",
-  "mode": "shot",
-  "pose": [
-   -0.15,
-   0.35,
-   0.2
-  ],
+  "dist": 300,
+  "fov": 15.2,
   "target": [
-   -4,
    2,
-   1
-  ],
-  "dist": 75,
-  "fov": 16,
-  "fstop": 7,
-  "out": "blender/renders/g4_cadran.png",
-  "w": 1500,
-  "h": 1000,
-  "samples": 80
- },
- {
-  "ref": "H-02",
-  "mode": "shot",
-  "pose": [
-   0.25,
-   -1.1,
-   0.0
-  ],
-  "target": [
-   19,
    0,
-   -1
+   -14
   ],
-  "dist": 85,
-  "fov": 18,
-  "fstop": 8,
-  "offset": [
-   -4,
-   0
-  ],
-  "out": "blender/renders/g5_couronne.png",
-  "w": 1500,
-  "h": 1000,
-  "samples": 80
+  "light": {
+   "key": 0.55,
+   "card": 0.5
+  },
+  "samples": 44
  },
  {
   "ref": "N-02",
-  "mode": "shot",
+  "out": "macro_noctis",
+  "w": 1440,
+  "h": 810,
   "pose": [
-   0.3,
-   3.3,
+   0.25,
+   0.42,
+   -0.1
+  ],
+  "target": [
+   0.5,
+   -6.2,
+   0.6
+  ],
+  "dist": 120,
+  "fov": 8.2,
+  "fstop": 9,
+  "light": {
+   "key": 1.3,
+   "strip": 1.4,
+   "top": 1.4
+  },
+  "samples": 44
+ },
+ {
+  "ref": "A-01",
+  "out": "macro_astrum",
+  "w": 1440,
+  "h": 810,
+  "pose": [
+   -0.3,
+   0.42,
+   -0.15
+  ],
+  "target": [
+   1.5,
+   -6,
+   1.7
+  ],
+  "dist": 120,
+  "fov": 9,
+  "fstop": 9,
+  "samples": 44
+ },
+ {
+  "ref": "V-01",
+  "out": "macro_vantage",
+  "w": 1440,
+  "h": 810,
+  "pose": [
+   0.2,
+   -0.5,
+   -0.15
+  ],
+  "target": [
+   12,
+   2.5,
+   2.6
+  ],
+  "dist": 120,
+  "fov": 9.6,
+  "fstop": 10,
+  "light": {
+   "mirror": true
+  },
+  "samples": 44
+ },
+ {
+  "ref": "H-02",
+  "out": "macro_heritage",
+  "w": 1440,
+  "h": 810,
+  "pose": [
+   0.45,
+   -0.35,
+   0.1
+  ],
+  "target": [
+   5,
+   3,
+   1.8
+  ],
+  "dist": 120,
+  "fov": 9,
+  "fstop": 9,
+  "light": {
+   "key": 0.8
+  },
+  "samples": 44
+ },
+ {
+  "ref": "default",
+  "out": "g1_mouvement",
+  "w": 1600,
+  "h": 1067,
+  "hide": [
+   "case",
+   "bezel",
+   "crystal",
+   "back",
+   "strap",
+   "crown",
+   "stem",
+   "keyless",
+   "dial",
+   "sec",
+   "min",
+   "hour",
+   "hourW",
+   "minW",
+   "cannon"
+  ],
+  "pose": [
+   0.42,
+   2.72,
+   0.25
+  ],
+  "target": [
+   0,
+   0,
+   -1
+  ],
+  "dist": 200,
+  "fov": 10,
+  "fstop": 9,
+  "samples": 44
+ },
+ {
+  "ref": "default",
+  "out": "g2_balancier",
+  "w": 1600,
+  "h": 1067,
+  "hide": [
+   "case",
+   "bezel",
+   "crystal",
+   "back",
+   "strap",
+   "crown",
+   "stem",
+   "keyless",
+   "dial",
+   "sec",
+   "min",
+   "hour",
+   "hourW",
+   "minW",
+   "cannon"
+  ],
+  "pose": [
+   0.32,
+   2.95,
+   0.3
+  ],
+  "aim": "balance",
+  "dist": 120,
+  "fov": 7.4,
+  "fstop": 16,
+  "samples": 44
+ },
+ {
+  "ref": "default",
+  "out": "g3_rochet",
+  "w": 1600,
+  "h": 1067,
+  "hide": [
+   "case",
+   "bezel",
+   "crystal",
+   "back",
+   "strap",
+   "crown",
+   "stem",
+   "keyless",
+   "dial",
+   "sec",
+   "min",
+   "hour",
+   "hourW",
+   "minW",
+   "cannon"
+  ],
+  "pose": [
+   0.4,
+   2.8,
+   -0.35
+  ],
+  "aim": "ratchet",
+  "dist": 120,
+  "fov": 8,
+  "fstop": 14,
+  "samples": 44
+ },
+ {
+  "ref": "A-03",
+  "out": "g4_cadran",
+  "w": 1600,
+  "h": 1067,
+  "pose": [
+   -0.28,
+   0.34,
+   0.12
+  ],
+  "target": [
+   -1,
+   3,
+   1.7
+  ],
+  "dist": 140,
+  "fov": 9.6,
+  "fstop": 9,
+  "samples": 44
+ },
+ {
+  "ref": "H-01",
+  "out": "g5_couronne",
+  "w": 1600,
+  "h": 1067,
+  "pose": [
+   0.32,
+   -0.7,
+   0.0
+  ],
+  "target": [
+   15,
+   0,
+   0.5
+  ],
+  "dist": 140,
+  "fov": 11.5,
+  "fstop": 14,
+  "light": {
+   "key": 0.6,
+   "card": 0.5
+  },
+  "samples": 44
+ },
+ {
+  "ref": "H-02",
+  "out": "g6_fond",
+  "w": 1600,
+  "h": 1067,
+  "hide": [
+   "v_strap"
+  ],
+  "pose": [
+   0.28,
+   3.5,
    0.1
   ],
   "target": [
    0,
    0,
-   -6
+   -3
   ],
-  "dist": 150,
-  "fov": 18,
-  "fstop": 9,
-  "out": "blender/renders/g6_fond.png",
-  "w": 1500,
-  "h": 1000,
-  "samples": 80,
-  "hideMat": [
-   "backGlass"
-  ]
+  "dist": 220,
+  "fov": 11.6,
+  "fstop": 16,
+  "samples": 44
  }
 ]

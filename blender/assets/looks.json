@@ -1,280 +1,308 @@
 {
+ "default": {
+  "col": "noctis",
+  "metal": {
+   "color": 14277857,
+   "rough": 0.3
+  },
+  "dial": {
+   "base": "#0a0a0a",
+   "hue": 30,
+   "sat": 4,
+   "l0": 4,
+   "l1": 13,
+   "ink": "#E5D7B9",
+   "side": 1052688
+  },
+  "hands": 14269830,
+  "strap": 1315602
+ },
  "N-01": {
   "col": "noctis",
-  "bg": [
-   "#1d1512",
-   "#060505"
+  "time": [
+   10,
+   9,
+   36
   ],
+  "bridge": 3814964,
   "metal": {
    "color": 14855830,
    "rough": 0.28
   },
-  "hands": 14855830,
-  "strap": 1315602,
-  "skeleton": true,
-  "noIdx": false,
-  "noSec": false,
-  "chrono": false,
-  "rubber": false,
   "dial": {
    "base": "#0b0b0b",
+   "ink": "#E5D7B9",
    "side": 1052688,
    "style": "skeleton"
-  }
+  },
+  "hands": 14855830,
+  "strap": 1315602,
+  "skeleton": true
  },
  "N-02": {
   "col": "noctis",
-  "bg": [
-   "#1d1512",
-   "#060505"
+  "time": [
+   10,
+   8,
+   0
   ],
+  "bridge": 2302757,
   "metal": {
    "color": 2763309,
    "rough": 0.34
   },
+  "dial": {
+   "base": "#0b0b0b",
+   "ink": "#E5D7B9",
+   "side": 1052688,
+   "style": "skeleton"
+  },
   "hands": 14855830,
   "strap": 1315602,
   "skeleton": true,
-  "noIdx": false,
-  "noSec": true,
-  "chrono": false,
-  "rubber": false,
-  "dial": {
-   "base": "#0b0b0b",
-   "side": 1052688,
-   "style": "skeleton"
-  }
+  "noSec": true
  },
  "N-03": {
   "col": "noctis",
-  "bg": [
-   "#1d1512",
-   "#060505"
+  "time": [
+   1,
+   51,
+   0
   ],
+  "bridge": 1052689,
   "metal": {
    "color": 1381655,
    "rough": 0.12,
    "metal": 0.25
   },
-  "hands": 14269830,
-  "strap": 986895,
-  "skeleton": true,
-  "noIdx": false,
-  "noSec": false,
-  "chrono": false,
-  "rubber": false,
   "dial": {
    "base": "#0b0b0b",
+   "ink": "#E5D7B9",
    "side": 1052688,
    "style": "skeleton"
-  }
+  },
+  "hands": 14269830,
+  "strap": 986895,
+  "skeleton": true
  },
  "A-01": {
   "col": "astrum",
-  "bg": [
-   "#111a2c",
-   "#05070c"
+  "time": [
+   10,
+   10,
+   0
   ],
   "metal": {
    "color": 14079182,
    "rough": 0.27
   },
-  "hands": 14269830,
-  "strap": 1713216,
-  "skeleton": false,
-  "noIdx": false,
-  "noSec": false,
-  "chrono": false,
-  "rubber": false,
   "dial": {
    "base": "#0b1430",
+   "ink": "#E5D7B9",
    "side": 923184,
-   "style": "astro"
-  }
+   "style": "astro",
+   "sky": "#060a17",
+   "name": "ASTRUM"
+  },
+  "hands": 14269830,
+  "strap": 1713216
  },
  "A-02": {
   "col": "astrum",
-  "bg": [
-   "#111a2c",
-   "#05070c"
+  "time": [
+   1,
+   52,
+   0
   ],
   "metal": {
    "color": 14277857,
    "rough": 0.3
   },
-  "hands": 15264494,
-  "strap": 1315602,
-  "skeleton": false,
-  "noIdx": false,
-  "noSec": false,
-  "chrono": false,
-  "rubber": false,
   "dial": {
    "base": "#0b0b0d",
+   "ink": "#E5D7B9",
    "side": 986897,
-   "style": "astro"
-  }
+   "style": "astro",
+   "sky": "#040405",
+   "name": "ASTRUM",
+   "cal": true
+  },
+  "hands": 15264494,
+  "strap": 1315602
  },
  "A-03": {
   "col": "astrum",
-  "bg": [
-   "#111a2c",
-   "#05070c"
+  "time": [
+   10,
+   8,
+   0
   ],
   "metal": {
    "color": 13488340,
    "rough": 0.26
   },
-  "hands": 14269830,
-  "strap": 1713216,
-  "skeleton": false,
-  "noIdx": true,
-  "noSec": false,
-  "chrono": false,
-  "rubber": false,
   "dial": {
    "base": "#0a1124",
+   "ink": "#E5D7B9",
    "side": 857128,
-   "style": "chart"
-  }
+   "style": "chart",
+   "name": "C\u00c9LESTE"
+  },
+  "hands": 14269830,
+  "strap": 1713216,
+  "noIdx": true
  },
  "V-01": {
   "col": "vantage",
-  "bg": [
-   "#202124",
-   "#080809"
+  "time": [
+   10,
+   8,
+   36
   ],
   "metal": {
    "color": 9343640,
    "rough": 0.42
   },
-  "hands": 15264494,
-  "strap": 2763306,
-  "skeleton": false,
-  "noIdx": false,
-  "noSec": false,
-  "chrono": true,
-  "rubber": true,
   "dial": {
    "base": "#25272b",
+   "hue": 220,
+   "sat": 5,
+   "l0": 14,
+   "l1": 14,
+   "ink": "#E5D7B9",
    "side": 1974308,
-   "style": "chrono"
-  }
+   "style": "chrono",
+   "sub": "#16171a",
+   "name": "VANTAGE"
+  },
+  "hands": 15264494,
+  "strap": 2763306,
+  "chrono": true,
+  "rubber": true
  },
  "V-02": {
   "col": "vantage",
-  "bg": [
-   "#202124",
-   "#080809"
+  "time": [
+   1,
+   51,
+   0
   ],
   "metal": {
    "color": 14277857,
    "rough": 0.3
   },
-  "hands": 1842204,
-  "strap": 1315602,
-  "skeleton": false,
-  "noIdx": false,
-  "noSec": false,
-  "chrono": true,
-  "rubber": false,
   "dial": {
    "base": "#e4dac4",
+   "hue": 40,
+   "sat": 25,
+   "l0": 74,
+   "l1": 12,
+   "ink": "#1b1b1b",
    "side": 14208178,
-   "style": "chrono"
-  }
+   "style": "chrono",
+   "sub": "#141414",
+   "subInk": "#E5D7B9",
+   "name": "FLYBACK"
+  },
+  "hands": 1842204,
+  "strap": 1315602,
+  "chrono": true
  },
  "V-03": {
   "col": "vantage",
-  "bg": [
-   "#202124",
-   "#080809"
+  "time": [
+   10,
+   9,
+   24
   ],
   "metal": {
    "color": 1381655,
    "rough": 0.12,
    "metal": 0.25
   },
-  "hands": 14269830,
-  "strap": 1118481,
-  "skeleton": false,
-  "noIdx": false,
-  "noSec": false,
-  "chrono": true,
-  "rubber": true,
   "dial": {
    "base": "#0b0b0b",
+   "hue": 30,
+   "sat": 4,
+   "l0": 5,
+   "l1": 10,
+   "ink": "#E5D7B9",
    "side": 1052688,
-   "style": "chrono"
-  }
+   "style": "chrono",
+   "sub": "#0b0b0b",
+   "subRing": "#C6A66B",
+   "name": "VANTAGE"
+  },
+  "hands": 14269830,
+  "strap": 1118481,
+  "chrono": true,
+  "rubber": true
  },
  "H-01": {
   "col": "heritage",
-  "bg": [
-   "#2b2119",
-   "#0b0907"
+  "time": [
+   10,
+   10,
+   24
   ],
   "metal": {
    "color": 14269830,
    "rough": 0.28
   },
-  "hands": 2839254,
-  "strap": 5912864,
-  "skeleton": false,
-  "noIdx": true,
-  "noSec": true,
-  "chrono": false,
-  "rubber": false,
   "dial": {
    "base": "#ece3cf",
+   "ink": "#2a241c",
    "side": 14471867,
-   "style": "enamel"
-  }
+   "style": "enamel",
+   "name": "HERITAGE"
+  },
+  "hands": 2839254,
+  "strap": 5912864,
+  "noIdx": true,
+  "noSec": true
  },
  "H-02": {
   "col": "heritage",
-  "bg": [
-   "#2b2119",
-   "#0b0907"
+  "time": [
+   1,
+   52,
+   33
   ],
   "metal": {
    "color": 14277857,
    "rough": 0.3
   },
-  "hands": 2839254,
-  "strap": 1315602,
-  "skeleton": false,
-  "noIdx": false,
-  "noSec": false,
-  "chrono": false,
-  "rubber": false,
   "dial": {
    "base": "#cfcdc6",
+   "ink": "#1f2126",
    "side": 12434356,
-   "style": "guilloche"
-  }
+   "style": "guilloche",
+   "name": "HERITAGE"
+  },
+  "hands": 2839254,
+  "strap": 1315602
  },
  "H-03": {
   "col": "heritage",
-  "bg": [
-   "#2b2119",
-   "#0b0907"
+  "time": [
+   10,
+   8,
+   40
   ],
   "metal": {
    "color": 14855830,
    "rough": 0.28
   },
-  "hands": 2839254,
-  "strap": 5912864,
-  "skeleton": false,
-  "noIdx": true,
-  "noSec": true,
-  "chrono": false,
-  "rubber": false,
   "dial": {
    "base": "#d9a88b",
+   "ink": "#2b1a12",
    "side": 13212286,
-   "style": "enamel"
-  }
+   "style": "enamel",
+   "name": "HERITAGE"
+  },
+  "hands": 2839254,
+  "strap": 5912864,
+  "noIdx": true,
+  "noSec": true
  }
 }

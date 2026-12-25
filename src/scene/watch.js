@@ -31,8 +31,8 @@ const strapG = part('strap', 0, { ghost: [strapM, stitchM, buckM], min: 0, casin
 add(strapG, strapGeo, strapM);
 add(strapG, stitchGeo, stitchM);
 {
-  const s = new THREE.Shape(); s.moveTo(-8.7, -4.2); s.lineTo(8.7, -4.2); s.lineTo(8.7, 4.2); s.lineTo(-8.7, 4.2); s.closePath();
-  const h = new THREE.Path(); h.moveTo(-7.5, -2.8); h.lineTo(-7.5, 2.8); h.lineTo(7.5, 2.8); h.lineTo(7.5, -2.8); h.closePath(); s.holes.push(h);
+  const s = new THREE.Shape(); s.moveTo(-7.8, -4.2); s.lineTo(7.8, -4.2); s.lineTo(7.8, 4.2); s.lineTo(-7.8, 4.2); s.closePath();
+  const h = new THREE.Path(); h.moveTo(-6.6, -2.8); h.lineTo(-6.6, 2.8); h.lineTo(6.6, 2.8); h.lineTo(6.6, -2.8); h.closePath(); s.holes.push(h);
   add(strapG, new THREE.ExtrudeGeometry(s, { depth: 0.8, bevelEnabled: true, bevelThickness: 0.35, bevelSize: 0.35, bevelSegments: 4 }), buckM, 0, 0, -50.4);
   add(strapG, new THREE.BoxGeometry(1.2, 7.6, 0.7), buckM, 0, 0, -50.2);
 }
