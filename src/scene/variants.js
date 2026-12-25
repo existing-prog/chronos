@@ -149,7 +149,7 @@ export function dress(ref, col, L) {
   const g = new THREE.Group(); g.name = 'variant'; watch.add(g);
   const off = [...['case', 'bezel', 'crown', 'hour', 'min', 'sec', 'strap'].map(n => parts[n]), ...idxMeshes]; off.forEach(o => { o.visible = false; });
   const { r } = FAMILY[col](g, L, ref);
-  const st = makeStrap(r + 0.15), sg = new THREE.Group(); sg.name = 'v_strap'; g.add(sg); add(sg, st.strap, strapM); if (!L.rubber) add(sg, st.stitch, stitchM);
+  const st = makeStrap(r + 0.15, !L.rubber), sg = new THREE.Group(); sg.name = 'v_strap'; g.add(sg); add(sg, st.strap, strapM); if (!L.rubber) add(sg, st.stitch, stitchM);
   parts.strap.children.slice(2).forEach(m => { const c = m.clone(); c.material = V.pol; sg.add(c); });
   return () => { watch.remove(g); off.forEach(o => { o.visible = true; }); for (const n of ['drum', 'cover', 'balance', 'hair', 'cock', 'fork']) parts[n].visible = true; wheels.E.visible = true; };
 }
