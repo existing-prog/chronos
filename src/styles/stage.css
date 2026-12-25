@@ -19,11 +19,11 @@
 @keyframes float{from{transform:translateY(-.6%)}to{transform:translateY(.6%)}}
 #shade{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(9,9,9,.94) 0,rgba(9,9,9,.6) 30%,transparent 50%)}
 #labels{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
-.lb{position:absolute;left:0;top:0;display:flex;align-items:center;gap:0;font:500 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;opacity:0;will-change:transform,opacity}
-.lb.l{flex-direction:row-reverse}
-.lb i{flex:none;width:7px;height:7px;border:1px solid var(--gold);transform:rotate(45deg);background:var(--bg)}
-.lb i::after{content:'';display:block;width:1px;height:1px;margin:2px;background:var(--gold)}
-.lb span{margin:0 8px;padding:7px 10px;background:rgba(9,9,9,.82);border:1px solid rgba(198,166,107,.32);color:var(--ivory)}
+.lb{position:absolute;inset:0;opacity:0;will-change:opacity;font:500 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.lb>*{position:absolute;left:0;top:0;will-change:transform}
+.lb u{width:1px;height:1px;background:rgba(198,166,107,.6);transform-origin:0 50%}
+.lb i{width:8px;height:8px;box-sizing:border-box;border:1px solid var(--gold);background:var(--bg)}
+.lb span{padding:8px 11px;background:rgba(9,9,9,.86);border:1px solid rgba(198,166,107,.32);color:var(--ivory)}
 #load{position:fixed;inset:0;z-index:8;display:grid;place-items:center;background:var(--bg);transition:opacity 1.2s ease}
 .ld{display:grid;justify-items:center;gap:18px}
 .ld svg{width:88px;height:88px;color:var(--gold)}

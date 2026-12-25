@@ -14,7 +14,7 @@ export const latheHard = (pts, seg = 160) => mergeGeometries(pts.slice(1).map((p
 export const cyl = (r, h, seg = 48) => zUp(new THREE.CylinderGeometry(r, r, h, seg));
 export const add = (grp, geo, mat, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); grp.add(m); return m; };
 export const extrude = (shape, depth, bevel) => new THREE.ExtrudeGeometry(shape, bevel
-  ? { depth, bevelEnabled: true, bevelThickness: 0.12, bevelSize: 0.2, bevelSegments: 2, curveSegments: 24 }
+  ? { depth, bevelEnabled: true, bevelThickness: 0.2, bevelSize: 0.3, bevelSegments: 1, curveSegments: 24 }
   : { depth, bevelEnabled: false, curveSegments: 20 });
 
 export function gearShape(R, n, { rim = 0.7, hub = 0.8, spokes = 4, esc = false, root: rootIn } = {}) {
@@ -53,3 +53,16 @@ export function facets(faces) {
   g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(pos.length / 3 * 2), 2));
   g.computeVertexNormals(); return g;
 }
+
+/** Closed outline through points, corners rounded by `r`; `arc(R, a0, a1)` gives points along a circle (degrees). */
+export function outline(pts, r = 0.9) {
+  const s = new THREE.Shape(), n = pts.length, V = pts.map(p => new THREE.Vector2(...p));
+  for (let i = 0; i < n; i++) {
+    const p = V[i], a = V[(i + n - 1) % n], b = V[(i + 1) % n];
+    const u = a.clone().sub(p), w = b.clone().sub(p), k = Math.min(r, u.length() / 2.1, w.length() / 2.1);
+    const p0 = p.clone().addScaledVector(u.normalize(), k), p1 = p.clone().addScaledVector(w.normalize(), k);
+    i ? s.lineTo(p0.x, p0.y) : s.moveTo(p0.x, p0.y); s.quadraticCurveTo(p.x, p.y, p1.x, p1.y);
+  }
+  s.closePath(); return s;
+}
+export const arc = (R, a0, a1, n = 14) => Array.from({ length: n + 1 }, (_, i) => { const a = (a0 + (a1 - a0) * i / n) * Math.PI / 180; return [Math.cos(a) * R, Math.sin(a) * R]; });

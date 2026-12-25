@@ -130,23 +130,35 @@ function drawDial(g, S) {
 // openwork for skeleton dials: the centre of the dial is cut away
 export const skelTex = canvasTex(512, (g, S) => { g.fillStyle = '#fff'; g.fillRect(0, 0, S, S); g.fillStyle = '#000'; g.beginPath(); g.arc(S / 2, S / 2, S * 0.355, 0, TAU); g.fill(); });
 skelTex.colorSpace = THREE.NoColorSpace;
-function drawPerlage(g, S) {
-  g.fillStyle = '#a9adb4'; g.fillRect(0, 0, S, S);
-  const n = 8, r = S / n;
-  for (let y = -1; y <= n; y++) for (let x = -1; x <= n + 1; x++) {
-    const cx = x * r + (y & 1) * r / 2, cy = y * r + r / 2, rr = r * 0.72;
-    const gr = g.createRadialGradient(cx - rr * 0.3, cy - rr * 0.3, rr * 0.05, cx, cy, rr);
-    gr.addColorStop(0, '#f2f4f6'); gr.addColorStop(0.5, '#9da2a9'); gr.addColorStop(1, '#cdd1d6');
-    g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, rr, 0, TAU); g.fill();
+// Finishes are relief first: a normal map tilts the metal, so each stripe and each
+// spot catches the light in turn as the movement rotates.
+const relief = (S, f) => g => {                       // f(x, y) -> slope [nx, ny], in texture space
+  const im = g.createImageData(S, S);
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { const [nx, ny] = f(x, y), i = (y * S + x) * 4, nz = Math.sqrt(1 - nx * nx - ny * ny);
+    im.data[i] = (nx * 0.5 + 0.5) * 255; im.data[i + 1] = (-ny * 0.5 + 0.5) * 255; im.data[i + 2] = (nz * 0.5 + 0.5) * 255; im.data[i + 3] = 255; }
+  g.putImageData(im, 0, 0);
+};
+// perlage: overlapping spun spots, each laid over the previous one
+const PN = 8;
+function perlAt(x, y, S) {
+  const r = S / PN, R = r * 0.72; let hit = null;
+  for (let j = Math.floor(y / r) - 1; j <= Math.floor(y / r) + 1; j++) for (let i = Math.floor(x / r) - 1; i <= Math.floor(x / r) + 2; i++) {
+    const cx = i * r + (j & 1) * r / 2, cy = j * r + r / 2, dx = x - cx, dy = y - cy, d = Math.hypot(dx, dy);
+    if (d < R) hit = [dx / R, dy / R, d / R];
   }
+  return hit || [0, 0, 1];
 }
+function drawPerlage(g, S) {
+  const im = g.createImageData(S, S);
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { const [, , d] = perlAt(x, y, S), v = 214 + 12 * Math.sin(d * 26) * (1 - d) - 48 * Math.pow(d, 7), i = (y * S + x) * 4;
+    im.data[i] = v; im.data[i + 1] = v + 1; im.data[i + 2] = v + 4; im.data[i + 3] = 255; }
+  g.putImageData(im, 0, 0);
+}
+const CN = 4;
 function drawCotes(g, S) {
-  const n = 4, w = S / n;
-  for (let i = 0; i < n; i++) {
-    const gr = g.createLinearGradient(i * w, 0, (i + 1) * w, 0);
-    gr.addColorStop(0, '#80858c'); gr.addColorStop(0.35, '#f3f4f6'); gr.addColorStop(0.62, '#c2c6cb'); gr.addColorStop(1, '#7b8087');
-    g.fillStyle = gr; g.fillRect(i * w, 0, w, S);
-  }
+  const w = S / CN; g.fillStyle = '#d3d6da'; g.fillRect(0, 0, S, S);
+  for (let x = 0; x < S; x++) { const k = (x % w) / w, v = 200 + 40 * k - 70 * Math.pow(1 - k, 16); g.fillStyle = `rgb(${v},${v + 2},${v + 5})`; g.fillRect(x, 0, 1, S); }
+  for (let i = 0; i < 700; i++) { g.fillStyle = `rgba(${Math.random() < 0.5 ? '255,255,255' : '0,0,0'},.05)`; g.fillRect(Math.random() * S, 0, 1, S); }
 }
 // leather grain: small irregular cells (tileable Worley noise), used as relief and as a light tint
 let grain = null;
@@ -186,10 +198,21 @@ function drawEngraving(g, S) {
 export const dialTex = canvasTex(1024, drawDial);
 export const leatherTex = canvasTex(512, drawGrain(165, 255), 1);
 export const leatherBump = canvasTex(512, drawGrain(0, 255), 1); leatherBump.colorSpace = THREE.NoColorSpace;
+// engraved, black-filled signature of the train bridge
+function drawSign(g, S) {
+  g.fillStyle = '#000'; g.fillRect(0, 0, S, S); g.save(); g.scale(1, 4); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = `500 ${S * 0.1}px "Cormorant Garamond", Georgia, serif`; g.fillText('C H R O N O S', S / 2, S * 0.09);
+  g.font = `500 ${S * 0.05}px "IBM Plex Mono", monospace`; g.fillText('CALIBRE CH-1897 · 21 RUBIS', S / 2, S * 0.185); g.restore();
+}
+export const signTex = canvasTex(1024, drawSign); signTex.colorSpace = THREE.NoColorSpace;
 export const engrTex = canvasTex(1024, drawEngraving); engrTex.colorSpace = THREE.NoColorSpace;
-export const perlTex = canvasTex(512, drawPerlage, 6);
-export const cotesTex = canvasTex(256, drawCotes, 0.09); cotesTex.rotation = 0.5;
+export const perlTex = canvasTex(512, drawPerlage, 5);
+export const perlNor = canvasTex(512, relief(512, (x, y) => { const [dx, dy, d] = perlAt(x, y, 512); return d < 1 ? [dx * 0.3, dy * 0.3] : [0, 0]; }), 5);
+export const cotesTex = canvasTex(512, drawCotes, 0.1);
+export const cotesNor = canvasTex(512, relief(512, x => [((x % (512 / CN)) / (512 / CN) - 0.5) * 0.3, 0]), 0.1);
+for (const t of [cotesTex, cotesNor]) t.rotation = 0.5;
+for (const t of [perlNor, cotesNor]) t.colorSpace = THREE.NoColorSpace;
 
 /** Fonts arrive after the first paint: repaint the canvases that print text. */
 export const fontsReady = Promise.all([document.fonts.load('500 40px "Cormorant Garamond"'), document.fonts.load('500 20px "IBM Plex Mono"'), document.fonts.load('500 14px Manrope')])
-  .then(() => { dialTex.userData.redraw(); engrTex.userData.redraw(); }).catch(() => {});
+  .then(() => { dialTex.userData.redraw(); engrTex.userData.redraw(); signTex.userData.redraw(); }).catch(() => {});

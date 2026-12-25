@@ -2,10 +2,10 @@
 // case, crown and keyless works, plate, barrel, gear train, escapement, balance,
 // bridges and case back. Each part is its own group so it can leave on its own level.
 import * as THREE from 'three';
-import { scene } from './stage.js';
-import { M, P, handM, secM, crownM, crownP, strapM, stitchM, engM } from './materials.js';
+import { scene, moveEnv } from './stage.js';
+import { M, P, handM, secM, crownM, crownP, strapM, stitchM, engM, signM } from './materials.js';
 import { strapGeo, stitchGeo, lugGeo } from './strap.js';
-import { zUp, xAxis, lathe, cyl, add, latheHard, extrude, gearShape, blob, facets } from './geometry.js';
+import { zUp, xAxis, lathe, cyl, add, latheHard, extrude, gearShape, outline, arc, facets } from './geometry.js';
 import { TAU, clamp, smooth } from '../lib/math.js';
 
 export const watch = new THREE.Group(); scene.add(watch);
@@ -13,7 +13,7 @@ export const parts = {}, seq = [];
 // each part = one component that leaves on its own level
 function part(name, dz, o = {}) {
   const g = new THREE.Group(); g.name = name; watch.add(g); parts[name] = g;
-  seq.push({ name, g, dz, dx: o.dx || 0, spin: o.spin || 0, ghost: o.ghost || null, min: o.min ?? 1, casing: !!o.casing });
+  seq.push({ name, g, dz, dx: o.dx || 0, spin: o.spin || 0, ghost: o.ghost || null, min: o.min ?? 1, casing: !!o.casing, front: !!o.front, lift: o.lift || 0 });
   if (o.ghost) o.ghost.forEach(m => { m.userData.base = m.opacity; });
   return g;
 }
@@ -39,16 +39,16 @@ add(strapG, stitchGeo, stitchM);
 
 // crystal
 const glC = M.glass.clone(), edC = M.glassEdge.clone();
-const crys = part('crystal', 22, { ghost: [glC, edC], casing: true });
+const crys = part('crystal', 22, { front: true, ghost: [glC, edC], casing: true });
 add(crys, cyl(16.9, 0.5, 96), glC, 0, 0, 3.55);
 add(crys, new THREE.TorusGeometry(16.9, 0.16, 8, 96), edC, 0, 0, 3.55);
 
 // bezel
 export const bezM = ghostMat(M.polish);
-add(part('bezel', 17.5, { ghost: [bezM], min: 0.12, casing: true }), latheHard([[19.35, 2.35], [19.35, 2.75], [18.95, 3.05], [17.75, 3.95], [17.2, 4.05], [16.95, 3.85], [16.75, 2.9], [16.35, 1.75]]), bezM);
+add(part('bezel', 17.5, { front: true, ghost: [bezM], min: 0.12, casing: true }), latheHard([[19.35, 2.35], [19.35, 2.75], [18.95, 3.05], [17.75, 3.95], [17.2, 4.05], [16.95, 3.85], [16.75, 2.9], [16.35, 1.75]]), bezM);
 
 // hands, each on its own level
-function handPart(name, dz, z) { const piv = new THREE.Group(); piv.position.z = z; part(name, dz).add(piv); return piv; }
+function handPart(name, dz, z) { const piv = new THREE.Group(); piv.position.z = z; part(name, dz, { front: true }).add(piv); return piv; }
 // dauphine hand: two polished facets meeting on a ridge, one always catches the light
 function dauphine(piv, len, w, tail, mat, hubR) {
   const z = 0.06, r = 0.3, tip = [0, len, z], end = [0, -tail, z], L = [-w, 0.8, z], R = [w, 0.8, z], top = [0, 0.8, r];
@@ -70,7 +70,7 @@ export const minH = handPart('min', 14, 2.06); dauphine(minH, 13.4, 0.72, 2.0, h
 export const hourH = handPart('hour', 12.5, 1.86); dauphine(hourH, 9.2, 0.95, 1.6, handM, 1.15);
 
 // dial + applied indices
-const dialG = part('dial', 9.5, { spin: 0.35 });
+const dialG = part('dial', 9.5, { front: true, spin: 0.35 });
 add(dialG, new THREE.CircleGeometry(16.6, 128), M.dial, 0, 0, 1.63);
 export const dialSideMesh = add(dialG, zUp(new THREE.CylinderGeometry(16.6, 16.6, 0.25, 128, 1, true)), M.dialSide, 0, 0, 1.5);
 export const idxMeshes = [];
@@ -92,14 +92,14 @@ for (let i = 0; i < 12; i++) {
 for (const [x, y] of [[0, 16.2], [0, -16.2]]) add(dialG, cyl(0.35, 1.2, 10), M.brass, x * 0.98, y * 0.98, 0.9); // dial feet
 
 // motion works (under the dial)
-const hourW = part('hourW', 7);
+const hourW = part('hourW', 7, { front: true });
 add(hourW, extrude(gearShape(2.7, 48, { rim: 0.45, hub: 0.7, spokes: 0 }), 0.12), M.brass, 0, 0, 1.2);
 add(hourW, cyl(0.95, 0.6, 32), M.brass, 0, 0, 1.55);
-const minW = part('minW', 5.8);
+const minW = part('minW', 5.8, { front: true });
 const MW = [2.4, -2.2];
 add(minW, extrude(gearShape(2.0, 36, { rim: 0.35, hub: 0.4, spokes: 4 }), 0.08), M.brass, MW[0], MW[1], 1.11);
 add(minW, pinionGeo(0.55, 10, 0.35), M.steel, MW[0], MW[1], 1.3);
-const cannon = part('cannon', 4.5);
+const cannon = part('cannon', 4.5, { front: true });
 add(cannon, cyl(0.6, 1.3, 20), M.polish, 0, 0, 1.25);
 add(cannon, pinionGeo(0.75, 12, 0.3), M.steel, 0, 0, 1.15);
 
@@ -111,7 +111,7 @@ export const lugM = ghostMat(M.polish); parts.case && seq[seq.length - 1].ghost.
 for (const sx of [-1, 1]) for (const sy of [-1, 1]) { const l = lugGeo(sx, sy); add(caseG, l.body, caseM); add(caseG, l.bevel, lugM); }
 
 // crown, winding stem, keyless works
-const crownG = part('crown', 0, { dx: 10 });
+const crownG = part('crown', 0, { front: true, dx: 10 });
 add(crownG, xAxis(new THREE.CylinderGeometry(2.3, 2.3, 2.6, 28)), crownM, 22.5, 0, 0);
 add(crownG, xAxis(new THREE.CylinderGeometry(1.9, 1.9, 0.2, 32)), crownP, 23.85, 0, 0);
 add(crownG, xAxis(new THREE.CylinderGeometry(0.8, 0.8, 1.2, 16)), crownM, 20.8, 0, 0);
@@ -119,11 +119,11 @@ export const pushers = [];
 for (const sy of [-1, 1]) { const a = sy * 0.55; const pg = new THREE.Group(); pg.rotation.z = a; crownG.add(pg); pushers.push(pg); pg.visible = false;
   add(pg, xAxis(new THREE.CylinderGeometry(1.1, 1.1, 2.4, 20)), crownM, 21.4, 0, 0); add(pg, xAxis(new THREE.CylinderGeometry(1.4, 1.4, 1.2, 20)), crownP, 22.9, 0, 0); }
 for (let k = 0; k < 24; k++) { const a = k / 24 * TAU; const r = add(crownG, new THREE.BoxGeometry(2.2, 0.22, 0.22), crownM, 22.5, Math.cos(a) * 2.32, Math.sin(a) * 2.32); r.rotation.x = a; }
-const stemG = part('stem', 0, { dx: 6.5 });
+const stemG = part('stem', 0, { front: true, dx: 6.5 });
 add(stemG, xAxis(new THREE.CylinderGeometry(0.42, 0.42, 9, 12)), M.polish, 16.3, 0, 0.6);
 add(stemG, new THREE.BoxGeometry(2.4, 0.75, 0.75), M.polish, 14.6, 0, 0.6);
 add(stemG, xAxis(new THREE.CylinderGeometry(0.6, 0.6, 0.5, 16)), M.polish, 12.2, 0, 0.6);
-const keyG = part('keyless', -2, { dx: 3.5 });
+const keyG = part('keyless', -2, { front: true, dx: 3.5 });
 const facingX = g => { g.rotateY(Math.PI / 2); return g; };
 add(keyG, facingX(extrude(gearShape(0.95, 12, { spokes: 0 }), 1.1)), M.steel, 14.0, 0, 0.6);
 add(keyG, facingX(extrude(gearShape(1.05, 14, { spokes: 0 }), 0.8)), M.steel, 16.4, 0, 0.6);
@@ -132,7 +132,7 @@ add(keyG, cyl(0.45, 0.3, 16), M.blued, 14.8, 2.4, -0.5);
 
 // main plate
 const plM = ghostMat(M.plate);
-export const plateMesh = add(part('plate', -3.5, { ghost: [plM], min: 0.32, spin: -0.12 }), cyl(16.4, 1, 128), plM, 0, 0, 0.6);
+export const plateMesh = add(part('plate', -3.5, { lift: 70, spin: -0.12 }), cyl(16.4, 1, 128), plM, 0, 0, 0.6);
 
 // barrel: drum, mainspring, cover
 const drumIn = M.drum.clone(); drumIn.side = THREE.DoubleSide;
@@ -205,33 +205,36 @@ add(hair, new THREE.BoxGeometry(0.45, 0.45, 0.6), M.steel, 3.3, 0, 0);
 
 // bridges (ghosted when open), with jewels and blued screws
 const brM = ghostMat(M.cotes), brBev = ghostMat(M.polish);
-const brG = part('bridges', -23, { ghost: [brM, brBev], min: 0.3 });
-add(brG, extrude(blob([[-11.8, 1], [-11, 6.8], [-7.2, 10.2], [-2.8, 9.6], [-0.9, 6.4], [-2.4, 1.4], [-4.6, -2.6], [-9.4, -2.4]]), 0.6, true), [brM, brBev], 0, 0, -2.02);
-add(brG, extrude(blob([[-1.8, -1.5], [1.5, -3.2], [4, -4.8], [6.5, -3.8], [8.6, -0.8], [8.2, 2.8], [5.5, 5.6], [2.2, 5.8], [0.2, 3.2], [-1.6, 1.5]]), 0.6, true), [brM, brBev], 0, 0, -1.98);
-[C, T, F, E].forEach(([x, y]) => jewel(brG, x, y, -2.16));
-[[-10.2, 1.6, -2.2], [-7.4, 8.7, -2.2], [-2.6, 8, -2.2], [-0.9, -1, -2.16], [7.6, -1.4, -2.16], [6, 4.6, -2.16], [1.4, 4.2, -2.16]]
+const brG = part('bridges', -23, { ghost: [brM, brBev], lift: -80 });
+// three-quarter layout: barrel bridge and train bridge follow the plate, the balance stays open
+add(brG, extrude(outline([...arc(15.2, 197, 86), [0.5, 9], [-0.3, 5], [-2.3, 1.3], [-3.4, -2.6], [-6.4, -4.6], [-11, -4.8]]), 0.6, true), [brM, brBev], 0, 0, -2.02);
+add(brG, extrude(outline([...arc(15.2, 82, -5), [12.4, -1.7], [9, -2.4], [6.7, -2.6], [5.2, -4.2], [3.3, -4.4], [0.4, -3.1], [-2.3, -2.1], [-1.2, 0.9], [0.8, 4.8], [1.6, 9]]), 0.6, true), [brM, brBev], 0, 0, -1.98);
+[C, T, F, E].forEach(([x, y]) => jewel(brG, x, y, -2.24));
+[[-12.9, -2.6, -2.26], [-11.6, 8.4, -2.26], [-1.4, 13, -2.26], [3.2, 12.9, -2.22], [12.8, 5.6, -2.22], [12.4, 0.3, -2.22], [-0.6, -1.9, -2.22]]
   .forEach(([x, y, z], i) => screw(brG, x, y, z, i * 0.7));
+add(brG, new THREE.PlaneGeometry(9.4, 2.35).rotateY(Math.PI), signM, 7.6, 9.3, -2.215).rotation.z = 2.2;
+brG.children[brG.children.length - 1].renderOrder = 2;
 
 // ratchet wheel
-export const ratchet = sub(part('ratchet', -25.5), B);
+export const ratchet = sub(part('ratchet', -25.5, { lift: -80 }), B);
 add(ratchet, extrude(gearShape(4.2, 48, { spokes: 0 }), 0.3), M.steel, 0, 0, -2.5);
 add(ratchet, cyl(1.0, 0.3, 24), M.blued, 0, 0, -2.6);
 add(ratchet, new THREE.BoxGeometry(1.7, 0.2, 0.1), M.dark, 0, 0, -2.78);
 
 // balance cock
 const ckM = ghostMat(M.polish);
-const cockG = part('cock', -27, { ghost: [ckM], min: 0.4 });
+const cockG = part('cock', -27, { ghost: [ckM] });
 {
   const s = new THREE.Shape(), foot = [13.2, -3.4], phi = Math.atan2(foot[1] - BAL[1], foot[0] - BAL[0]);
   s.absarc(BAL[0], BAL[1], 1.9, phi + 0.45, phi - 0.45 + TAU, false);
   s.absarc(foot[0], foot[1], 1.1, phi - Math.PI / 2, phi + Math.PI / 2, false);
   s.closePath();
-  add(cockG, extrude(s, 0.45, false), ckM, 0, 0, -2.55);
-  jewel(cockG, BAL[0], BAL[1], -2.62);
-  screw(cockG, foot[0], foot[1], -2.62, 1.2);
+  add(cockG, extrude(s, 0.45, true), [ckM, ckM], 0, 0, -2.55);
+  jewel(cockG, BAL[0], BAL[1], -2.8);
+  screw(cockG, foot[0], foot[1], -2.8, 1.2);
   const ra = phi + 2.4;
-  const reg = add(cockG, new THREE.BoxGeometry(5.4, 0.28, 0.12), ckM, BAL[0] + Math.cos(ra) * 2.6, BAL[1] + Math.sin(ra) * 2.6, -2.62); reg.rotation.z = ra;
-  add(cockG, new THREE.TorusGeometry(1.3, 0.13, 8, 32), ckM, BAL[0], BAL[1], -2.6);
+  const reg = add(cockG, new THREE.BoxGeometry(5.4, 0.28, 0.12), ckM, BAL[0] + Math.cos(ra) * 2.6, BAL[1] + Math.sin(ra) * 2.6, -2.8); reg.rotation.z = ra;
+  add(cockG, new THREE.TorusGeometry(1.3, 0.13, 8, 32), ckM, BAL[0], BAL[1], -2.8);
 }
 
 // case back
@@ -248,22 +251,29 @@ Object.entries({ crystal: glC, crystalEdge: edC, bezel: bezM, case: caseM, plate
 
 /* ---------- explode sequence ---------- */
 export const prog = {};
-/** Explode (0..1) the watch along its axis; `focus` fades the case away. */
-export function applyExplode(Ex, focus) {
+/** Explode (0..1) the watch along its axis. `focus` fades the case and sends the dial
+    side out of the frame, `fin` closes the movement again for a look at its finishes. */
+export function applyExplode(Ex, focus, fin = 0) {
   const n = seq.length, step = 0.5 / (n - 1);
   seq.forEach((it, i) => {
     const p = smooth(clamp((Ex - i * step) / 0.5)); prog[it.name] = p;
-    it.g.position.z = it.dz * p; it.g.position.x = it.dx * p; it.g.rotation.z = it.spin * p;
+    const open = it.front ? 1 : 1 - fin;
+    it.g.position.z = (it.dz * p + it.lift * focus) * open + (it.front ? 75 * focus : 0);
+    it.g.position.x = it.dx * p; it.g.rotation.z = it.spin * p * open;
+    if (it.front && !it.ghost) it.g.visible = focus < 0.97; else if (it.lift && !it.ghost) it.g.visible = focus * open < 0.97;
     if (it.ghost) {
       const o = (1 - (1 - it.min) * p) * (it.casing ? 1 - focus : 1);
       for (const m of it.ghost) { m.opacity = m.userData.base * o; m.depthWrite = o > 0.98 && m.userData.base === 1; }
-      it.g.visible = o > 0.01;
+      it.g.visible = o > 0.01 && !(it.lift && focus * open >= 0.97);
       const cast = o > 0.6; if (it.cast !== cast) { it.cast = cast; it.g.traverse(q => { if (q.isMesh) q.castShadow = cast && !NO_CAST.has(q.material); }); }
     }
   });
 }
 
+// the movement gets its own, brighter studio: dark metal on a black page would vanish
+for (const m of [M.brass, M.drum, drumIn, M.gold, M.steel, M.spring, M.blued, M.polish, springM, plM, brM, brBev, ckM]) m.envMap = moveEnv;
+
 /* ---------- shadows ---------- */
 // Opaque parts cast and receive; glass and ghosted parts do not cast.
-const NO_CAST = new Set([glC, edC, glB, edB, engM, stitchM]);
+const NO_CAST = new Set([glC, edC, glB, edB, engM, stitchM, signM]);
 watch.traverse(o => { if (o.isMesh) { o.castShadow = !NO_CAST.has(o.material); o.receiveShadow = !NO_CAST.has(o.material); } });

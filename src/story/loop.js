@@ -51,7 +51,8 @@ function frame() {
   // (at zoom 1.6 the case and lugs take 29 % of the visible height)
   const free = view.cfgFree, cfgZoom = portrait ? clamp(0.464 / (0.84 * free), 1.1, 2.8) : 1.06;
   const cfgLift = 0.5 - HEADER / H - free / 2;
-  const d = dh * (1 + (portrait ? 0.22 : 0.15) * s.zoom) * (1 - (portrait ? 0.3 : 0.34) * s.focus) * (1 + (cfgZoom - 1) * s.cfg);
+  const near = s.fin * s.focus;
+  const d = dh * (1 + (portrait ? 0.22 : 0.15) * s.zoom) * (1 - (portrait ? 0.4 : 0.52) * (s.focus - near) - (portrait ? 0.34 : 0.4) * near) * (1 - (portrait ? 0.02 : 0.04) * near) * (1 + (cfgZoom - 1) * s.cfg);
   const visH = K * d, visW = visH * a;
 
   // watch pose: chapter turn, tilt, user drag, pointer parallax, gentle float
@@ -67,11 +68,11 @@ function frame() {
   watch.quaternion.copy(qPar).multiply(qUser).multiply(qTilt).multiply(qTurn);
   watch.position.set(0, reduce ? 0 : Math.sin(t * 0.8) * 0.5, 0);
 
-  applyExplode(s.explode, s.focus);
+  applyExplode(s.explode, s.focus, s.fin);
 
   // camera: frames the whole watch, then closes in on the movement
   watch.updateMatrixWorld();
-  focusPt.set(2.5, -1, -16); watch.localToWorld(focusPt); focusPt.sub(watch.position).multiplyScalar(s.focus).add(watch.position);
+  focusPt.set(1.6 - 1.1 * near, -1.6 + 0.8 * near, -17 + 16 * near); watch.localToWorld(focusPt); focusPt.sub(watch.position).multiplyScalar(s.focus).add(watch.position);
   camera.position.set(focusPt.x - (portrait ? 0 : visW * (0.16 + 0.03 * s.cfg)), focusPt.y - (portrait ? visH * (0.15 + (cfgLift - 0.15) * s.cfg) : 0), focusPt.z + d);
 
   // the hands show the time, the seconds hand steps eight times a second
@@ -79,16 +80,16 @@ function frame() {
   const min = now.getMinutes() + sec / 60, hr = now.getHours() % 12 + min / 60;
   secH.rotation.z = -sec / 60 * TAU; minH.rotation.z = -min / 60 * TAU; hourH.rotation.z = -hr / 12 * TAU;
 
-  // the movement runs: 4 Hz balance, escape wheel advancing half a tooth per beat
+  // the movement runs at true speed. 28,800 beats an hour: 8 a second, half a tooth of the
+  // escape wheel each, so one turn in 3.75 s; fourth wheel 1 min, third 8 min, centre 1 h.
   if (!reduce) {
-    const beat = t * 8, st = Math.floor(beat), fr = smooth(clamp((beat - st) / 0.3));
-    drum.rotation.z = cover.rotation.z = t * 0.01; mainspring.rotation.z = t * 0.012;
-    wheels.C.rotation.z = -t * 0.05; wheels.T.rotation.z = t * 0.3; wheels.F.rotation.z = -t * 1.0;
+    const beat = t * 8, st = Math.floor(beat), fr = smooth(clamp((beat - st) / 0.3)), run = (st + fr) / 8;
     wheels.E.rotation.z = (st + fr) * (TAU / 30);
+    wheels.F.rotation.z = -run / 60 * TAU; wheels.T.rotation.z = run / 480 * TAU; wheels.C.rotation.z = minH.rotation.z;
+    drum.rotation.z = cover.rotation.z = mainspring.rotation.z = run / 25200 * TAU; ratchet.rotation.z = 0;
     const osc = Math.sin(t * TAU * 4);
     balance.rotation.z = osc * 2.2; spring.rotation.z = osc * 1.1; spring.scale.setScalar(1 + osc * 0.04);
     fork.rotation.z = fdir + Math.tanh(osc * 4) * 0.12;
-    ratchet.rotation.z = -t * 0.004;
     driftDust(t, dt);
   }
   dust.position.copy(camera.position).setZ(camera.position.z - dh);

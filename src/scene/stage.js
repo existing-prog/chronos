@@ -29,6 +29,21 @@ function studioEnv(room = 0x24211e, front = 1.3) {
 scene.environment = studioEnv();
 /** Same studio without the big front softbox: keeps dark dials dark when seen straight on. */
 export const dialEnv = studioEnv(0x24211e, 0.3);
+/** Studio of the movement: lit walls, so every wheel and bridge reads against the black page. */
+// Soft diagonal bands of light: flat metal shows a gradient that sweeps across as it turns.
+export const moveEnv = (() => {
+  const c = document.createElement('canvas'), W = c.width = 512, H = c.height = 256, g = c.getContext('2d'), im = g.createImageData(W, H);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const a = x / W * Math.PI * 2, b = (y / H - 0.5) * Math.PI;
+    const w = Math.pow(0.5 + 0.5 * Math.sin(a * 7 + b * 9), 2.2) * 0.8 + Math.pow(0.5 + 0.5 * Math.sin(a * 3 - b * 4 + 1.3), 3) * 0.5;
+    const v = Math.min(1, 0.07 + w) * 255, i = (y * W + x) * 4; im.data[i] = v; im.data[i + 1] = v * 0.965; im.data[i + 2] = v * 0.92; im.data[i + 3] = 255;
+  }
+  g.putImageData(im, 0, 0);
+  const t = new THREE.CanvasTexture(c); t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace;
+  const sc = new THREE.Scene(); sc.add(new THREE.Mesh(new THREE.SphereGeometry(50, 48, 24), new THREE.MeshBasicMaterial({ map: t, color: new THREE.Color(1.7, 1.7, 1.7), side: THREE.BackSide })));
+  t.mapping = THREE.UVMapping;
+  return pmrem.fromScene(sc, 0).texture;
+})();
 /** Brighter studio for hands and indices, so they stay legible at every angle. */
 export const handEnv = studioEnv(0xb0a899, 1.5);
 export const key = new THREE.DirectionalLight(0xfff0d8, 2.4); key.position.set(40, 50, 70);
