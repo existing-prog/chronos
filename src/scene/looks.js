@@ -6,7 +6,6 @@ import { setDial, skelTex } from './textures.js';
 import { caseM, bkM, bezM, lugM, buckM, dialSideMesh, plateMesh, idxMeshes, pushers, secH } from './watch.js';
 import { METALS, DIALS, HANDS, STRAPS } from '../data/palette.js';
 
-const TINT = new Color(0xcdbb98).multiplyScalar(0.05);   // thread: tone on tone, a shade lighter than the leather
 
 /** { metal: { color, rough, metal? }, dial, hands, strap, skeleton?, noIdx?, noSec?, chrono?, rubber? } */
 export function applyLook(L) {
@@ -22,7 +21,7 @@ export function applyLook(L) {
   secH.visible = !L.noSec;
   handM.color.set(L.hands);
   strapM.color.set(L.strap); strapM.roughness = L.rubber ? 0.85 : 0.62; strapM.bumpScale = L.rubber ? 0.4 : 2.2;
-  stitchM.color.set(L.strap).multiplyScalar(1.35).add(TINT);
+  stitchM.color.set(L.strap).multiplyScalar(1.1);   // thread: the leather's own colour
 }
 
 /** The look chosen in the configurator. */

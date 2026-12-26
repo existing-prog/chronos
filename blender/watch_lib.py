@@ -113,8 +113,8 @@ class Watch:
             ve = nt.nodes.new('ShaderNodeVertexColor'); mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs['Factor'].default_value = 1
             mx.inputs[7].default_value = b.inputs['Base Color'].default_value; nt.links.new(ve.outputs['Color'], mx.inputs[6]); nt.links.new(mx.outputs[2], b.inputs['Base Color'])
             if not rub: self.bump(b, self.image(b, 'leather_flip.png', True).outputs['Color'], 0.7, 0.00035)
-        th = srgb(0xcdbb98); S('stitch', rough=0.9, metal=0, Specular_IOR_Level=0.06)
-        if self.M.get('stitch'): bsdf(self.M['stitch']).inputs['Base Color'].default_value = [a * 1.35 + t * 0.06 for a, t in zip(sc[:3], th[:3])] + [1]
+        S('stitch', rough=0.55, metal=0, Specular_IOR_Level=0.2)
+        if self.M.get('stitch'): bsdf(self.M['stitch']).inputs['Base Color'].default_value = [a * 0.8 for a in sc[:3]] + [1]
         for o in self.meshes:                                                   # web-only helpers
             n = o.data.materials[0].name.split('.')[0] if o.data.materials and o.data.materials[0] else ''
             if n in ('crystalEdge', 'backEdge'): o.hide_render = True

@@ -31,7 +31,7 @@ secM.color.set(0x2a4ab4);
 handM.envMap = secM.envMap = handEnv;
 export const crownM = M.steel.clone(), crownP = M.polish.clone();
 export const strapM = P({ map: leatherTex, bumpMap: leatherBump, bumpScale: 2.2, vertexColors: true, color: 0x1d1b1a, roughness: 0.62, metalness: 0, specularIntensity: 0.6, envMapIntensity: 0.55, transparent: true });
-export const stitchM = P({ color: 0x6b6152, roughness: 0.8, metalness: 0, envMapIntensity: 0.6, transparent: true });
+export const stitchM = P({ color: 0x1d1b1a, roughness: 0.5, metalness: 0, envMapIntensity: 0.9, transparent: true });
 export const engM = P({ color: 0x2c2e32, metalness: 1, roughness: 0.6, alphaMap: engrTex, transparent: true, opacity: 0.9, depthWrite: false });
 export const signM = P({ color: 0x17130e, metalness: 0, roughness: 0.6, alphaMap: signTex, transparent: true, depthWrite: false });
 signM.name = 'signature';

@@ -19,42 +19,41 @@ function frame(t, x) {
   const p = curve.getPointAt(s), T = curve.getTangentAt(s);
   return { p, n: new THREE.Vector3(0, -T.z, T.y), T, s };
 }
-// The seam: a U that follows both edges and turns, with round corners, in front of the case.
-const INSET = 1.5, SEAM0 = 2.9, CORNER = 1.9;        // mm from the edge, mm from the case, corner radius
-const seamDist = (x, t) => {
-  const qx = Math.abs(x) - (halfWidth(t) - INSET) + CORNER, qy = SEAM0 + CORNER - t * LEN;
-  return Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - CORNER;
-};
-// height of the leather above its centre line: padded in the middle, thin at the border, pulled in along the seam
-function top(t, x, seam) {
-  const u = Math.min(1, Math.abs(x) / halfWidth(t)), si = Math.sqrt(1 - Math.pow(u, 10));
-  const pad = 0.66 + 0.34 * sstep(0, 0.3, 1 - u), d = seam ? seamDist(x, t) : 9;
-  return thick(t) / 2 * Math.pow(si, 0.55) * pad - 0.24 * Math.exp(-(d * d) / 0.12) - 0.07 * Math.exp(-(d * d) / 0.9);
+// Two seams run along the strap, at the bottom of a deep crease between the padded centre and
+// the padded edges. The thread pulls the leather in at every hole, which is where the shadow sits.
+const INSET = 3.1, START = 4.6, PITCH = 1.95;         // mm from the edge, mm from the case, mm between two holes
+const seamX = t => halfWidth(t) - INSET;
+/** How deep in the crease a point is: { v: the narrow valley, w: its wide shoulders }, both 0..1. */
+function crease(x, t) {
+  const d = Math.abs(x) - seamX(t), mm = t * LEN, on = sstep(START - 1.6, START + 0.5, mm), hole = 0.5 + 0.5 * Math.cos((mm - START) / PITCH * Math.PI * 2);
+  return { v: on * Math.exp(-(d * d) / (0.13 + 0.07 * hole)) * (0.62 + 0.38 * hole), w: on * Math.exp(-(d * d) / 1.15) };
 }
-// samples across the top (as a share of the half width), tighter where the seam runs; then down the side and underneath
-const ACROSS = (() => {
-  const h = [0, 0.12, 0.24, 0.36, 0.47, 0.56, 0.63, 0.68, 0.72, 0.75, 0.775, 0.795, 0.81, 0.825, 0.84, 0.855, 0.87, 0.89, 0.915, 0.94, 0.96, 0.975, 0.987, 0.995, 1];
-  return [...h.slice(1).reverse().map(v => -v), ...h];
-})();
-const UNDER = 22, K = ACROSS.length - 1 + UNDER;
-function section(t, k, seam) {
-  const w = halfWidth(t);
-  if (k < ACROSS.length) { const x = ACROSS[k] * w; return [x, top(t, x, seam)]; }
-  const a = Math.PI * (k - ACROSS.length + 1) / UNDER, c = Math.cos(a), si = Math.sin(a);
+// height of the leather above its centre line
+function top(t, x, seam) {
+  const u = Math.min(1, Math.abs(x) / halfWidth(t)), round = Math.pow(Math.sqrt(1 - Math.pow(u, 7)), 0.6);
+  const dome = 1.06 - 0.2 * u * u; if (!seam) return thick(t) / 2 * round * dome;
+  const { v, w } = crease(x, t); return thick(t) / 2 * round * (dome + 0.1 * sstep(2, 9, t * LEN)) - 0.36 * v - 0.42 * w;
+}
+// samples across the top, in mm: loose in the middle, tight around the seam and on the rounded edge
+const NEAR = [-1.7, -1.3, -1, -0.75, -0.55, -0.38, -0.24, -0.12, 0, 0.12, 0.24, 0.38, 0.55, 0.75, 1, 1.3, 1.6], RIM = [1.15, 0.8, 0.5, 0.28, 0.12, 0.03, 0];
+const across = t => { const w = halfWidth(t), c = seamX(t), h = [1.3, 2.6, 3.8].map(v => v * (c - 1.7) / 4.7).concat(NEAR.map(o => c + o), RIM.map(o => w - o)); return [...h.slice().reverse().map(v => -v), 0, ...h]; };
+const TOP = across(0).length, UNDER = 18, K = TOP - 1 + UNDER;
+function section(t, k, xs, seam) {
+  if (k < TOP) return [xs[k], top(t, xs[k], seam)];
+  const w = halfWidth(t), a = Math.PI * (k - TOP + 1) / UNDER, c = Math.cos(a), si = Math.sin(a);
   return [w * Math.sign(c) * Math.pow(Math.abs(c), 0.2), -thick(t) / 2 * Math.pow(Math.abs(si), 0.55) * 0.62];
 }
-// rows along the strap, tighter where the seam turns
-const ROWS = (() => { const r = []; for (let d = 0; d < 6.4; d += 0.2) r.push(d / LEN); for (let i = 0, a = r.at(-1); i < 92; i++) r.push(a + (1 - a) * (i + 1) / 92); return r; })();
 
 function half(seam) {
-  const N = ROWS.length - 1, pos = [], uv = [], col = [], idx = [];
-  for (let i = 0; i <= N; i++) for (let k = 0; k <= K; k++) {
-    const t = ROWS[i], [x, h] = section(t, k, seam), { p, n, s } = frame(t, x);
+  const N = Math.round(LEN / PITCH * (seam ? 5 : 2.5)), pos = [], uv = [], col = [], idx = [];   // five rows per stitch
+  for (let i = 0; i <= N; i++) { const t = i / N, xs = across(t); for (let k = 0; k <= K; k++) {
+    const [x, h] = section(t, k, xs, seam), { p, n, s } = frame(t, x);
     const q = p.clone().addScaledVector(n, h); pos.push(x, q.y, q.z);
     uv.push(x / 20 + 0.5, s * LEN / 20);
-    const d = seam && k < ACROSS.length ? seamDist(x, t) : 9;
-    const edge = (1 - 0.5 * sstep(0.955, 0.995, Math.abs(x) / halfWidth(t))) * (1 - 0.5 * Math.exp(-(d * d) / 0.1)); col.push(edge, edge, edge);
-  }
+    let c = 1 - 0.5 * sstep(0.955, 0.995, Math.abs(x) / halfWidth(t));
+    if (seam && k < TOP) { const { v, w } = crease(x, t); c *= (1 - 0.8 * v) * (1 - 0.42 * w); }      // light does not reach the bottom
+    col.push(c, c, c);
+  } }
   const R = K + 1;
   for (let i = 0; i < N; i++) for (let k = 0; k < K; k++) { const a = i * R + k; idx.push(a, a + 1, a + R, a + 1, a + R + 1, a + R); }
   // cap at the case
@@ -69,24 +68,15 @@ function half(seam) {
   return g;
 }
 
-// Saddle stitch: short, close, slightly slanted; a two-ply thread that dives into the leather at both ends.
-const PITCH = 1.8, LENGTH = 1.5, THREAD = 0.115, SLANT = 0.09, ALONG = 9, ROUND = 8;
+// Saddle stitch, from hole to hole: slightly slanted, two-ply, diving into the leather at both ends.
+const THREAD = 0.18, SLANT = 0.16, ALONG = 9, ROUND = 8;
 function stitches() {
-  const path = [], side = t => halfWidth(t) - INSET, x0 = side(SEAM0 / LEN) - CORNER, q = Math.PI / 2;
-  for (let d = 0.975 * LEN; d > SEAM0 + CORNER; d -= 0.1) path.push([-side(d / LEN), d]);
-  for (let i = 0; i <= 16; i++) path.push([-x0 - Math.cos(i / 16 * q) * CORNER, SEAM0 + CORNER - Math.sin(i / 16 * q) * CORNER]);
-  for (let i = 1; i < 100; i++) path.push([-x0 + 2 * x0 * i / 100, SEAM0]);
-  const mid = path.length; for (let i = mid - 100; i >= 0; i--) path.push([-path[i][0], path[i][1]]);
-  const acc = [0]; for (let i = 1; i < path.length; i++) acc.push(acc[i - 1] + Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]));
-  const total = acc.at(-1), count = Math.round(total / PITCH); let at = 1;
-  const point = l => { while (at > 1 && acc[at - 1] > l) at--; while (at < acc.length - 1 && acc[at] < l) at++; const f = (l - acc[at - 1]) / (acc[at] - acc[at - 1]), a = path[at - 1], b = path[at]; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, b[0] - a[0], b[1] - a[1]]; };
   const pos = [], idx = [], P = new THREE.Vector3(), T = new THREE.Vector3(), B = new THREE.Vector3();
-  for (let i = 0; i < count; i++) {
-    const c = (i + 0.5) * total / count, line = [];
+  for (const side of [-1, 1]) for (let i = 0; START + (i + 1) * PITCH < LEN * 0.985; i++) {
+    const line = [];
     for (let j = 0; j <= ALONG; j++) {
-      const v = j / ALONG * 2 - 1, [x, d, dx, dd] = point(Math.min(total, Math.max(0, c + v * LENGTH / 2))), n = Math.hypot(dx, dd) || 1, o = v * SLANT;
-      const X = x - dd / n * o, t = (d + dx / n * o) / LEN, fr = frame(t, X);
-      line.push([new THREE.Vector3(X, fr.p.y, fr.p.z).addScaledVector(fr.n, top(t, X, true) + THREAD * 1.3 - 0.34 * Math.pow(Math.abs(v), 6)), fr.n]);
+      const v = j / ALONG * 2 - 1, t = (START + (i + 0.5 + v * 0.43) * PITCH) / LEN, X = side * (seamX(t) + v * SLANT), fr = frame(t, X), mid = top(t, side * seamX(t), true);
+      line.push([new THREE.Vector3(X, fr.p.y, fr.p.z).addScaledVector(fr.n, mid + THREAD * 1.15 - 0.42 * Math.pow(Math.abs(v), 4)), fr.n]);
     }
     const base = pos.length / 3;
     line.forEach(([p, n], j) => {
