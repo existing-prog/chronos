@@ -13,7 +13,7 @@
 .fam-it .ph{position:absolute;left:50%;top:0;height:86%;aspect-ratio:4/5;transform:translateX(-50%);background:none;overflow:visible}
 .fam-it a::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 90% 60% at 50% 38%,var(--b0),var(--b1) 78%)}
 .fam-it .ph img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14% 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14% 86%,transparent)}
-.fam-it a::after{content:'';position:absolute;inset:44% 0 0;background:linear-gradient(transparent,var(--b1) 72%)}
+.fam-it a::after{content:'';position:absolute;inset:38% 0 0;background:linear-gradient(transparent,var(--b1) 62%)}
 .fam-tx{position:absolute;z-index:1;left:22px;right:12px;bottom:24px;white-space:nowrap}
 .fam-tx .k{display:block;margin:0 0 10px;font-size:13px;letter-spacing:.06em;text-transform:none;color:var(--mute)}
 .fam-tx b{display:block;font:400 clamp(26px,2.6vw,38px)/1 var(--serif);letter-spacing:.08em;color:var(--ivory)}
@@ -33,5 +33,5 @@
   .fam-it a::after{inset:0 34% 0 0;background:linear-gradient(90deg,var(--b1) 30%,transparent)}
   .fam-it a::before{background:radial-gradient(ellipse 60% 80% at 76% 45%,var(--b0),var(--b1) 80%)}
   .fam-tx{white-space:normal;right:51%;left:18px;bottom:22px}
-  .fam-tx .k{font-size:13px}.fam-tx b{font-size:27px;letter-spacing:.08em}.fam-tx i{font-size:18px}
+  .fam-tx u{white-space:nowrap}.fam-tx .k{font-size:13px}.fam-tx b{font-size:27px;letter-spacing:.08em}.fam-tx i{font-size:18px}
 }
