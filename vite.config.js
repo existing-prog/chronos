@@ -17,12 +17,23 @@ const partials = () => ({
   }
 });
 
-const PAGES = ['index', 'noctis', 'astrum', 'vantage', 'heritage', 'histoire', 'boutiques'];
+// GitHub Pages serves 404.html for any wrong address, however deep: its links must start from the root.
+const BASE_404 = process.env.SITE_BASE || '/chronos/';
+const absolute404 = () => ({
+  name: 'absolute-404',
+  enforce: 'post',
+  generateBundle(_, files) {
+    const f = files['404.html'];
+    f.source = String(f.source).replace(/\b(href|src)="(?!https?:|#|\/|data:)(?:\.\/)?/g, `$1="${BASE_404}`);
+  }
+});
+
+const PAGES = ['404', 'index', 'noctis', 'astrum', 'vantage', 'heritage', 'histoire', 'boutiques'];
 
 // Relative base so the build also works from a sub-folder or a static host.
 export default defineConfig({
   base: './',
-  plugins: [partials()],
+  plugins: [partials(), absolute404()],
   build: {
     target: 'es2020',
     chunkSizeWarningLimit: 900,

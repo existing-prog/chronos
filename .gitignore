@@ -7,3 +7,5 @@ __pycache__/
 .DS_Store
 blender/assets/models/
 blender/assets/*_flip.png
+test-results/
+playwright-report/

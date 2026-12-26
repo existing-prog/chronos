@@ -1,4 +1,4 @@
-:root{color-scheme:dark;--bg:#090909;--carbon:#151515;--gold:#C6A66B;--ivory:#E5D7B9;--gun:#86827A;--gun-brand:#77736B;--bronze:#30251C;--ink:var(--ivory);--mute:rgba(229,215,185,.72);--acc:var(--gold);--line:rgba(198,166,107,.2);--ease:cubic-bezier(.65,0,.35,1);--serif:"Cormorant Garamond",Georgia,serif;--sans:Manrope,system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+:root{--vh:1vh;color-scheme:dark;--bg:#090909;--carbon:#151515;--gold:#C6A66B;--ivory:#E5D7B9;--gun:#86827A;--gun-brand:#77736B;--bronze:#30251C;--ink:var(--ivory);--mute:rgba(229,215,185,.72);--acc:var(--gold);--line:rgba(198,166,107,.2);--ease:cubic-bezier(.65,0,.35,1);--serif:"Cormorant Garamond",Georgia,serif;--sans:Manrope,system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--sans);overflow-x:clip}

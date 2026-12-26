@@ -1,4 +1,4 @@
-#configurateur{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;padding:88px max(20px,5vw) 40px;pointer-events:none}
+#configurateur{position:relative;z-index:2;min-height:calc(var(--vh)*100);display:flex;align-items:center;padding:88px max(20px,5vw) 40px;pointer-events:none}
 .cfg{pointer-events:auto;max-width:440px;width:100%}
 .cfg fieldset{border:0;margin:0 0 16px;padding:0}
 .cfg legend{font:500 13px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gun);margin-bottom:8px;padding:0}
@@ -42,4 +42,5 @@
   .view{top:auto;bottom:calc(var(--cfg-h,400px) - 30px);right:20px}
 }
 @media (max-aspect-ratio:17/20){.view #vLeft,.view #vRight{display:none}.view #vOut{border-left:0}}
-@media (max-aspect-ratio:17/20) and (max-height:740px){.cfg{padding:34px 20px 14px}.cfg h2{font-size:25px;margin-bottom:8px}.cfg fieldset{margin-bottom:5px}.cfg legend{margin-bottom:4px}.ref{margin-top:6px;padding-top:10px}.ref code{display:none}.ref-b{margin-top:0}}
+/* .short: small phone screens, set in lib/scroll.js so that it does not flip with the browser bars */
+.short .cfg{padding:34px 20px 14px}.short .cfg h2{font-size:25px;margin-bottom:8px}.short .cfg fieldset{margin-bottom:5px}.short .cfg legend{margin-bottom:4px}.short .ref{margin-top:6px;padding-top:10px}.short .ref code{display:none}.short .ref-b{margin-top:0}

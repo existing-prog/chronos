@@ -13,7 +13,8 @@
 #gl{position:relative;display:block;width:100%;height:100%}
 #poster{display:none;position:absolute;inset:0}
 #poster img{width:100%;height:100%;object-fit:cover;object-position:64% 48%}
-.no3d #poster{display:block}.no3d #gl{display:none}
+.no3d #poster{display:block}.no3d #gl,.no3d #labels,.no3d #rail{display:none}
+.lite #grain,.lite #dialbg .spin{animation:none}
 @media (prefers-reduced-motion:no-preference){.no3d #poster img{animation:float 7s ease-in-out infinite alternate}}
 @media (max-aspect-ratio:17/20){#poster img{object-fit:contain;object-position:50% 0}}
 @keyframes float{from{transform:translateY(-.6%)}to{transform:translateY(.6%)}}

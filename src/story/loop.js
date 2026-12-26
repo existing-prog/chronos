@@ -7,6 +7,7 @@ import { dust, dMat, driftDust } from '../scene/dust.js';
 import { s } from './timeline.js';
 import { view, HEADER } from './layout.js';
 import { mood } from './mood.js';
+import { pace } from './quality.js';
 import { updateLabels } from '../ui/labels.js';
 import { ticks } from '../audio/tick.js';
 import { TAU, clamp, smooth, reduceMotion as reduce, finePointer } from '../lib/math.js';
@@ -57,11 +58,16 @@ let introStart = 0, onFirstFrame = null, first = true, lastT = 0;
 /** The watch rises out of the dark from now on. */
 export function beginIntro() { introStart = performance.now(); }
 
+let paused = false;
+/** Stops drawing while the graphics card is gone. */
+export function pause(on) { paused = on; }
+
 export function start(firstFrameCallback) { onFirstFrame = firstFrameCallback; requestAnimationFrame(frame); }
 
 function frame() {
   requestAnimationFrame(frame);
-  if (!(storyVis || cfgVis) && !first) return;
+  if (paused || !(storyVis || cfgVis) && !first) return;
+  pace(performance.now());
   const { W, H, portrait, D, U } = view;
   const t = clock.getElapsedTime(), dt = Math.min(0.05, t - lastT); lastT = t;
   const a = W / H;

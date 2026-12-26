@@ -1,5 +1,5 @@
 #story{position:relative;z-index:2}
-.s{min-height:100vh;display:flex;align-items:center;padding:96px max(20px,5vw)}
+.s{min-height:calc(var(--vh)*100);display:flex;align-items:center;padding:96px max(20px,5vw)}
 .panel{max-width:420px}
 .hint{display:flex;align-items:center;gap:14px;font:500 13px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ivory);margin-top:30px}
 .hint::before{content:'';width:48px;height:1px;background:var(--gold);flex:none;transform-origin:left;animation:breathe 2.4s ease-in-out infinite}

@@ -34,7 +34,9 @@ Projet personnel de conception et de développement : identité, direction artis
 - **Images** : WebP avec dimensions déclarées et chargement différé, en deux tailles (`srcset`) : le téléphone reçoit la petite, les écrans haute densité la grande.
 - **Accessibilité** : lien d'évitement, contour de focus partout, ordre de tabulation vérifié, contrastes AA (le gris anthracite des petits textes est éclairci à `#86827A`, la teinte de marque `#77736B` reste pour les filets), légendes 3D masquées aux lecteurs d'écran car le texte du récit porte la même information, animations coupées avec « réduire les animations ».
 - **Référencement et partage** : description, URL canonique, Open Graph et Twitter avec une image 1200 × 630 (`public/og.jpg`), sitemap, icônes.
-- **Défilement sur téléphone** : l'ouverture et la fermeture des barres du navigateur ne déclenchent aucun recalcul, donc aucun saut (`src/lib/scroll.js`).
+- **Défilement sur téléphone** : la hauteur d'écran est figée (`--vh`), donc l'ouverture et la fermeture des barres du navigateur ne changent ni la taille des sections ni la position (`src/lib/scroll.js`).
+- **Qualité adaptée** : la page mesure ses propres images par seconde et allège la 3D par paliers (résolution, ombres, décor) jusqu'à être fluide. Ajouter `?perf` à l'adresse affiche les mesures, `?perf=max` bloque la qualité maximale.
+- **Perte de la carte graphique** : une image fixe prend le relais, puis la 3D reprend quand le système la rend.
 - **Mobile** : dans le configurateur, la caméra place la montre dans l'espace laissé libre au-dessus du panneau, quelle que soit la hauteur de l'écran.
 
 ## Lancer le projet
@@ -125,6 +127,13 @@ Les visuels des collections et les planches ne sont pas des photos. C'est la mon
    ```
    Compter quelques minutes par image sur un processeur récent. C'est beaucoup moins avec un GPU : passer `cycles.device` à `GPU`.
 3. Copier les WebP de `blender/final/` dans `public/img/`.
+
+## Tests
+
+`npm test` compile le site puis le vérifie dans un navigateur (Playwright, axe) : chargement sans erreur, liens, largeur de 320 à 1920 px, accessibilité WCAG AA, configurateur et lien partagé, rendez-vous, défilement sur téléphone, reprise de la 3D après un plantage.
+La première fois : `npx playwright install chromium`. Pour utiliser un Chrome déjà installé : `CHROME=/chemin/vers/chrome npm test`.
+
+GitHub Actions lance ces tests à chaque push sur `main` et ne met le site en ligne que s'ils passent tous.
 
 ## Crédits
 

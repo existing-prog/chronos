@@ -1,5 +1,5 @@
 /* Inner pages (histoire, boutiques): page hero, closing block. */
-.pg-hero{position:relative;overflow:hidden;min-height:min(78vh,760px);display:flex;align-items:flex-end;padding:150px max(20px,5vw) 72px;box-sizing:border-box;background:radial-gradient(ellipse 60% 80% at 78% 40%,#2c231b 0,#121010 48%,var(--bg) 82%)}
+.pg-hero{position:relative;overflow:hidden;min-height:min(var(--vh)*78,760px);display:flex;align-items:flex-end;padding:150px max(20px,5vw) 72px;box-sizing:border-box;background:radial-gradient(ellipse 60% 80% at 78% 40%,#2c231b 0,#121010 48%,var(--bg) 82%)}
 .pg-hero::before{content:'';position:absolute;right:-12vmin;top:50%;width:92vmin;height:92vmin;transform:translateY(-50%);border-radius:50%;pointer-events:none;
   background:repeating-conic-gradient(rgba(229,215,185,.34) 0 .22deg,transparent .22deg 6deg),repeating-conic-gradient(rgba(229,215,185,.14) 0 .12deg,transparent .12deg 1.2deg);
   -webkit-mask:radial-gradient(closest-side,transparent 92%,#000 92.4%,#000 96%,transparent 96.4%),radial-gradient(closest-side,transparent 96.6%,#000 97%,#000 98.4%,transparent 98.8%);
