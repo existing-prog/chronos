@@ -1,12 +1,10 @@
 // Text rises in as each chapter arrives; the hero has its own entrance.
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { gsap, ScrollTrigger } from '../lib/scroll.js';
 import { reduceMotion as reduce } from '../lib/math.js';
 
 export function initReveals() {
   if (reduce) return;
-  gsap.registerPlugin(ScrollTrigger);
-  document.querySelectorAll('#story .s:not(#hero) .panel, .col-intro, .col-top, .cards, .sv-head, .sv-row, .cx-head, .cx, #atelier .wrap, .cfg, .gal-head, .fbig').forEach(el => {
+  document.querySelectorAll('#story .s:not(#hero) .panel, .col-intro, .fam, .sv-head, .sv-row, .cx-head, .cx, #atelier .wrap, .cfg, .gal-head, .fbig').forEach(el => {
     gsap.from(el.children, { opacity: 0, y: 24, duration: 1.4, ease: 'power2.out', stagger: 0.1,
       scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none reverse' } });
   });

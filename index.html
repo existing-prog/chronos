@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<noscript><style>#load{display:none}</style></noscript>
+<!-- @noscript -->
 </head>
 <body data-page="home">
 <!-- @sprite -->
@@ -100,24 +100,10 @@
       <p class="k">Quatre collections <em>·</em> douze références</p>
       <h2>Les collections</h2>
     </div>
-    <p>Chaque collection porte une idée de la mécanique : l'obscurité, le ciel, la vitesse, la tradition. Toutes partagent le même atelier, les mêmes finitions et des séries volontairement courtes.</p>
+    <p>Chaque collection porte une idée de la mécanique : l'obscurité, le ciel, la vitesse, la tradition. Toutes sortent du même atelier, en séries volontairement courtes.</p>
   </div>
-  <div id="colList"></div>
+  <!-- @collections -->
 </div></section>
-<dialog id="mdl" aria-labelledby="mdlName">
-  <button class="mdl-x" id="mdlX" type="button" aria-label="Fermer la fiche">×</button>
-  <div class="mdl-in">
-    <figure class="ph" id="mdlPh"><svg aria-hidden="true"><use href="#mono"/></svg><img id="mdlImg" alt=""></figure>
-    <div class="mdl-tx">
-      <p class="k" id="mdlK"></p>
-      <h3 id="mdlName"></h3>
-      <p class="motto" id="mdlTag"></p>
-      <p id="mdlFn"></p>
-      <dl class="spec" id="mdlSpec"></dl>
-      <small class="note">Spécifications fictives, cohérentes avec le calibre représenté.</small>
-    </div>
-  </div>
-</dialog>
 
 <section id="complications"><div class="wrap">
   <div class="ruler"></div>
@@ -128,7 +114,7 @@
       <p>Au-delà des heures et des minutes, chaque fonction supplémentaire d'une montre mécanique est un petit mécanisme à part. Faites avancer le temps pour les voir travailler.</p>
     </div>
     <div class="clock frame">
-      <label for="days">Avancer le temps : <b id="daysOut">aujourd'hui</b></label>
+      <label for="days">Avancer le temps <b id="daysOut">aujourd'hui</b></label>
       <input id="days" type="range" min="0" max="60" step="0.25" value="0">
       <button class="btn" id="play" type="button">Lecture</button>
     </div>
@@ -146,7 +132,7 @@
         <path d="M30 140A45 45 0 0 1 120 140A45 45 0 0 1 210 140Z" fill="#0e0e0e"/>
         <path d="M30 140A90 90 0 0 1 210 140M30 140A45 45 0 0 1 120 140A45 45 0 0 1 210 140" fill="none" stroke="#C6A66B" stroke-width="1.2"/>
         <line x1="24" y1="140" x2="216" y2="140" stroke="#C6A66B" stroke-width="1.2"/>
-        <text x="120" y="172" fill="#77736B" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="2" text-anchor="middle">59 DENTS · 29,5 J</text>
+        <text x="120" y="172" fill="#86827A" font-family="IBM Plex Mono,monospace" font-size="13" letter-spacing="1" text-anchor="middle">59 DENTS · 29,5 J</text>
       </svg></figure>
       <div>
         <p class="k">C.01</p>
@@ -179,7 +165,7 @@
         <path d="M30 140L23 140M31.13 116.19L26.31 114.89M40.33 94L36 91.5M54.95 74.95L51.41 71.41M75 62.06L71.5 56M96.19 51.13L94.89 46.31M120 48L120 43M143.81 51.13L145.11 46.31M165 62.06L168.5 56M185.05 74.95L188.59 71.41M199.67 94L204 91.5M208.87 116.19L213.69 114.89M210 140L217 140" stroke="rgba(229,215,185,.45)" stroke-width="1"/>
         <path d="M38 140A82 82 0 0 1 202 140" fill="none" stroke="rgba(229,215,185,.12)" stroke-width="5"/>
         <path id="prArc" d="M38 140A82 82 0 0 1 202 140" fill="none" stroke="#C6A66B" stroke-width="5" pathLength="100" stroke-dasharray="100 100"/>
-        <g font-family="IBM Plex Mono,monospace" font-size="11" fill="#77736B" text-anchor="middle"><text x="38" y="162">0</text><text x="60" y="76">24</text><text x="180" y="76">48</text><text x="202" y="162">72 H</text></g>
+        <g font-family="IBM Plex Mono,monospace" font-size="13" fill="#86827A" text-anchor="middle"><text x="38" y="162">0</text><text x="60" y="76">24</text><text x="180" y="76">48</text><text x="202" y="162">72 H</text></g>
         <g id="prHand" style="transform-origin:120px 140px"><line x1="120" y1="140" x2="120" y2="66" stroke="#E5D7B9" stroke-width="2"/></g>
         <circle cx="120" cy="140" r="4" fill="#C6A66B"/>
       </svg></figure>
@@ -218,7 +204,6 @@
 </div></section>
 
 <section id="configurateur"><div class="cfg">
-  <p class="k">Pièce unique <em>·</em> sur commande</p>
   <h2>Configurez la vôtre</h2>
   <fieldset><legend>Boîtier <span class="cur" id="cur-metal"></span></legend><div class="opts">
     <input type="radio" name="metal" id="m-acier" value="acier"><label for="m-acier"><i style="background:#d9dce1"></i><span class="t">Acier</span></label>
@@ -244,9 +229,17 @@
     <input type="radio" name="strap" id="s-bleu" value="bleu"><label for="s-bleu"><i style="background:#1a2440"></i><span class="t">Bleu nuit</span></label>
     <input type="radio" name="strap" id="s-gris" value="gris"><label for="s-gris"><i style="background:#3a3937"></i><span class="t">Anthracite</span></label>
   </div></fieldset>
-  <div class="ref"><b id="cfgName">Acier, cadran obsidienne</b><code id="cfgRef">CH-1897</code><button class="btn" id="copyRef" type="button">Copier la référence</button><a class="btn gold" href="boutiques.html#rdv">La voir en boutique</a></div>
-  <p class="drag">Faites glisser la montre pour la tourner.</p>
-</div></section>
+  <div class="ref"><b id="cfgName">Acier, cadran obsidienne</b><code id="cfgRef">CH-1897</code>
+    <div class="ref-b"><button class="btn" id="cfgShare" type="button">Copier le lien</button><a class="btn gold" href="boutiques.html#rdv">La voir en boutique</a></div>
+    <p class="sr" id="cfgSay" role="status"></p></div>
+</div>
+<div class="view" role="group" aria-label="Vue de la montre">
+  <button type="button" id="vLeft" aria-label="Tourner vers la gauche"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.2-5.1M7.6 3v4.2h4.2"/></svg></button>
+  <button type="button" id="vRight" aria-label="Tourner vers la droite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.2-5.1M16.4 3v4.2h-4.2"/></svg></button>
+  <button type="button" id="vOut" aria-label="Dézoomer" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
+  <button type="button" id="vIn" aria-label="Zoomer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
+</div>
+</section>
 
 <section id="savoir"><div class="wrap">
   <div class="ruler"></div>

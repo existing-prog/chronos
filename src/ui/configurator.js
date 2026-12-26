@@ -1,27 +1,33 @@
-// Configurator: four option groups applied live to the 3D watch, remembered in
-// this browser, with a reference code that can be copied.
-import { METALS, DIALS, DIALN, HANDS, STRAPS } from '../data/palette.js';
-import { applyLook, lookFromConfig } from '../scene/looks.js';
-import { describeConfig, CONFIG_KEY } from '../data/describe.js';
+// Configurator: four option groups, remembered in this browser and written in the
+// address (?montre=rose-bleu-or-bleu) so that a link opens the same watch.
+// Works without the 3D; the experience plugs in with onConfig() to dress the watch.
+import { describeConfig, CONFIG_KEY, savedConfig, validConfig } from '../data/describe.js';
+import { shareLink } from '../lib/share.js';
 
-export const cfg = { metal: 'acier', dial: 'noir', hands: 'or', strap: 'noir' };
-try { const saved = JSON.parse(localStorage.getItem(CONFIG_KEY) || '{}'); for (const k in cfg) if (saved[k] && { metal: METALS, dial: DIALS, hands: HANDS, strap: STRAPS }[k][saved[k]]) cfg[k] = saved[k]; } catch (e) {}
+const KEYS = ['metal', 'dial', 'hands', 'strap'];
+const fromLink = () => { const v = (new URLSearchParams(location.search).get('montre') || '').split('-'); return validConfig(Object.fromEntries(KEYS.map((k, i) => [k, v[i]]))); };
+
+export const cfg = { ...(fromLink() || savedConfig() || { metal: 'acier', dial: 'noir', hands: 'or', strap: 'noir' }) };
+const listeners = [];
+/** Calls `fn(cfg)` now and at every change. */
+export function onConfig(fn) { listeners.push(fn); fn(cfg); }
+
+const link = () => { const u = new URL(location.href); u.search = '?montre=' + KEYS.map(k => cfg[k]).join('-'); u.hash = 'configurateur'; return u.href; };
+
 export function initConfigurator() {
-  function applyCfg() {
-    applyLook(lookFromConfig(cfg));
+  const $ = id => document.getElementById(id);
+  function show() {
     const d = describeConfig(cfg);
-    document.getElementById('cfgName').textContent = d.name;
-    document.getElementById('cfgRef').textContent = d.ref;
-    for (const k in cfg) { const t = document.querySelector(`label[for="${k[0]}-${cfg[k]}"] .t`); if (t) document.getElementById(`cur-${k}`).textContent = '· ' + t.textContent; }
+    $('cfgName').textContent = d.name; $('cfgRef').textContent = d.ref;
+    for (const k of KEYS) $(`cur-${k}`).textContent = '· ' + document.querySelector(`label[for="${k[0]}-${cfg[k]}"] .t`).textContent;
     try { localStorage.setItem(CONFIG_KEY, JSON.stringify(cfg)); } catch (e) {}
   }
-  for (const k in cfg) { const el = document.getElementById(`${k[0]}-${cfg[k]}`); if (el) el.checked = true; }
-  document.querySelector('.cfg').addEventListener('change', e => { if (e.target.name in cfg) { cfg[e.target.name] = e.target.value; applyCfg(); } });
-  document.getElementById('copyRef').addEventListener('click', async e => {
-    const b = e.currentTarget;
-    try { await navigator.clipboard.writeText(document.getElementById('cfgRef').textContent); b.textContent = 'Référence copiée'; }
-    catch (err) { b.textContent = 'Copie impossible ici'; }
-    setTimeout(() => { b.textContent = 'Copier la référence'; }, 1800);
+  for (const k of KEYS) $(`${k[0]}-${cfg[k]}`).checked = true;
+  document.querySelector('.cfg').addEventListener('change', e => {
+    if (!(e.target.name in cfg)) return;
+    cfg[e.target.name] = e.target.value; show(); listeners.forEach(fn => fn(cfg));
+    if (location.search) history.replaceState(null, '', link());      // a shared address keeps matching the watch on screen
   });
-    applyCfg();
+  $('cfgShare').addEventListener('click', e => shareLink(e.currentTarget, link(), 'Ma CHRONOS : ' + $('cfgName').textContent, $('cfgSay')));
+  show();
 }

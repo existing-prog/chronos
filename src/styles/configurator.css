@@ -1,7 +1,7 @@
-#configurateur{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;padding:96px max(20px,5vw);pointer-events:none}
+#configurateur{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;padding:88px max(20px,5vw) 40px;pointer-events:none}
 .cfg{pointer-events:auto;max-width:440px;width:100%}
-.cfg fieldset{border:0;margin:0 0 20px;padding:0}
-.cfg legend{font:500 13px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gun);margin-bottom:10px;padding:0}
+.cfg fieldset{border:0;margin:0 0 16px;padding:0}
+.cfg legend{font:500 13px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gun);margin-bottom:8px;padding:0}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
 .opts input{position:absolute;opacity:0;width:1px;height:1px}
 .opts label{flex:none;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px 0 9px;border:1px solid rgba(229,215,185,.16);background:rgba(9,9,9,.65);font:500 14px var(--sans);color:var(--mute);cursor:pointer}
@@ -9,10 +9,23 @@
 .opts label:hover{color:var(--ivory)}
 .opts input:checked+label{border-color:var(--gold);color:var(--ivory)}
 .opts input:focus-visible+label{outline:1px solid var(--gold);outline-offset:3px}
-.ref{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
-.ref b{font:400 26px/1.15 var(--serif);flex-basis:100%;color:var(--ivory)}
-.ref code{font:500 14px var(--mono);letter-spacing:.08em;color:var(--gold)}
-.drag{font:400 13px var(--mono);color:var(--gun);margin-top:14px}
+.ref{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.ref b{display:block;margin-bottom:6px;font:400 25px/1.15 var(--serif);color:var(--ivory)}
+.ref code{font:500 14px var(--mono);letter-spacing:.06em;color:var(--gold)}
+.ref-b{display:flex;gap:10px;margin-top:16px}.ref-b .btn{flex:1 1 0;padding:0 10px;white-space:nowrap;letter-spacing:.08em}
+.view{position:absolute;right:max(20px,5vw);bottom:36px;display:flex;pointer-events:auto;border:1px solid var(--line);background:rgba(9,9,9,.75)}
+.view button{width:48px;height:48px;padding:0;border:0;background:none;color:var(--ivory)}
+.view button+button{border-left:1px solid var(--line)}
+.view svg{width:22px;height:22px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:1.4}
+.view button:hover:not(:disabled){color:var(--gold)}.view button:disabled{opacity:.35}
+.no3d .view{display:none}
+/* laptop screens: swatches only, their name goes next to the title */
+@media (max-height:920px) and (min-aspect-ratio:17/20){
+  .opts label{width:46px;padding:0;justify-content:center}.opts label i{width:28px;height:28px}
+  .opts .t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .cfg .cur{display:inline}
+}
+@media (max-height:700px) and (min-aspect-ratio:17/20){.cfg h2{font-size:36px;margin-bottom:12px}.cfg fieldset{margin-bottom:9px}.ref{margin-top:12px;padding-top:12px}.ref-b{margin-top:10px}#configurateur{padding:76px max(20px,5vw) 16px}}
 .cur{display:none;color:var(--ivory)}
 @media (max-aspect-ratio:17/20){
   #configurateur{align-items:flex-end;padding:0}
@@ -25,6 +38,8 @@
   .cfg h2{font-size:34px;margin-bottom:12px}
   .cfg .k{display:none}
   .cfg fieldset{margin-bottom:10px}
-  .ref{margin-top:12px;padding-top:12px;gap:10px}.ref b{display:none}.ref code{flex-basis:100%}.ref .btn{flex:1 1 0;min-height:44px;padding:0 10px;font-size:11px;letter-spacing:.1em}
-  .drag{display:none}
+  .ref{margin-top:10px;padding-top:12px}.ref b{display:none}
+  .view{top:auto;bottom:calc(var(--cfg-h,400px) - 30px);right:20px}
 }
+@media (max-aspect-ratio:17/20){.view #vLeft,.view #vRight{display:none}.view #vOut{border-left:0}}
+@media (max-aspect-ratio:17/20) and (max-height:740px){.cfg{padding:34px 20px 14px}.cfg h2{font-size:25px;margin-bottom:8px}.cfg fieldset{margin-bottom:5px}.cfg legend{margin-bottom:4px}.ref{margin-top:6px;padding-top:10px}.ref code{display:none}.ref-b{margin-top:0}}

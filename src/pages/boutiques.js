@@ -4,6 +4,7 @@
 import '../styles/boutiques.css';
 import { startPage } from '../page.js';
 import { BOUTIQUES, hoursText, dayName } from '../data/boutiques.js';
+import { COLS, MODELS } from '../data/collections.js';
 import { savedConfig, describeConfig } from '../data/describe.js';
 
 startPage();
@@ -62,6 +63,11 @@ const sel = form.elements.boutique, date = form.elements.date;
 for (const b of BOUTIQUES) sel.add(new Option(b.id === 'manufacture' ? 'La manufacture — Jura suisse' : `${b.city} — ${b.area}`, b.id));
 
 list.addEventListener('click', e => { const a = e.target.closest('[data-bq]'); if (a) { sel.value = a.dataset.bq; if (tried) check(); } });
+
+// the twelve models; a collection page sends the visitor here with one already chosen
+const mod = form.elements.modele, asked = new URLSearchParams(location.search).get('modele');
+for (const c of COLS) { const g = document.createElement('optgroup'); g.label = c.name; for (const m of c.models) g.append(new Option(m.name, m.ref)); mod.append(g); }
+if (asked && Object.hasOwn(MODELS, asked)) { mod.value = asked; form.elements.motif.value = 'Découvrir une collection'; }
 
 // the configuration saved on the home page can be attached
 const conf = savedConfig();
@@ -141,6 +147,7 @@ form.addEventListener('submit', e => {
   document.getElementById('dMail').textContent = f.email.value.trim();
   const rows = [['Boutique', b.id === 'manufacture' ? 'La manufacture, Jura suisse' : `${b.city}, ${b.area}`], ['Motif', f.motif.value],
     ['Date', `${longDate(parseDate(f.date.value))}, ${f.creneau.value.toLowerCase()}`]];
+  if (mod.value) rows.push(['Modèle', MODELS[mod.value].name]);
   if (conf && f.config && f.config.checked) rows.push(['Configuration', describeConfig(conf).name]);
   if (f.tel.value.trim()) rows.push(['Téléphone', f.tel.value.trim()]);
   const dl = document.getElementById('dSpec'); dl.textContent = '';

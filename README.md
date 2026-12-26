@@ -11,7 +11,8 @@ Projet personnel de conception et de développement : identité, direction artis
 - **Vue éclatée au scroll** : 28 composants modélisés en code (Three.js), chacun sur son propre niveau. Six chapitres pilotés par GSAP ScrollTrigger, avec un zoom caméra sur le rouage puis sur le balancier, des légendes techniques qui apparaissent au fil du texte, et le remontage quand on revient en arrière.
 - **Un mouvement qui tourne vraiment** : balancier à 4 Hz, ancre, roue d'échappement qui avance d'une demi-dent par battement. Les aiguilles donnent l'heure réelle.
 - **Matières peintes en code** : cadrans soleillés, émail, guilloché, aventurine, carte du ciel, perlage, Côtes de Genève, gravure du fond, cuir. Tout est dessiné sur canvas, aucun fichier image dans la 3D.
-- **Configurateur** : boîtier, cadran, aiguilles, bracelet, appliqués en direct sur la montre 3D, avec une référence générée.
+- **Collections** : une page par collection (`noctis.html`, `astrum.html`, `vantage.html`, `heritage.html`), une adresse par modèle (`vantage.html#v-02`), écrites en HTML à la compilation à partir des données : lisibles sans JavaScript.
+- **Configurateur** : boîtier, cadran, aiguilles, bracelet, appliqués en direct sur la montre 3D. Zoom, rotation, référence générée, et un lien qui rouvre la même montre (`?montre=rose-bleu-or-bleu`).
 - **Complications** : phase de lune (partant de la vraie lune du jour), quantième, réserve de marche, tourbillon, en SVG animé.
 - **Rendus photoréalistes** : les 12 modèles, 4 macros, 6 gros plans et 4 planches sont rendus dans **Blender (Cycles)** à partir de la *même* montre, exportée du site en GLB.
 - **Galerie macro** : six gros plans rendus dans Blender (mouvement, balancier, rochet, cadran, couronne, fond saphir), bande défilante au doigt, au clavier ou aux flèches, visionneuse en grand.
@@ -33,6 +34,7 @@ Projet personnel de conception et de développement : identité, direction artis
 - **Images** : WebP avec dimensions déclarées et chargement différé, en deux tailles (`srcset`) : le téléphone reçoit la petite, les écrans haute densité la grande.
 - **Accessibilité** : lien d'évitement, contour de focus partout, ordre de tabulation vérifié, contrastes AA (le gris anthracite des petits textes est éclairci à `#86827A`, la teinte de marque `#77736B` reste pour les filets), légendes 3D masquées aux lecteurs d'écran car le texte du récit porte la même information, animations coupées avec « réduire les animations ».
 - **Référencement et partage** : description, URL canonique, Open Graph et Twitter avec une image 1200 × 630 (`public/og.jpg`), sitemap, icônes.
+- **Défilement sur téléphone** : l'ouverture et la fermeture des barres du navigateur ne déclenchent aucun recalcul, donc aucun saut (`src/lib/scroll.js`).
 - **Mobile** : dans le configurateur, la caméra place la montre dans l'espace laissé libre au-dessus du panneau, quelle que soit la hauteur de l'écran.
 
 ## Lancer le projet
@@ -57,6 +59,7 @@ Sinon, le dossier `dist/` est statique et se dépose tel quel :
 
 ```
 index.html                 accueil : la montre 3D et toutes ses sections
+noctis.html, astrum.html…  une page par collection (gabarit dans src/templates/)
 histoire.html              page Histoire
 boutiques.html             page Boutiques et rendez-vous
 partials/                  en-tête, pied de page, monogramme, communs aux trois pages
@@ -64,9 +67,13 @@ partials/                  en-tête, pied de page, monogramme, communs aux trois
 src/
   main.js                  point d'entrée de l'accueil : interface, puis import différé de la 3D
   page.js                  point d'entrée commun des pages intérieures
+  pages/collection.js      index collant, lien de chaque modèle
+  templates/collections.js gabarit HTML des collections, utilisé à la compilation
   pages/histoire.js        frise horizontale
   pages/boutiques.js       heures locales et formulaire de rendez-vous
   experience.js            assemble la scène, le scroll, les légendes, le configurateur
+  lib/scroll.js            réglage commun de ScrollTrigger
+  lib/share.js             partage ou copie d'un lien
   lib/math.js              utilitaires (smoothstep, interpolations, préférences système)
   data/palette.js          options du configurateur, métaux, cadrans des collections
   data/collections.js      les 4 collections et 12 références (fiches techniques)
@@ -87,7 +94,6 @@ src/
   story/mood.js            lumière par chapitre
   ui/labels.js             légendes techniques
   ui/configurator.js       configurateur
-  ui/collections.js        cartes et fiche technique (<dialog>)
   ui/complications.js      les quatre complications en SVG
   ui/chrome.js             en-tête, menu mobile, grain
   ui/gallery.js            galerie macro et visionneuse

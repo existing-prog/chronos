@@ -15,9 +15,7 @@ export function describeConfig(c) {
 
 /** The configuration saved in this browser, or null when there is none (or it is not valid). */
 export function savedConfig() {
-  try {
-    const c = JSON.parse(localStorage.getItem(CONFIG_KEY) || 'null');
-    if (c && Object.keys(SETS).every(k => SETS[k][c[k]])) return c;
-  } catch (e) {}
-  return null;
+  try { return validConfig(JSON.parse(localStorage.getItem(CONFIG_KEY) || 'null')); } catch (e) { return null; }
 }
+/** The same configuration when every option exists, or null. */
+export const validConfig = c => c && Object.keys(SETS).every(k => Object.hasOwn(SETS[k], c[k])) ? c : null;

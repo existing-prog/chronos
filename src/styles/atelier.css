@@ -13,3 +13,6 @@ footer{position:relative;z-index:3;background:var(--bg);padding:0 max(20px,5vw) 
 .fbot a:hover{color:var(--ivory)}
 .fbot small{font:400 13px var(--mono);color:var(--gun);margin-left:auto}
 @media(max-width:760px){#atelier .row{grid-template-columns:minmax(0,1fr)}.fbot small{margin-left:0;flex-basis:100%}}
+.fcol{display:flex;flex-wrap:wrap;gap:6px 36px;margin:0 0 26px}
+.fcol a{padding:8px 0;font:400 22px/1.2 var(--serif);letter-spacing:.14em;color:var(--ivory);text-decoration:none}
+.fcol a:hover{color:var(--gold)}

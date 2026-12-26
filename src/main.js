@@ -12,14 +12,15 @@ import './styles/configurator.css';
 import './styles/savoir.css';
 import './styles/gallery.css';
 import './styles/atelier.css';
-import { initChrome } from './ui/chrome.js';
-import { initCollections } from './ui/collections.js';
+import { initChrome, fadePictures } from './ui/chrome.js';
+import { initConfigurator } from './ui/configurator.js';
 import { initComplications } from './ui/complications.js';
 import { initGallery } from './ui/gallery.js';
 import { initReveals, heroEntrance } from './ui/reveals.js';
 
 initChrome();
-initCollections();
+fadePictures();
+initConfigurator();
 initComplications();
 initGallery();
 initReveals();

@@ -20,6 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- @noscript -->
 </head>
 <body data-page="boutiques">
 <!-- @sprite -->
@@ -74,6 +75,11 @@
             </div>
             <p class="f-err" id="e-motif"></p>
           </fieldset>
+
+          <div class="f">
+            <label for="f-mod">Modèle à découvrir <span class="opt">(facultatif)</span></label>
+            <select id="f-mod" name="modele"><option value="">Aucun en particulier</option></select>
+          </div>
 
           <div class="f cfg-att" id="cfgAtt" hidden>
             <input type="checkbox" id="f-cfg" name="config" checked><label for="f-cfg">Joindre ma configuration : <b id="cfgAttName"></b> <code id="cfgAttRef"></code></label>

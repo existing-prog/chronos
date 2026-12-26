@@ -41,10 +41,12 @@ const synodic = 29.530588, newMoonRef = Date.UTC(2000, 0, 6, 18, 14);
 const age0 = (((now0 - newMoonRef) / 864e5) % synodic + synodic) % synodic;
 const phaseName = a => a < 1.85 ? 'Nouvelle lune' : a < 5.54 ? 'Premier croissant' : a < 9.23 ? 'Premier quartier' : a < 12.92 ? 'Lune gibbeuse croissante'
   : a < 16.61 ? 'Pleine lune' : a < 20.3 ? 'Lune gibbeuse décroissante' : a < 23.99 ? 'Dernier quartier' : a < 27.68 ? 'Dernier croissant' : 'Nouvelle lune';
-const dateFmt = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long' });
+const dateFmt = { format: d => d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }).replace(/^1 /, '1er ') };
+const range = $('days');
 function setDays(days) {
   const whole = Math.floor(days + now0.getHours() / 24);
   $('daysOut').textContent = days < 0.125 ? "aujourd'hui" : `+ ${fmt(Math.floor(days))} jour${Math.floor(days) > 1 ? 's' : ''}${days % 1 ? ` ${fmt((days % 1) * 24)} h` : ''}`;
+  range.style.setProperty('--p', days / +range.max * 100 + '%');
   const age = (age0 + days) % synodic;
   $('moonDisc').setAttribute('transform', `rotate(${age / synodic * 180 - 90} 120 140)`);
   $('moonOut').textContent = `${phaseName(age)}, lune de ${fmt(age)} jour${age >= 2 ? 's' : ''}`;
@@ -55,7 +57,6 @@ function setDays(days) {
     ? `Le disque affiche ${shown}, juste : ${dateFmt.format(real)}`
     : `Le disque affiche ${shown}, mais on est le ${dateFmt.format(real)} : à corriger`;
 }
-const range = $('days');
 range.addEventListener('input', () => setDays(+range.value));
 setDays(+range.value);
 let playing = false;

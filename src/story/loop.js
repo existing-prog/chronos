@@ -23,11 +23,30 @@ let px = 0, py = 0, tx = 0, ty = 0;
 if (!reduce && finePointer) addEventListener('pointermove', e => { tx = (e.clientX / view.W - 0.5) * 0.22; ty = (e.clientY / view.H - 0.5) * 0.16; });
 
 // drag to turn the watch while configuring
-let userYaw = 0, yawVel = 0, dragging = false, lastX = 0;
+let userYaw = 0, yawVel = 0, dragging = false, lastX = 0, lastY = 0;
 canvas.style.touchAction = 'pan-y';
-canvas.addEventListener('pointerdown', e => { if (s.cfg < 0.6) return; dragging = true; lastX = e.clientX; yawVel = 0; try { canvas.setPointerCapture(e.pointerId); } catch (err) {} });
-canvas.addEventListener('pointermove', e => { if (!dragging) return; const dx = e.clientX - lastX; lastX = e.clientX; yawVel = dx * 0.009; userYaw += yawVel; });
+canvas.addEventListener('pointerdown', e => { if (s.cfg < 0.6 || !e.isPrimary) return; dragging = true; lastX = e.clientX; lastY = e.clientY; yawVel = 0; try { canvas.setPointerCapture(e.pointerId); } catch (err) {} });
+canvas.addEventListener('pointermove', e => {
+  if (!dragging || !e.isPrimary) return;
+  const dx = e.clientX - lastX, dy = e.clientY - lastY; lastX = e.clientX; lastY = e.clientY;
+  yawVel = dx * 0.009 / zoomTo; userYaw += yawVel; yawTo = null;
+  if (zoomTo > 1) panTo = clamp(panTo + dy * K * lastD / view.H, -PAN, PAN);     // closer in, a vertical drag moves along the watch
+});
 for (const ev of ['pointerup', 'pointercancel']) canvas.addEventListener(ev, () => { dragging = false; });
+
+// configurator view: zoom in three steps, and buttons that do what the drag does
+const ZOOMS = [1, 1.6, 2.4], PAN = 30;                                             // mm up and down the watch
+let zoomTo = 1, zoomV = 1, panTo = 0, panV = 0, yawTo = null, lastD = 200;
+const vIn = document.getElementById('vIn'), vOut = document.getElementById('vOut');
+function setZoom(i) {
+  i = clamp(i, 0, ZOOMS.length - 1); zoomTo = ZOOMS[i]; if (!i) panTo = 0;
+  vIn.disabled = i === ZOOMS.length - 1; vOut.disabled = !i;
+  canvas.style.touchAction = i ? 'none' : 'pan-y';
+}
+vIn.addEventListener('click', () => setZoom(ZOOMS.indexOf(zoomTo) + 1));
+vOut.addEventListener('click', () => setZoom(ZOOMS.indexOf(zoomTo) - 1));
+canvas.addEventListener('dblclick', () => { if (s.cfg > 0.6) setZoom(zoomTo > 1 ? 0 : 2); });
+for (const [id, a] of [['vLeft', -1], ['vRight', 1]]) document.getElementById(id).addEventListener('click', () => { yawVel = 0; yawTo = (yawTo ?? userYaw) + a * Math.PI / 5; });
 
 // render only while the watch can be seen
 let storyVis = true, cfgVis = false;
@@ -53,7 +72,11 @@ function frame() {
   const cfgLift = 0.5 - HEADER / H - free / 2;
   const near = s.fin * s.focus;
   const d = dh * (1 + (portrait ? 0.22 : 0.15) * s.zoom) * (1 - (portrait ? 0.4 : 0.52) * (s.focus - near) - (portrait ? 0.34 : 0.4) * near) * (1 - (portrait ? 0.02 : 0.04) * near) * (1 + (cfgZoom - 1) * s.cfg);
-  const visH = K * d, visW = visH * a;
+  // leaving the configurator undoes its zoom
+  if (s.cfg < 0.5 && zoomTo > 1) setZoom(0);
+  const ease = reduce ? 1 : 0.1; zoomV += (zoomTo - zoomV) * ease; panV += (panTo - panV) * ease;
+  const zm = 1 + (zoomV - 1) * s.cfg, dist = d / zm; lastD = dist;
+  const visH = K * dist, visW = visH * a;
 
   // watch pose: chapter turn, tilt, user drag, pointer parallax, gentle float
   px += (tx - px) * 0.05; py += (ty - py) * 0.05;
@@ -63,6 +86,8 @@ function frame() {
   qTurn.setFromAxisAngle(U, s.turn + (1 - ie) * 0.55);
   qTilt.setFromAxisAngle(D, 0.22);
   qPar.setFromEuler(eul.set(py, px, 0));
+  if (yawTo !== null && !dragging) { userYaw += (yawTo - userYaw) * (reduce ? 1 : 0.12); if (Math.abs(yawTo - userYaw) < 0.002) yawTo = null; }
+  if (s.cfg < 0.5) yawTo = null;
   if (!dragging) { userYaw += yawVel; yawVel *= 0.93; if (s.cfg < 0.5) userYaw *= 0.9; }
   qUser.setFromAxisAngle(Yax, userYaw);
   watch.quaternion.copy(qPar).multiply(qUser).multiply(qTilt).multiply(qTurn);
@@ -73,7 +98,7 @@ function frame() {
   // camera: frames the whole watch, then closes in on the movement
   watch.updateMatrixWorld();
   focusPt.set(1.6 - 1.1 * near, -1.6 + 0.8 * near, -17 + 16 * near); watch.localToWorld(focusPt); focusPt.sub(watch.position).multiplyScalar(s.focus).add(watch.position);
-  camera.position.set(focusPt.x - (portrait ? 0 : visW * (0.16 + 0.03 * s.cfg)), focusPt.y - (portrait ? visH * (0.15 + (cfgLift - 0.15) * s.cfg) : 0), focusPt.z + d);
+  camera.position.set(focusPt.x - (portrait ? 0 : visW * (0.16 + 0.03 * s.cfg)), focusPt.y - (portrait ? visH * (0.15 + (cfgLift - 0.15) * s.cfg) : 0) + panV * s.cfg, focusPt.z + dist);
 
   // the hands show the time, the seconds hand steps eight times a second
   const now = new Date(), sec = now.getSeconds() + Math.floor(now.getMilliseconds() / 125) / 8;

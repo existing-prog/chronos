@@ -15,7 +15,7 @@
 .bq-tx .k{margin-bottom:6px}
 .bq-tx h3{font-size:34px;margin-bottom:10px}
 .bq-now{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:0 0 6px;font:500 13px var(--mono);letter-spacing:.06em;color:var(--ivory)}
-.bq-now .st{padding:3px 8px;border:1px solid var(--line);color:var(--gun);text-transform:uppercase;letter-spacing:.12em;font-size:12px}
+.bq-now .st{padding:3px 8px;border:1px solid var(--line);color:var(--gun);text-transform:uppercase;letter-spacing:.08em;font-size:13px}
 .bq-now .st.open{border-color:rgba(198,166,107,.6);color:var(--gold)}
 .bq-h{margin:0 0 10px;font:400 13px/1.6 var(--mono);color:var(--gun)}
 .bq-n{margin:0 0 18px;color:var(--mute);font-size:15px}

@@ -18,6 +18,7 @@ export function resize() {
   // on a phone the configurator panel covers the bottom of the screen:
   // keep the share of the height left above it (under the header) for the watch
   const panel = document.querySelector('.cfg');
+  if (panel) document.documentElement.style.setProperty('--cfg-h', panel.offsetHeight + 'px');
   v.cfgFree = v.portrait && panel ? clamp((v.H - panel.offsetHeight + 28 - HEADER) / v.H, 0.18, 1) : 1;
   placeLabels(v.U);
 }

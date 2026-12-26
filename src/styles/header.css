@@ -27,7 +27,7 @@ body:not([data-page=home]) .snd,.no3d .snd{display:none}
   header nav::before{content:'';position:absolute;right:-30vmin;top:50%;width:90vmin;height:90vmin;transform:translateY(-50%);border-radius:50%;border:1px dashed rgba(229,215,185,.08);pointer-events:none}
   .menu-open header nav{visibility:visible;opacity:1;transition:opacity .5s var(--ease)}
   header nav a{display:flex;align-items:baseline;gap:18px;width:100%;max-width:560px;padding:14px 0;border-bottom:1px solid var(--line);font:400 clamp(30px,7vw,48px)/1.1 var(--serif);letter-spacing:0;text-transform:none;color:var(--ivory);counter-increment:nav}
-  header nav a::before{content:counter(nav,decimal-leading-zero);font:500 12px var(--mono);letter-spacing:.14em;color:var(--gold)}
+  header nav a::before{content:counter(nav,decimal-leading-zero);font:500 13px var(--mono);letter-spacing:.14em;color:var(--gold)}
   header nav{counter-reset:nav}
   header nav a[aria-current]{box-shadow:none;color:var(--gold)}
   .menu-open{overflow:hidden}

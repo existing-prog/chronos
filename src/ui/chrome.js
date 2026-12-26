@@ -42,3 +42,11 @@ function initMenu() {
   addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { set(false); btn.focus(); } });
   matchMedia('(min-width: 1180px)').addEventListener('change', e => { if (e.matches) set(false); });
 }
+
+/** Pictures fade in over their monogram once loaded. */
+export function fadePictures() {
+  document.querySelectorAll('.ph img').forEach(img => {
+    const show = () => img.classList.add('in');
+    if (img.complete && img.naturalWidth) show(); else img.addEventListener('load', show, { once: true });
+  });
+}

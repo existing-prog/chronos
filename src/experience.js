@@ -5,7 +5,8 @@ import { initTimeline } from './story/timeline.js';
 import { start, beginIntro } from './story/loop.js';
 import { measureLabels } from './ui/labels.js';
 import { fontsReady } from './scene/textures.js';
-import { initConfigurator } from './ui/configurator.js';
+import { onConfig } from './ui/configurator.js';
+import { applyLook, lookFromConfig } from './scene/looks.js';
 import { heroEntrance } from './ui/reveals.js';
 import './audio/tick.js';
 
@@ -14,7 +15,7 @@ export function initExperience() {
   addEventListener('resize', resize); resize();
   fontsReady.then(() => { measureLabels(); resize(); });
   initTimeline();
-  initConfigurator();
+  onConfig(c => applyLook(lookFromConfig(c)));
   const loadEl = document.getElementById('load');
   start(() => setTimeout(() => { loadEl.classList.add('done'); beginIntro(); heroEntrance(); }, Math.max(200, 1500 - performance.now())));
 }

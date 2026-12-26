@@ -24,7 +24,7 @@
 .tl-h .tl-it:last-child{margin-right:max(20px,5vw)}
 .tl-h .tl-scale{display:block;order:2;position:relative;flex:none;height:64px;margin:64px max(20px,5vw) 18px;border-top:1px solid var(--line);
   background:repeating-linear-gradient(90deg,rgba(229,215,185,.22) 0 1px,transparent 1px calc(100% / 129)) left top/100% 7px no-repeat}
-.tl-ticks span{position:absolute;left:var(--x);top:0;height:16px;border-left:1px solid rgba(229,215,185,.5);padding:20px 0 0;transform:translateX(-50%);font:500 12px var(--mono);letter-spacing:.08em;color:var(--gun);white-space:nowrap}
+.tl-ticks span{position:absolute;left:var(--x);top:0;height:16px;border-left:1px solid rgba(229,215,185,.5);padding:20px 0 0;transform:translateX(-50%);font:500 13px var(--mono);letter-spacing:.08em;color:var(--gun);white-space:nowrap}
 .tl-ticks span.last{transform:translateX(-100%);border-left:0;border-right:1px solid rgba(229,215,185,.5)}
 .tl-ticks span:nth-child(9){color:transparent}
 .tl-needle{position:absolute;left:0;top:-10px;width:1px;height:30px;background:var(--gold)}
